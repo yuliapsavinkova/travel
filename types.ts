@@ -19,7 +19,7 @@ export const REFERRALS = {
     cta: `${THS_DISCOUNT_PERCENT}% Off Membership`,
     sitterInviteText: 'Ready to start house sitting? Sign up using my link.',
     homeownerInviteText:
-      'Ready to host a vetted traveler and exchange a stay in your home for dedicated care of your pets and place?',
+      'Ready to welcome a traveler into your home in exchange for caring for your home and pets while you are away?',
   },
 
   ROVER: {
@@ -45,7 +45,7 @@ export const YULIA_SITTER_JOURNEY = {
   badge: 'Private Sitting',
   title: 'Hire Yulia Directly',
   description:
-    'Prefer one reliable sitter you can invite back every trip? Explore my private services and build a trusting, long-term relationship for your pets and home.',
+    'Prefer having one reliable sitter you can invite back every time you travel? Explore my private services.',
   cta: 'Explore My Services',
 };
 export const YULIA_SITTER_JOURNEY_URL = YULIA_SITTER_JOURNEY.link;
