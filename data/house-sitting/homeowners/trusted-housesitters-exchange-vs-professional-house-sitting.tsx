@@ -182,8 +182,10 @@ export const post: BlogPost = {
 
       <h2>A Note From My Experience</h2>
       <p>
-        As a sitter, I enjoy both models. I use TrustedHousesitters when I want to explore a
-        destination, and I also house sit professionally.
+        As a sitter, I enjoy both models. I use TrustedHousesitters when I want to explore a new
+        destination or when a sit fits my personal, work, or study goals, and I also house sit
+        professionally. I work with a select group of clients who enjoy having me back as their
+        regular house sitter whenever they travel.
       </p>
 
       <p>
