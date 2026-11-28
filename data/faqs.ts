@@ -126,8 +126,7 @@ export const SITTER_FAQS: FAQItem[] = [
     id: 'ths-worth-breakeven',
     audience: 'sitters',
     question: 'Is the TrustedHousesitters membership fee actually worth it?',
-    answer:
-      'At conservative hotel rates of roughly $100 per night, even the Basic membership ($129/year + $12 per confirmed sit, or about $90 the first year with a 30% referral discount) pays for itself in a single two-night weekend stay. Every confirmed sit after that first weekend is direct lodging savings, making the fee an easy break-even if you travel even occasionally.',
+    answer: `At conservative hotel rates of roughly $100 per night, even the Basic membership ($129/year + $12 per confirmed sit, or about $90 the first year with a ${REFERRALS.THS.ratePercent} invite discount) pays for itself in a single two-night weekend stay. Every confirmed sit after that first weekend is direct lodging savings, making the fee an easy break-even if you travel even occasionally.`,
     link: {
       label: 'See The Breakeven Math',
       href: '/is-trusted-housesitters-worth-it-for-sitters#breakeven-math',
@@ -213,7 +212,7 @@ export const SITTER_FAQS: FAQItem[] = [
     id: 'ths-membership-discounts',
     audience: 'sitters',
     question: 'Are there discounts or free trials for new TrustedHousesitters members?',
-    answer: `You can browse active listings for free to check destinations, though you need a paid plan to message owners or apply. Joining via a referral link gives new members ${REFERRALS.THS.ratePercent} off their first year—lowering regular rates to roughly $90 for Basic, $118 for Standard, and $181 for Premium.`,
+    answer: `You can browse active listings for free to check destinations, though you need a paid plan to message owners or apply. Joining via an invite link gives new members ${REFERRALS.THS.ratePercent} off their first year—lowering regular rates to roughly $90 for Basic, $118 for Standard, and $181 for Premium.`,
     link: {
       label: 'Discounted Pricing Math',
       href: '/trusted-housesitters-membership-cost-levels#the-break-even-math',

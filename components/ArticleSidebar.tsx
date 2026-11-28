@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { INVITE_BADGE, REFERRALS, type RelatedArticleItem } from '../types';
-import ReferralPromoCard from './ReferralPromoCard';
+import ReferralPromoCard, { type ReferralPromoCardProps } from './ReferralPromoCard';
 
 interface ArticleSidebarProps {
   promoBadge?: string;
@@ -10,6 +10,7 @@ interface ArticleSidebarProps {
   promoLink?: string;
   promoLabel?: string;
   showPromo?: boolean;
+  secondaryPromo?: ReferralPromoCardProps;
   relatedArticles?: RelatedArticleItem[];
 }
 
@@ -20,6 +21,7 @@ export default function ArticleSidebar({
   promoLink = REFERRALS.THS.link,
   promoLabel = REFERRALS.THS.cta,
   showPromo = true,
+  secondaryPromo,
   relatedArticles = [],
 }: ArticleSidebarProps) {
   return (
@@ -97,14 +99,19 @@ export default function ArticleSidebar({
         </nav>
       )}
 
-      {showPromo && (
-        <ReferralPromoCard
-          badge={promoBadge}
-          title={promoTitle}
-          description={promoDescription}
-          link={promoLink}
-          ctaLabel={promoLabel}
-        />
+      {(showPromo || secondaryPromo) && (
+        <div className="sidebar-callout-stack">
+          {showPromo && (
+            <ReferralPromoCard
+              badge={promoBadge}
+              title={promoTitle}
+              description={promoDescription}
+              link={promoLink}
+              ctaLabel={promoLabel}
+            />
+          )}
+          {secondaryPromo && <ReferralPromoCard {...secondaryPromo} />}
+        </div>
       )}
     </div>
   );

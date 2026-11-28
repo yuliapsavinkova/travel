@@ -130,7 +130,7 @@ export const post: BlogPost = {
       </p>
 
       <p>
-        You can use my referral link for{' '}
+        You can use my invite link for{' '}
         <a href={REFERRALS.THS.link} target="_blank" rel="noopener noreferrer">
           {REFERRALS.THS.ratePercent} off your membership
         </a>{' '}

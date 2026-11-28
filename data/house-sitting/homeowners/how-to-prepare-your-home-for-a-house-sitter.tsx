@@ -178,7 +178,7 @@ export const post: BlogPost = {
       <div className="prose-end">
         <strong>Ready to Welcome a Sitter?</strong> A little preparation before departure lets you
         step onto the plane knowing both your pets and your home are in calm hands. If you are
-        inviting sitters through TrustedHousesitters, you can use my referral link for{' '}
+        inviting sitters through TrustedHousesitters, you can use my invite link for{' '}
         <a href={REFERRALS.THS.link} target="_blank" rel="noopener noreferrer">
           {REFERRALS.THS.ratePercent} off your membership
         </a>

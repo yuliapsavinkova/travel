@@ -114,23 +114,15 @@ export const post: BlogPost = {
             </tr>
             <tr>
               <td>The sitter plans the stay around their own travel dates.</td>
-              <td>The sitter plans the stay around your dates and routine.</td>
+              <td>The sitter plans the stay around your dates and pet routines.</td>
             </tr>
 
             <tr className="table-topic-row">
-              <th colSpan={2}>Where Your Details Are Shared</th>
+              <th colSpan={2}>Privacy</th>
             </tr>
             <tr>
-              <td>Your home, pets, and travel dates are described in a listing on the platform.</td>
-              <td>Your details are shared directly with the sitter you choose.</td>
-            </tr>
-
-            <tr className="table-topic-row">
-              <th colSpan={2}>Checking the Sitter</th>
-            </tr>
-            <tr>
-              <td>You review sitter profiles, reviews, and references yourself.</td>
-              <td>You check references directly with the sitter.</td>
+              <td>Your home, pets, and travel details are publicly listed on the platform.</td>
+              <td>Your home, pets, and travel details are shared directly with your sitter.</td>
             </tr>
           </tbody>
         </table>
@@ -146,8 +138,7 @@ export const post: BlogPost = {
           <h3 className="comparison-column-header">Choose Exchange If:</h3>
           <ul>
             <li>
-              <strong>Affordability:</strong> Daily sitting fees don't fit your budget, or your
-              trips are long enough that they would add up fast.
+              <strong>Affordability:</strong> The most affordable way to find care for your home and pets.
             </li>
             <li>
               <strong>You enjoy hosting:</strong> You like reviewing applications, chatting with
@@ -170,19 +161,17 @@ export const post: BlogPost = {
           <ul>
             <li>
               <strong>Peace of mind:</strong> You don't mind paying for a sitter you already know
-              and trust, so you can relax while you're away.
+              and trust.
             </li>
             <li>
-              <strong>Privacy:</strong> You'd rather keep your pet details, home photos, layout, and
-              travel dates off public listings.
+              <strong>Privacy and stability:</strong> You'd like to save time and keep your pet details, home photos, and travel dates off public listings.
             </li>
             <li>
               <strong>Firm dates:</strong> You like your dates set when you book, so your plans
               depend less on another traveler's schedule.
             </li>
             <li>
-              <strong>Extra care needs:</strong> Your pets are anxious, elderly, or on medication
-              and do best with a sitter who already knows them.
+              <strong>Extra care needs:</strong> Your pets are anxious, elderly, or on medication and benefit from an experienced, consistent sitter.
             </li>
           </ul>
         </div>
@@ -190,17 +179,16 @@ export const post: BlogPost = {
 
       <h2>A Note From My Experience</h2>
       <p>
-        As a sitter, I enjoy both models. I use TrustedHousesitters when I want to explore a
-        destination, and I also house sit professionally.
+        As a sitter, I enjoy both models. I use TrustedHousesitters when I want to explore a destination, and I also offer professional house sitting services.
       </p>
 
       <p>
-        If you want to try the exchange community and welcome travelers to your home, you can use my
-        referral link for{' '}
+        If you want to try the exchange community and welcome travelers into your home, you can use my
+        invite link for{' '}
         <a href={REFERRALS.THS.link} target="_blank" rel="noopener noreferrer">
           {REFERRALS.THS.ratePercent} off your membership
         </a>
-        . And if you are interested in my professional house sitting services, you can find more
+        . If you're interested in my professional house sitting services, you can find more
         details at{' '}
         <a href={YULIA_SITTER_JOURNEY_URL} target="_blank" rel="noopener noreferrer">
           {YULIA_SITTER_JOURNEY_DISPLAY}

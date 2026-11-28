@@ -18,7 +18,8 @@ export const REFERRALS = {
     label: `${THS_DISCOUNT_PERCENT}% Off Membership`,
     cta: `${THS_DISCOUNT_PERCENT}% Off Membership`,
     sitterInviteText: 'Ready to start house sitting? Sign up using my link.',
-    homeownerInviteText: 'Ready to find a sitter? Sign up using my link.',
+    homeownerInviteText:
+      'Ready to host a vetted traveler and exchange a stay in your home for dedicated care of your pets and place?',
   },
 
   ROVER: {
@@ -41,6 +42,11 @@ export const REFERRALS = {
 export const YULIA_SITTER_JOURNEY = {
   link: 'https://yulia.sitterjourney.com/',
   display: 'yulia.sitterjourney.com',
+  badge: 'Private Sitting',
+  title: 'Hire Yulia Directly',
+  description:
+    'Prefer one reliable sitter you can invite back every trip? Explore my private services and build a trusting, long-term relationship for your pets and home.',
+  cta: 'Explore My Services',
 };
 export const YULIA_SITTER_JOURNEY_URL = YULIA_SITTER_JOURNEY.link;
 export const YULIA_SITTER_JOURNEY_DISPLAY = YULIA_SITTER_JOURNEY.display;

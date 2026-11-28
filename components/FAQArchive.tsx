@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { type BlogTrack, type FAQItem, REFERRALS } from '../types';
+import { type BlogTrack, type FAQItem, REFERRALS, YULIA_SITTER_JOURNEY } from '../types';
 import { trackGuideTrackSwitch } from '../utils/analytics';
 import { ChevronDownIcon } from './Icons';
 import ReferralPromoCard from './ReferralPromoCard';
@@ -144,7 +144,22 @@ export default function FAQArchive({
             </section>
           </div>
 
-          <ReferralPromoCard description={activeCopy.promoDescription} />
+          {activeTrack === 'homeowners' ? (
+            <div className="faq-promo-pair">
+              <ReferralPromoCard description={activeCopy.promoDescription} />
+              <ReferralPromoCard
+                variant="secondary"
+                badge={YULIA_SITTER_JOURNEY.badge}
+                title={YULIA_SITTER_JOURNEY.title}
+                description={YULIA_SITTER_JOURNEY.description}
+                link={YULIA_SITTER_JOURNEY.link}
+                ctaLabel={YULIA_SITTER_JOURNEY.cta}
+                ariaLabel="Hire Yulia directly for private house sitting"
+              />
+            </div>
+          ) : (
+            <ReferralPromoCard description={activeCopy.promoDescription} />
+          )}
         </div>
       </div>
     </>

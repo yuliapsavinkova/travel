@@ -22,7 +22,7 @@ export const resource: ResourceItem = {
     'is-trusted-housesitters-worth-it-for-sitters',
   ],
   seoTitle: 'Visible Wireless Review: My Unlimited Hotspot Setup',
-  seoDescription: `Personal review of Visible Wireless for house sitting and remote work. Get your first month of unlimited data and ${REFERRALS.VISIBLE.discount.toLowerCase()} with a referral code.`,
+  seoDescription: `Personal review of Visible Wireless for house sitting and remote work. Get your first month of unlimited data and ${REFERRALS.VISIBLE.discount.toLowerCase()} with an invite code.`,
   seoKeywords: [
     'visible mobile review 2026',
     'best unlimited hotspot for travelers',
@@ -30,7 +30,7 @@ export const resource: ResourceItem = {
     'visible vs verizon for travelers',
     'reliable hotspot while traveling',
     'affordable unlimited data plans',
-    'visible wireless referral code',
+    'visible wireless invite code',
     'travel tech kit essentials',
   ],
   body: (
@@ -55,7 +55,7 @@ export const resource: ResourceItem = {
             <strong>Truly Unlimited:</strong> No data caps on your phone or hotspot.
           </li>
           <li>
-            <strong>Price:</strong> Simple, flat monthly rate (even lower with a referral).
+            <strong>Price:</strong> Simple, flat monthly rate (even lower with an invite).
           </li>
           <li>
             <strong>Network:</strong> Runs on Verizon’s 5G/LTE network, with strong coverage across

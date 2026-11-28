@@ -136,7 +136,7 @@ export const post: BlogPost = {
           <strong>No booking fees:</strong> If you're doing 8+ sits per year at regular pricing (or
           6+ with a{' '}
           <a href={REFERRALS.THS.link} target="_blank" rel="noopener noreferrer">
-            {REFERRALS.THS.ratePercent} referral discount
+            {REFERRALS.THS.ratePercent} invite discount
           </a>
           ), this alone can make Premium worth it financially.
         </li>
@@ -207,7 +207,7 @@ export const post: BlogPost = {
         Premium becomes the less expensive option starting with your 8th confirmed sit. New members
         using my{' '}
         <a href={REFERRALS.THS.link} target="_blank" rel="noopener noreferrer">
-          referral link
+          invite link
         </a>{' '}
         receive <strong>{REFERRALS.THS.ratePercent} off</strong> their first year's membership. That
         brings the prices to approximately{' '}

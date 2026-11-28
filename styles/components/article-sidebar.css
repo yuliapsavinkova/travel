@@ -122,8 +122,15 @@
 }
 
 /* --------------------------------------------------------------------------
-   2. Featured Member Callout Card
+   2. Featured Member Callout Cards
    -------------------------------------------------------------------------- */
+.sidebar-callout-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  width: 100%;
+}
+
 .sidebar-callout-card {
   background: var(--color-bg-secondary);
   border: 1px solid var(--color-border-bold);
@@ -134,15 +141,20 @@
   gap: var(--s-2);
 }
 
+.sidebar-callout-card-secondary {
+  background: var(--color-bg-surface);
+  border-color: var(--color-border-primary);
+}
+
 @media (min-width: 1025px) {
-  .detail-sidebar .sidebar-callout-card {
+  .detail-sidebar .sidebar-callout-stack {
     position: sticky;
     top: var(--h-header);
   }
 }
 
 @media (max-width: 1024px) {
-  .detail-sidebar .sidebar-callout-card {
+  .detail-sidebar .sidebar-callout-card:not(.sidebar-callout-card-secondary) {
     display: none;
   }
 }
@@ -181,6 +193,7 @@
 .sidebar-callout-cta {
   width: 100%;
   max-width: 100%;
+  margin-top: auto;
 }
 
 /* --------------------------------------------------------------------------

@@ -156,7 +156,7 @@ export const post: BlogPost = {
       <div className="prose-end">
         <strong>Looking for a Trusted Sitter?</strong>
         If you use TrustedHousesitters, where their built-in Welcome Guide template makes sharing
-        all of this simple, you can use my referral link for{' '}
+        all of this simple, you can use my invite link for{' '}
         <a href={REFERRALS.THS.link} target="_blank" rel="noopener noreferrer">
           {REFERRALS.THS.ratePercent} off your membership
         </a>
