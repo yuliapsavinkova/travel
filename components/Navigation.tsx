@@ -1,15 +1,11 @@
 'use client';
 
-import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { NAV_ITEMS } from '../site-config';
-import { trackContactModalOpen } from '../utils/analytics';
 import BrandLogo from './BrandLogo';
 import { MenuIcon, XIcon } from './Icons';
-
-const ContactForm = dynamic(() => import('./ContactForm'), { ssr: false });
 
 interface NavigationProps {
   blogPaths?: string[];
@@ -20,7 +16,6 @@ const STATIC_BLOG_ROUTES = new Set(['/sitters-guides', '/homeowners-guides']);
 
 const Navigation = ({ blogPaths = [], resourcePaths = [] }: NavigationProps) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isContactOpen, setIsContactOpen] = useState(false);
   const [isHidden, setIsHidden] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const lastScrollY = useRef(0);
@@ -56,14 +51,7 @@ const Navigation = ({ blogPaths = [], resourcePaths = [] }: NavigationProps) => 
   }, [isMobileMenuOpen]);
 
   useEffect(() => {
-    const handleOpenContact = () => setIsContactOpen(true);
-    window.addEventListener('open-contact-portal', handleOpenContact);
-    return () => window.removeEventListener('open-contact-portal', handleOpenContact);
-  }, []);
-
-  useEffect(() => {
-    const isOverlayOpen = isMobileMenuOpen || isContactOpen;
-    if (!isOverlayOpen) return;
+    if (!isMobileMenuOpen) return;
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
@@ -71,7 +59,6 @@ const Navigation = ({ blogPaths = [], resourcePaths = [] }: NavigationProps) => 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         setIsMobileMenuOpen(false);
-        setIsContactOpen(false);
       }
     };
 
@@ -80,7 +67,7 @@ const Navigation = ({ blogPaths = [], resourcePaths = [] }: NavigationProps) => 
       document.body.style.overflow = previousOverflow;
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [isMobileMenuOpen, isContactOpen]);
+  }, [isMobileMenuOpen]);
 
   useEffect(() => {
     if (pathname) {
@@ -126,16 +113,9 @@ const Navigation = ({ blogPaths = [], resourcePaths = [] }: NavigationProps) => 
             </div>
 
             <div className="nav-action-group">
-              <button
-                type="button"
-                className="btn-gold desktop-only"
-                onClick={() => {
-                  trackContactModalOpen({ placement: 'header_desktop' });
-                  setIsContactOpen(true);
-                }}
-              >
-                Contact
-              </button>
+              <Link href="/sitters-guides" className="btn-gold desktop-only">
+                Guides
+              </Link>
               <button
                 type="button"
                 className="mobile-toggle"
@@ -168,29 +148,16 @@ const Navigation = ({ blogPaths = [], resourcePaths = [] }: NavigationProps) => 
                 {item.label}
               </Link>
             ))}
-            <button
-              type="button"
+            <Link
+              href="/sitters-guides"
               className="mobile-menu-item mobile-menu-cta"
-              onClick={() => {
-                trackContactModalOpen({ placement: 'header_mobile' });
-                setIsMobileMenuOpen(false);
-                setIsContactOpen(true);
-              }}
+              onClick={() => setIsMobileMenuOpen(false)}
             >
-              Contact Me
-            </button>
+              Guides
+            </Link>
           </div>
         </div>
       </div>
-
-      {isContactOpen && (
-        <div className="portal-overlay" role="dialog" aria-modal="true" aria-label="Contact Yulia">
-          <div className="portal-bg" aria-hidden="true" onClick={() => setIsContactOpen(false)} />
-          <div className="portal-modal hide-scrollbar">
-            <ContactForm onClose={() => setIsContactOpen(false)} />
-          </div>
-        </div>
-      )}
     </>
   );
 };

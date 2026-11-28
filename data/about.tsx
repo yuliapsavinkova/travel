@@ -1,5 +1,9 @@
 import React from 'react';
-import { REFERRALS, YULIA_SITTER_JOURNEY } from '../types';
+import { type ContentDate, REFERRALS, YULIA_SITTER_JOURNEY } from '../types';
+
+export const aboutMeta: { date: ContentDate; updatedDate?: ContentDate } = {
+  date: 'August 29, 2026',
+};
 
 export const body = (
   <>

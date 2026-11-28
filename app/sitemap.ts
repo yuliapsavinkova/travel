@@ -1,25 +1,27 @@
 import type { MetadataRoute } from 'next';
+import { aboutMeta } from '../data/about';
+import { disclosureMeta } from '../data/disclosure';
+import { faqMeta } from '../data/faqs';
 import { BLOG_POSTS, HOMEOWNER_POSTS, SITTER_POSTS } from '../data/house-sitting/house-sitting';
+import { privacyMeta } from '../data/privacy-policy';
 import { ALL_RESOURCES } from '../data/resources/resources';
 import { TRAVEL_GUIDES } from '../data/travel/travel';
 import { toAbsoluteUrl, toIsoDate } from '../utils/content';
 
 const SITE_URL = 'https://sitterjourney.com';
-const DEFAULT_DATE = new Date('2026-01-09T00:00:00Z');
 
-function resolveLastModified(date?: string, fallback: Date = DEFAULT_DATE): Date {
+function resolveLastModified(date?: string, fallback?: Date): Date | undefined {
   const iso = toIsoDate(date);
   return iso ? new Date(`${iso}T00:00:00Z`) : fallback;
 }
 
 function getLatestDate(
-  items: Array<{ date?: string; updatedDate?: string }>,
-  fallback: Date = DEFAULT_DATE
-): Date {
-  let latest = fallback;
+  items: Array<{ date?: string; updatedDate?: string }>
+): Date | undefined {
+  let latest: Date | undefined;
   for (const item of items) {
-    const candidate = resolveLastModified(item.updatedDate || item.date, fallback);
-    if (candidate.getTime() > latest.getTime()) {
+    const candidate = resolveLastModified(item.updatedDate || item.date);
+    if (candidate && (!latest || candidate.getTime() > latest.getTime())) {
       latest = candidate;
     }
   }
@@ -35,16 +37,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const latestHomeownerDate = getLatestDate(HOMEOWNER_POSTS);
   const latestResourceDate = getLatestDate(ALL_RESOURCES);
   const latestTravelDate = getLatestDate(TRAVEL_GUIDES);
-  const latestSiteDate = new Date(
-    Math.max(
-      latestSitterDate.getTime(),
-      latestHomeownerDate.getTime(),
-      latestResourceDate.getTime(),
-      latestTravelDate.getTime()
-    )
-  );
+  const faqDate = resolveLastModified(faqMeta.updatedDate || faqMeta.date);
+  const aboutDate = resolveLastModified(aboutMeta.updatedDate || aboutMeta.date);
+  const disclosureDate = resolveLastModified(disclosureMeta.updatedDate || disclosureMeta.date);
+  const privacyDate = resolveLastModified(privacyMeta.updatedDate || privacyMeta.date);
 
-  // Core static & archive pages with deterministic lastModified dates
+  const siteDates = [
+    latestSitterDate,
+    latestHomeownerDate,
+    latestResourceDate,
+    latestTravelDate,
+    faqDate,
+  ].filter((d): d is Date => Boolean(d));
+
+  const latestSiteDate =
+    siteDates.length > 0
+      ? new Date(Math.max(...siteDates.map((d) => d.getTime())))
+      : undefined;
+
   const staticPages: MetadataRoute.Sitemap = [
     {
       url: SITE_URL,
@@ -79,26 +89,26 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${SITE_URL}/faq`,
-      lastModified: latestSiteDate,
+      lastModified: faqDate,
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
       url: `${SITE_URL}/about`,
-      lastModified: new Date('2026-08-29T00:00:00Z'),
+      lastModified: aboutDate,
       changeFrequency: 'monthly',
       priority: 0.75,
       images: [escapeXmlUrl(`${SITE_URL}/yulia-with-dog.jpg`)],
     },
     {
       url: `${SITE_URL}/disclosure`,
-      lastModified: new Date('2026-01-09T00:00:00Z'),
+      lastModified: disclosureDate,
       changeFrequency: 'yearly',
       priority: 0.3,
     },
     {
       url: `${SITE_URL}/privacy`,
-      lastModified: new Date('2026-01-09T00:00:00Z'),
+      lastModified: privacyDate,
       changeFrequency: 'yearly',
       priority: 0.3,
     },

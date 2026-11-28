@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TWO-COLUMN EDITORIAL HERO
+   TWO-COLUMN EDITORIAL HERO & SHARED HERO TEXT STACK
    Text on the Left, Image on the Right
    ========================================================================== */
 
@@ -18,21 +18,24 @@
   min-height: 24rem;
 }
 
-.hero-col-text {
+:is(.hero-col-text, .hero-home-text) {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   text-align: left;
-  z-index: 2;
   width: 100%;
 }
 
-.hero-col-text .hero-socials-wrapper {
+.hero-col-text {
+  z-index: 2;
+}
+
+:is(.hero-col-text, .hero-home-text) .hero-socials-wrapper {
   justify-content: flex-start;
   margin-bottom: 0.875rem;
 }
 
-.hero-col-text .display-title {
+:is(.hero-col-text, .hero-home-text) .display-title {
   text-align: left;
   margin-bottom: 1rem;
   line-height: 1.15;
@@ -46,7 +49,7 @@
   word-break: keep-all;
 }
 
-.hero-col-text .hero-paragraph {
+:is(.hero-col-text, .hero-home-text) .hero-paragraph {
   text-align: left;
   margin: 0 0 1.5rem 0;
   max-width: 32rem;
@@ -55,7 +58,7 @@
   color: var(--color-text-secondary);
 }
 
-.hero-col-text .hero-button-group {
+:is(.hero-col-text, .hero-home-text) .hero-button-group {
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -64,8 +67,7 @@
   margin-top: 0;
 }
 
-.hero-col-text .hero-button-group .btn-gold,
-.hero-col-text .hero-button-group .secondary-btn {
+:is(.hero-col-text, .hero-home-text) .hero-button-group :is(.btn-gold, .secondary-btn) {
   white-space: nowrap;
   flex-shrink: 0;
 }
@@ -148,7 +150,6 @@
 
   .hero-col-text .hero-button-group {
     justify-content: center;
-    flex-wrap: nowrap;
     gap: 0.75rem;
   }
 
@@ -166,7 +167,7 @@
     padding-bottom: 1.25rem;
   }
 
-  .hero-col-text .display-title {
+  :is(.hero-col-text, .hero-home-text) .display-title {
     font-size: clamp(1.85rem, 8vw, 2.35rem);
   }
 
@@ -175,15 +176,13 @@
     margin-bottom: 1.25rem;
   }
 
-  .hero-col-text .hero-button-group {
+  :is(.hero-col-text, .hero-home-text) .hero-button-group {
     width: 100%;
     justify-content: center;
     gap: 0.5rem;
-    flex-wrap: nowrap;
   }
 
-  .hero-col-text .hero-button-group .btn-gold,
-  .hero-col-text .hero-button-group .secondary-btn {
+  :is(.hero-col-text, .hero-home-text) .hero-button-group :is(.btn-gold, .secondary-btn) {
     flex: 1 1 auto;
     padding: 0.625rem 0.75rem;
     font-size: 0.6875rem;

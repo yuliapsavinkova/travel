@@ -1,4 +1,8 @@
-import { type FAQItem, REFERRALS } from '../types';
+import { type ContentDate, type FAQItem, REFERRALS } from '../types';
+
+export const faqMeta: { date: ContentDate; updatedDate?: ContentDate } = {
+  date: 'November 23, 2026',
+};
 
 // =====================================================
 // 1. FOR HOUSE SITTERS

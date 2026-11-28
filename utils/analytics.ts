@@ -255,7 +255,7 @@ export function trackInArticleReferralClick(options: {
  * Triggered when a visitor opens or submits the contact message modal.
  */
 export function trackContactModalOpen(options?: {
-  placement?: 'header_desktop' | 'header_mobile' | 'footer' | 'about_page' | 'general';
+  placement?: 'footer' | 'about_page' | 'general';
 }): void {
   const currentPath = typeof window !== 'undefined' ? window.location.pathname : '';
   const currentTitle = typeof document !== 'undefined' ? document.title : '';

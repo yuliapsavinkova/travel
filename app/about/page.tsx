@@ -3,7 +3,7 @@ import { ContactTrigger, EmailTrigger } from '../../components/ClientTriggers';
 import CommonDetail from '../../components/CommonDetail';
 import ContentRenderer from '../../components/ContentRenderer';
 import { MailIcon, MessageSquareIcon } from '../../components/Icons';
-import { body as aboutBody } from '../../data/about';
+import { aboutMeta, body as aboutBody } from '../../data/about';
 import { SITE_CONFIG } from '../../site-config';
 
 export const metadata: Metadata = {
@@ -93,7 +93,8 @@ export default function AboutPage() {
       <CommonDetail
         image="/yulia-with-dog.jpg"
         title="About Yulia"
-        date="August 29, 2026"
+        date={aboutMeta.date}
+        updatedDate={aboutMeta.updatedDate}
         prevLink={{ label: 'Go to', title: 'Blog', href: '/sitters-guides' }}
         nextLink={{ label: 'Go to', title: 'Resources', href: '/resources' }}
       >

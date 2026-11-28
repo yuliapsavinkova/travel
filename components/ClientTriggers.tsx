@@ -1,8 +1,11 @@
 'use client';
 
-import type { CSSProperties, MouseEvent, ReactNode } from 'react';
+import dynamic from 'next/dynamic';
+import { type CSSProperties, type MouseEvent, type ReactNode, useCallback, useState } from 'react';
 import { SITE_CONFIG } from '../site-config';
 import { trackContactModalOpen, trackSocialClick } from '../utils/analytics';
+
+const ContactForm = dynamic(() => import('./ContactForm'), { ssr: false });
 
 interface ContactTriggerProps {
   label?: string;
@@ -13,7 +16,7 @@ interface ContactTriggerProps {
 }
 
 /**
- * ContactTrigger triggers the global contact modal.
+ * ContactTrigger lazy-loads and opens the contact modal only when clicked.
  */
 export const ContactTrigger = ({
   label,
@@ -22,6 +25,9 @@ export const ContactTrigger = ({
   style,
   ariaLabel,
 }: ContactTriggerProps) => {
+  const [isOpen, setIsOpen] = useState(false);
+  const handleClose = useCallback(() => setIsOpen(false), []);
+
   const handleOpen = (event: MouseEvent<HTMLButtonElement>) => {
     const button = event.currentTarget;
     const isFooter = Boolean(button.closest('#site-footer, footer'));
@@ -29,19 +35,22 @@ export const ContactTrigger = ({
     const placement = isFooter ? 'footer' : isAboutPage ? 'about_page' : 'general';
 
     trackContactModalOpen({ placement });
-    window.dispatchEvent(new CustomEvent('open-contact-portal'));
+    setIsOpen(true);
   };
 
   return (
-    <button
-      className={className}
-      style={style}
-      onClick={handleOpen}
-      type="button"
-      aria-label={ariaLabel}
-    >
-      {children ?? label}
-    </button>
+    <>
+      <button
+        className={className}
+        style={style}
+        onClick={handleOpen}
+        type="button"
+        aria-label={ariaLabel}
+      >
+        {children ?? label}
+      </button>
+      {isOpen && <ContactForm onClose={handleClose} />}
+    </>
   );
 };
 

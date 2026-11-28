@@ -25,30 +25,38 @@
 }
 
 .hero-home-media::before {
+  --hero-fade-none: linear-gradient(transparent, transparent);
+  --hero-fade-top: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--color-bg-primary) 68%, transparent) 0%,
+    color-mix(in srgb, var(--color-bg-primary) 22%, transparent) 8%,
+    transparent 16%
+  );
+  --hero-fade-left: linear-gradient(
+    to right,
+    var(--color-bg-primary) 0%,
+    color-mix(in srgb, var(--color-bg-primary) 85%, transparent) 8%,
+    color-mix(in srgb, var(--color-bg-primary) 35%, transparent) 18%,
+    transparent 28%
+  );
+  --hero-fade-right: var(--hero-fade-none);
+  --hero-fade-bottom: linear-gradient(
+    to top,
+    var(--color-bg-primary) 0%,
+    color-mix(in srgb, var(--color-bg-primary) 45%, transparent) 10%,
+    transparent 24%
+  );
+
   content: "";
   position: absolute;
   inset: 0;
   z-index: 2;
   pointer-events: none;
-  background: linear-gradient(
-      to bottom,
-      color-mix(in srgb, var(--color-bg-primary) 68%, transparent) 0%,
-      color-mix(in srgb, var(--color-bg-primary) 22%, transparent) 8%,
-      transparent 16%
-    ),
-    linear-gradient(
-      to right,
-      var(--color-bg-primary) 0%,
-      color-mix(in srgb, var(--color-bg-primary) 85%, transparent) 8%,
-      color-mix(in srgb, var(--color-bg-primary) 35%, transparent) 18%,
-      transparent 28%
-    ),
-    linear-gradient(
-      to top,
-      var(--color-bg-primary) 0%,
-      color-mix(in srgb, var(--color-bg-primary) 45%, transparent) 10%,
-      transparent 24%
-    );
+  background:
+    var(--hero-fade-top),
+    var(--hero-fade-left),
+    var(--hero-fade-right),
+    var(--hero-fade-bottom);
 }
 
 .hero-home-image {
@@ -62,49 +70,18 @@
 }
 
 .hero-home-text {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
-  width: 100%;
   max-width: 28rem;
 }
 
-.hero-home-text .hero-socials-wrapper {
-  justify-content: flex-start;
-  margin-bottom: 0.875rem;
-}
-
 .hero-home-text .display-title {
-  text-align: left;
-  margin-bottom: 1rem;
   line-height: 1.12;
-  color: var(--color-text-primary);
   font-weight: 400;
-  font-size: clamp(2.5rem, 5.2vw, 4.15rem);
 }
 
-.hero-home-text .hero-paragraph {
-  text-align: left;
-  margin: 0 0 1.5rem 0;
-  max-width: 32rem;
-  font-size: 1.125rem;
-  line-height: 1.6;
-  color: var(--color-text-secondary);
-}
-
-.hero-home-text .hero-button-group {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  flex-wrap: nowrap;
-  gap: 0.875rem;
-}
-
-.hero-home-text .hero-button-group .btn-gold,
-.hero-home-text .hero-button-group .secondary-btn {
-  white-space: nowrap;
-  flex-shrink: 0;
+@media (min-width: 481px) {
+  .hero-home-text .display-title {
+    font-size: clamp(2.5rem, 5.2vw, 4.15rem);
+  }
 }
 
 .hero-home > .section-divider {
@@ -112,6 +89,46 @@
   bottom: -1px;
   left: 0;
   margin-top: 0;
+}
+
+/* Large & ultrawide screens: cap image below native 1000x1000 and feather all 4 sides */
+@media (min-width: 1440px), (min-width: 769px) and (min-height: 960px) {
+  .hero-home {
+    min-height: min(100svh, 1000px);
+  }
+
+  .hero-home-media {
+    top: 50%;
+    bottom: auto;
+    right: max(0px, calc(50% - 760px));
+    width: min(68%, 980px);
+    height: min(100%, 920px);
+    transform: translateY(-50%);
+  }
+
+  .hero-home-media::before {
+    --hero-fade-top: linear-gradient(
+      to bottom,
+      var(--color-bg-primary) 0%,
+      color-mix(in srgb, var(--color-bg-primary) 75%, transparent) 6%,
+      color-mix(in srgb, var(--color-bg-primary) 25%, transparent) 14%,
+      transparent 24%
+    );
+    --hero-fade-right: linear-gradient(
+      to left,
+      var(--color-bg-primary) 0%,
+      color-mix(in srgb, var(--color-bg-primary) 75%, transparent) 6%,
+      color-mix(in srgb, var(--color-bg-primary) 25%, transparent) 14%,
+      transparent 24%
+    );
+    --hero-fade-bottom: linear-gradient(
+      to top,
+      var(--color-bg-primary) 0%,
+      color-mix(in srgb, var(--color-bg-primary) 75%, transparent) 7%,
+      color-mix(in srgb, var(--color-bg-primary) 25%, transparent) 15%,
+      transparent 26%
+    );
+  }
 }
 
 /* Tablet landscape / small desktop: keep side-by-side without crowding text */
@@ -156,18 +173,19 @@
   }
 
   .hero-home-media::before {
-    background: linear-gradient(
-        to bottom,
-        var(--color-bg-primary) 0%,
-        color-mix(in srgb, var(--color-bg-primary) 40%, transparent) 10%,
-        transparent 22%
-      ),
-      linear-gradient(
-        to top,
-        var(--color-bg-primary) 0%,
-        color-mix(in srgb, var(--color-bg-primary) 35%, transparent) 10%,
-        transparent 24%
-      );
+    --hero-fade-left: var(--hero-fade-none);
+    --hero-fade-top: linear-gradient(
+      to bottom,
+      var(--color-bg-primary) 0%,
+      color-mix(in srgb, var(--color-bg-primary) 40%, transparent) 10%,
+      transparent 22%
+    );
+    --hero-fade-bottom: linear-gradient(
+      to top,
+      var(--color-bg-primary) 0%,
+      color-mix(in srgb, var(--color-bg-primary) 35%, transparent) 10%,
+      transparent 24%
+    );
   }
 
   .hero-home > .section-divider {
@@ -214,6 +232,11 @@
 
   .hero-home-text .hero-button-group {
     justify-content: center;
+  }
+}
+
+@media (min-width: 481px) and (max-width: 768px) {
+  .hero-home-text .hero-button-group {
     gap: 0.75rem;
   }
 }
@@ -232,26 +255,7 @@
     padding-bottom: var(--s-6);
   }
 
-  .hero-home-text .display-title {
-    font-size: clamp(1.85rem, 8vw, 2.35rem);
-  }
-
   .hero-home-text .hero-paragraph {
     font-size: 0.9375rem;
-  }
-
-  .hero-home-text .hero-button-group {
-    width: 100%;
-    gap: 0.5rem;
-  }
-
-  .hero-home-text .hero-button-group .btn-gold,
-  .hero-home-text .hero-button-group .secondary-btn {
-    flex: 1 1 auto;
-    padding: 0.625rem 0.75rem;
-    font-size: 0.6875rem;
-    letter-spacing: 0.08em;
-    text-align: center;
-    justify-content: center;
   }
 }

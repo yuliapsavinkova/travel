@@ -1,5 +1,10 @@
 import React from 'react';
 import { SITE_CONFIG } from '../site-config';
+import type { ContentDate } from '../types';
+
+export const privacyMeta: { date: ContentDate; updatedDate?: ContentDate } = {
+  date: 'January 9, 2026',
+};
 
 export const privacyPolicyContent = (
   <>

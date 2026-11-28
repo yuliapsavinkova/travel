@@ -13,7 +13,17 @@ export default function SurfHorizon({
 }: SurfHorizonProps) {
   return (
     <div className={`surf-horizon ${className}`.trim()}>
-      <Image src={src} alt={alt} fill sizes="100vw" className="surf-image" />
+      <div className="surf-stage-bounds">
+        <div className="surf-media-frame">
+          <Image
+            src={src}
+            alt={alt}
+            fill
+            sizes="(max-width: 960px) 114vw, 1100px"
+            className="surf-image"
+          />
+        </div>
+      </div>
     </div>
   );
 }

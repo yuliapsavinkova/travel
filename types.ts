@@ -94,7 +94,7 @@ type MonthName =
   | 'December';
 
 /** Standard human-readable date format (e.g., "November 23, 2026") */
-type ContentDate = `${MonthName} ${number}, ${number}`;
+export type ContentDate = `${MonthName} ${number}, ${number}`;
 
 export interface BlogPost {
   id: string;

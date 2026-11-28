@@ -1,5 +1,9 @@
 import React from 'react';
-import { REFERRALS } from '../types';
+import { type ContentDate, REFERRALS } from '../types';
+
+export const disclosureMeta: { date: ContentDate; updatedDate?: ContentDate } = {
+  date: 'January 9, 2026',
+};
 
 export const disclosureContent = (
   <>

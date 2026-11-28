@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import CommonDetail from '../../components/CommonDetail';
 import ContentRenderer from '../../components/ContentRenderer';
-import { disclosureContent } from '../../data/disclosure';
+import { disclosureContent, disclosureMeta } from '../../data/disclosure';
 
 export const metadata: Metadata = {
   title: 'Invite & Link Disclosure | Sitter Journey',
@@ -16,7 +16,8 @@ export default function DisclosurePage() {
     <CommonDetail
       image="https://images.unsplash.com/photo-1586769852836-bc069f19e1b6?auto=format&fit=crop&q=80&w=2400"
       title="Link Disclosure."
-      date="January 9, 2026"
+      date={disclosureMeta.date}
+      updatedDate={disclosureMeta.updatedDate}
     >
       <div className="flex-col">
         <ContentRenderer content={disclosureContent} />
