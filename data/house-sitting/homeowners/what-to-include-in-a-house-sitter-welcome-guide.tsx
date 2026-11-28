@@ -22,8 +22,7 @@ export const post: BlogPost = {
   category: 'Guide',
   location: 'Global',
   sortOrder: 3,
-  imageUrl:
-    'https://images.unsplash.com/photo-1554995207-c18c203602cb?auto=format&fit=crop&q=80&w=1200',
+  imageUrl: '/cute-cat-in-blankets.jpeg',
   ctaLabel: REFERRALS.THS.label,
   ctaLink: REFERRALS.THS.link,
   audience: ['Homeowners'],

@@ -23,7 +23,9 @@ export const post: BlogPost = {
   category: 'Guide',
   location: 'Global',
   sortOrder: 4,
-  imageUrl: '/yulia-with-dog.jpg',
+  imageUrl:
+    'https://images.unsplash.com/photo-1563986768609-322da13575f3?q=80&w=2070&auto=format&fit=crop',
+
   ctaLabel: REFERRALS.THS.label,
   ctaLink: REFERRALS.THS.link,
   audience: ['Homeowners'],
@@ -160,8 +162,8 @@ export const post: BlogPost = {
 
       <div className="prose-end">
         <strong>Ready to Find the Right Sitter?</strong>
-        Whether you interview sitters through TrustedHousesitters, where you can use my invite
-        link for{' '}
+        Whether you interview sitters through TrustedHousesitters, where you can use my invite link
+        for{' '}
         <a href={REFERRALS.THS.link} target="_blank" rel="noopener noreferrer">
           {REFERRALS.THS.ratePercent} off your membership
         </a>
