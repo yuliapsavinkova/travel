@@ -97,8 +97,11 @@
   color: var(--color-text-primary);
 }
 
+.home-feature-paragraph:has(+ .home-feature-paragraph) {
+  margin-bottom: var(--s-4);
+}
+
 /* Metadata Groups */
-.home-metadata-group,
 .home-metadata-group-dim {
   display: flex;
   justify-content: center;
@@ -106,13 +109,9 @@
   gap: var(--s-6);
   flex-wrap: wrap;
   width: 100%;
-}
-
-.home-metadata-group-dim {
   opacity: 0.75;
 }
 
-.home-metadata-group .metadata-item,
 .home-metadata-group-dim .metadata-item {
   margin: 0 !important;
   color: var(--color-brand-primary);
@@ -185,7 +184,7 @@
     padding: var(--s-6) var(--s-4);
   }
 
-  .home-metadata-group {
+  .home-metadata-group-dim {
     gap: var(--s-4);
   }
 

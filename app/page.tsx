@@ -4,7 +4,7 @@ import Link from 'next/link';
 import HomeHero from '../components/HomeHero';
 import { StarIcon } from '../components/Icons';
 import SectionDivider from '../components/SectionDivider';
-import { SITE_STATS } from '../site-config';
+// import { SITE_STATS } from '../site-config';
 import { DEFAULT_OG_IMAGE } from '../utils/content';
 
 export const metadata: Metadata = {
@@ -73,10 +73,10 @@ export default function HomePage() {
         {/* SECTION: MISSION / TOP ARTICLES */}
         <section className="home-section-wrap text-center" id="mission">
           <h2 className="display-title display-title-md">
-            How to start <span className="serif-italic">your journey</span>
+            Where to start
           </h2>
           <p className="hero-paragraph home-section-intro">
-            Top 3 Articles to Get You Started on Your Own Journey
+            Top 3 Articles to Get You Started
           </p>
 
           <div className="grid-standard">
@@ -130,7 +130,7 @@ export default function HomePage() {
           <div className="home-section-footer">
             <Link href="/sitters-guides" className="home-footer-link">
               <span>or explore all </span>
-              <span className="serif-italic">sitter guides &rarr;</span>
+              <span className="serif-italic">guides &rarr;</span>
             </Link>
           </div>
         </section>
@@ -138,40 +138,11 @@ export default function HomePage() {
 
       <SectionDivider />
 
-      {/* SECTION: LESSONS / DOCUMENTATION */}
-      <div className="container">
-        <section className="home-section-wrap text-center">
-          <div className="glass-card home-feature-card">
-            <h2 className="display-title display-title-md">
-              Lessons <span className="serif-italic">from My Journey</span>
-            </h2>
-            <p className="hero-paragraph home-feature-paragraph">
-              I am documenting every lesson, success, and technical detail here. Whether you want to
-              travel for a few days, a month, or a year, hope my insights from experience as a solo
-              female traveler will help you plan yours.
-            </p>
-            <div className="home-metadata-group">
-              <span className="metadata-item">
-                <StarIcon size={14} /> {SITE_STATS.clientRating} Sitter Rating
-              </span>
-              <span className="metadata-item">
-                <StarIcon size={14} /> {SITE_STATS.sitsCompleted} Sits Completed
-              </span>
-              <span className="metadata-item">
-                <StarIcon size={14} /> Solo Travel Insights
-              </span>
-            </div>
-          </div>
-        </section>
-      </div>
-
-      <SectionDivider />
-
-      {/* SECTION: PERSPECTIVE / STATS */}
+      {/* SECTION: PERSPECTIVE / STATS
       <div className="container">
         <section className="home-section-wrap text-center" id="perspective">
           <h2 className="display-title display-title-md">
-            Travel <span className="serif-italic">& Life</span>
+            Travel &amp; Life
           </h2>
           <p className="hero-paragraph home-section-intro">
             I Have Visited {SITE_STATS.countriesCount} Countries, {SITE_STATS.statesCount} States,
@@ -221,28 +192,37 @@ export default function HomePage() {
       </div>
 
       <SectionDivider />
+      */}
 
       {/* SECTION: ROADMAP */}
       <div className="container">
         <section className="home-section-wrap text-center">
           <div className="glass-card home-feature-card">
             <h2 className="display-title display-title-md">
-              What Comes <span className="serif-italic">Next</span>
+              What Comes Next
             </h2>
             <p className="hero-paragraph home-feature-paragraph">
-              I’m still building this out, so check back as the site grows. I’ll keep sharing
-              packing tips, real budget breakdowns, and the practical lessons I have learned from
-              house sitting and traveling full time.
+              I&apos;m still building this out, so check back as the site grows. I&apos;ll keep
+              sharing house sitting stories, travel and packing tips, minimalist living, and the
+              lessons I&apos;m learning along the way.
+            </p>
+            <p className="hero-paragraph home-feature-paragraph">
+              My life is designed around intentional living and location independence. I&apos;m
+              exploring alternative ways to live comfortably while building a business, all in pursuit
+              of a lifestyle that gives you time for the things you love.
+            </p>
+            <p className="hero-paragraph home-feature-paragraph">
+              Stick around. The best is yet to come.
             </p>
             <div className="home-metadata-group-dim">
               <span className="metadata-item">
-                <StarIcon size={14} /> Packing Lists
+                <StarIcon size={14} /> House Sitting
               </span>
               <span className="metadata-item">
-                <StarIcon size={14} /> Sitter Hacks
+                <StarIcon size={14} /> Travel &amp; Packing
               </span>
               <span className="metadata-item">
-                <StarIcon size={14} /> Safety Tips
+                <StarIcon size={14} /> Minimalism
               </span>
             </div>
           </div>

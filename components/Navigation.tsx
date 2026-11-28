@@ -148,13 +148,6 @@ const Navigation = ({ blogPaths = [], resourcePaths = [] }: NavigationProps) => 
                 {item.label}
               </Link>
             ))}
-            <Link
-              href="/sitters-guides"
-              className="mobile-menu-item mobile-menu-cta"
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              Guides
-            </Link>
           </div>
         </div>
       </div>

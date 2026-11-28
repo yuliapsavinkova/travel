@@ -120,7 +120,7 @@ export default function TravelPage() {
       <div className="container section-margin">
         <header className="text-center section-margin" id="guides">
           <h2 className="display-title display-title-md">
-            My <span className="serif-italic">Guides.</span>
+            My Guides.
           </h2>
         </header>
 
