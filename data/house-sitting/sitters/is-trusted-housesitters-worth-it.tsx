@@ -94,7 +94,7 @@ export const post: BlogPost = {
         </div>
       </div>
 
-      <h2>The Real 2026 Breakeven Math</h2>
+      <h2 id="breakeven-math">The Real 2026 Breakeven Math</h2>
       <p>
         Most hesitation comes from the annual fee. Here's the current reality, and if you want to
         dig deeper into which tier fits your travel pace, I break it all down in{' '}
@@ -158,7 +158,7 @@ export const post: BlogPost = {
         schedule can bend around a sit's dates, you're already most of the way there.
       </p>
 
-      <h2>Who Is It Not For?</h2>
+      <h2 id="who-is-it-not-for">Who Is It Not For?</h2>
       <p>
         It is not for people who do not genuinely love pets. For me, having pets around adds warmth,
         routine, and companionship. It turns a temporary place into a home and enhances the

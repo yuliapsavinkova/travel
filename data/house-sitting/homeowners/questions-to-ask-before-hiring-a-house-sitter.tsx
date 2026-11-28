@@ -109,7 +109,7 @@ export const post: BlogPost = {
         </ul>
       </div>
 
-      <h2>3. Home Respect, Guests &amp; Communication</h2>
+      <h2 id="home-respect-and-boundaries">3. Home Respect, Guests &amp; Communication</h2>
       <p>Clear boundaries prevent awkward surprises mid-trip:</p>
       <ul>
         <li>
@@ -128,7 +128,7 @@ export const post: BlogPost = {
 
       {/* Draft note: Add 2–3 bullet points of questions you always love hearing from homeowners (or green flags you notice). */}
 
-      <h2>4. Quick Green Flags vs. Red Flags</h2>
+      <h2 id="green-flags-red-flags">4. Quick Green Flags vs. Red Flags</h2>
       <div className="prose-accent-box variant-highlight">
         <span className="accent-box-label">What to Watch For</span>
         <p className="serif-italic">

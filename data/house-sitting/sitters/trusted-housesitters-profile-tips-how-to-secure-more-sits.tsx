@@ -54,7 +54,7 @@ export const post: BlogPost = {
         clarity and showing reliability.
       </p>
 
-      <h2>1. Profile Photos: Get This Right First</h2>
+      <h2 id="profile-photos">1. Profile Photos: Get This Right First</h2>
       <p>
         Having good photos sets you up for success. Choose images that are clear and well lit.
         Owners often look at your photos before they read a single word of your bio.
@@ -91,7 +91,7 @@ export const post: BlogPost = {
         aspectRatio="3/2"
       />
 
-      <h2>2. Profile Content: Write for Owners, Not for Yourself</h2>
+      <h2 id="profile-content">2. Profile Content: Write for Owners, Not for Yourself</h2>
       <p>
         When owners look through profiles, they mainly want to know whether they can picture you
         caring for their home and pet. I have found it helps to skip long travel manifestos or
@@ -135,7 +135,7 @@ export const post: BlogPost = {
         </div>
       </div>
 
-      <h2>3. Show Responsibility and Cleanliness</h2>
+      <h2 id="responsibility-and-cleanliness">3. Show Responsibility and Cleanliness</h2>
       <p>
         This matters more than personality. Be explicit about how you handle homes and routines.
       </p>

@@ -63,7 +63,7 @@ export const post: BlogPost = {
 
       {/* Draft note: Add 1–2 short personal observations here about what immediately puts you at ease on arrival vs. common small oversights homeowners miss when rushing to pack. */}
 
-      <h2>1. Ready the Living &amp; Sleeping Spaces</h2>
+      <h2 id="living-and-sleeping-spaces">1. Ready the Living &amp; Sleeping Spaces</h2>
       <p>
         A sitter settles in faster and focuses right away on your pets when the basics are ready for
         them upon arrival:
@@ -89,7 +89,7 @@ export const post: BlogPost = {
 
       {/* Draft note: Expand with your preferred sleeping/remote-work workspace detail (e.g., desk chair, outlet access, lighting) if helpful for traveling sitters. */}
 
-      <h2>2. Stock Pet Food, Supplies &amp; Backups</h2>
+      <h2 id="stock-pet-supplies">2. Stock Pet Food, Supplies &amp; Backups</h2>
       <p>
         Running out of kibble, litter, or medication mid-trip creates avoidable stress. Aim to have
         enough supplies on hand to cover your full trip plus a few extra buffer days in case travel

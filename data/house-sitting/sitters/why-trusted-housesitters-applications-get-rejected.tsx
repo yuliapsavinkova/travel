@@ -51,7 +51,7 @@ export const post: BlogPost = {
         ones you can influence and the ones that are completely out of your hands.
       </p>
 
-      <h2>1. Rejection Factors You Can Control</h2>
+      <h2 id="factors-you-can-control">1. Rejection Factors You Can Control</h2>
       <ul>
         <li>
           <strong>Limited Reviews:</strong> Without verified proof on the platform, you are seen as
@@ -80,7 +80,7 @@ export const post: BlogPost = {
         </li>
       </ul>
 
-      <h2>2. Rejection Factors You Cannot Control</h2>
+      <h2 id="factors-you-cannot-control">2. Rejection Factors You Cannot Control</h2>
       <p>
         When these factors are at play, the best strategy is simply to move on to the next
         opportunity immediately.

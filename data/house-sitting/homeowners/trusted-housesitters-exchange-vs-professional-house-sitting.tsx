@@ -71,7 +71,7 @@ export const post: BlogPost = {
         work in practice.
       </p>
 
-      <h2>How Exchange and Professional Sitting Compare</h2>
+      <h2 id="how-they-compare">How Exchange and Professional Sitting Compare</h2>
 
       {/* Comparison 1: How They Work (facts only) */}
       <div className="prose-table-wrap">
@@ -136,7 +136,7 @@ export const post: BlogPost = {
         </table>
       </div>
 
-      <h2>Which Option Fits You Best?</h2>
+      <h2 id="which-option-fits-best">Which Option Fits You Best?</h2>
       <p>Here are a few quick scenarios to help you decide:</p>
 
       {/* Comparison 2: Decision Matrix */}

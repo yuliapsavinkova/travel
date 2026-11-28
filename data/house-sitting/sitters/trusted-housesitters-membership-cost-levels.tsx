@@ -145,7 +145,7 @@ export const post: BlogPost = {
           Premium covers emergency hotel costs.
         </li>
       </ul>
-      <h2>How to Decide</h2>
+      <h2 id="how-to-decide">How to Decide</h2>
       <p>Ask yourself these questions:</p>
       <ol>
         <li>
@@ -185,7 +185,7 @@ export const post: BlogPost = {
         offers the best long-term value.
       </p>
 
-      <h2>The Break-Even Math</h2>
+      <h2 id="the-break-even-math">The Break-Even Math</h2>
 
       <p>
         <strong>

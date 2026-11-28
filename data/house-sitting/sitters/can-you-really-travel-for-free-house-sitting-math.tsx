@@ -120,7 +120,7 @@ export const post: BlogPost = {
         </div>
       </div>
 
-      <h2>Scenario #3: My Actual Experience</h2>
+      <h2 id="my-actual-experience">Scenario #3: My Actual Experience</h2>
       <p>
         In the last 6 months (180 days), I paid for just 6 nights of hotels, and that was mostly by
         choice, not necessity. This is the part most people miss: House sitting compounds. The
@@ -133,7 +133,7 @@ export const post: BlogPost = {
         months.
       </p>
 
-      <h2>The Hidden Costs</h2>
+      <h2 id="the-hidden-costs">The Hidden Costs</h2>
       <p>House sitting is not magic. Costs still exist:</p>
       <ul>
         <li>
@@ -157,12 +157,30 @@ export const post: BlogPost = {
         quantify in a spreadsheet but matters in real life.
       </p>
 
-      <h2>Why Most People Fail</h2>
+      <h2 id="why-most-people-fail">Why Most People Fail</h2>
       <p>
-        They treat it like Airbnb, browsing casually and applying whenever they feel like it.
-        Success requires a different approach: strategic applications, flexibility with location,
-        and a profile that builds trust instantly.
+        Most people who quit early treat house sitting like booking an Airbnb: browsing casually,
+        expecting specific resort dates on demand, and sending generic messages. In practice, sits
+        fail for four common reasons:
       </p>
+      <ul>
+        <li>
+          <strong>Zero trust signals:</strong> Profiles heavy on travel dreams instead of pet-care
+          habits, clear 3:2 photos, and references get skipped quickly.
+        </li>
+        <li>
+          <strong>Moving too slowly:</strong> Listings often pause after five applications, so
+          waiting a day means homeowners never see your message.
+        </li>
+        <li>
+          <strong>Starting with the hardest sits:</strong> Applying straight for multi-week popular
+          destinations without local or short cat sits makes landing your first review much harder.
+        </li>
+        <li>
+          <strong>Taking rejections personally:</strong> Even experienced sitters get declined when
+          returning sitters or local matches apply first.
+        </li>
+      </ul>
       <p>
         If you're struggling to land sits, read my guides on{' '}
         <Link href="/how-to-get-your-first-house-sit-no-reviews">

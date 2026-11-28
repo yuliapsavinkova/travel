@@ -28,7 +28,7 @@ export const resource: ResourceItem = {
         between house sits. It lets you earn extra income while staying in a new city.
       </p>
 
-      <h2>Turning Animal Care into Income</h2>
+      <h2 id="turning-animal-care-into-income">Turning Animal Care into Income</h2>
       <p>
         Unlike house sitting exchanges, Rover is a marketplace for paid pet services. I use it
         primarily for overnight house sitting and drop-in visits. It’s an excellent way to monetize

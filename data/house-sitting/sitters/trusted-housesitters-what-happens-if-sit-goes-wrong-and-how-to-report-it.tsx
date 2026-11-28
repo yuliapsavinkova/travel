@@ -71,7 +71,7 @@ export const post: BlogPost = {
         document an issue when it can't be resolved directly.
       </p>
 
-      <h2>When do people usually report a sit?</h2>
+      <h2 id="when-people-report">When do people usually report a sit?</h2>
       <ul>
         <li>The pet care routine differs from what was described</li>
         <li>The home condition or amenities are not as expected</li>
@@ -79,7 +79,7 @@ export const post: BlogPost = {
         <li>A safety, welfare, or access concern appears</li>
       </ul>
 
-      <h2>Why written documentation matters</h2>
+      <h2 id="written-documentation">Why written documentation matters</h2>
       <p>TrustedHousesitters relies primarily on written information inside the platform:</p>
       <ul>
         <li>Listing descriptions and House rules</li>
@@ -128,7 +128,7 @@ export const post: BlogPost = {
         </li>
       </ul>
 
-      <h2>How members reduce risk</h2>
+      <h2 id="how-to-reduce-risk">How members reduce risk</h2>
       <p>Although reporting exists, most experienced members focus on prevention by:</p>
       <ul>
         <li>Reading listings carefully for vague terms like "easy" or "low maintenance"</li>

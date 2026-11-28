@@ -41,7 +41,7 @@ export const resource: ResourceItem = {
         connection.
       </p>
 
-      <h2>Why I Rely on Unlimited Hotspot</h2>
+      <h2 id="unlimited-hotspot">Why I Rely on Unlimited Hotspot</h2>
       <p>
         Most "unlimited" plans have a hidden hotspot cap. Visible is different. They offer unlimited
         mobile hotspot data, which lets me work comfortably from quiet mountain cabins, beachfront

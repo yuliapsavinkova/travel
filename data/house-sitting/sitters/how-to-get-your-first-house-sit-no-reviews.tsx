@@ -50,7 +50,7 @@ export const post: BlogPost = {
         I got my first house sit with zero reviews by stacking the odds in my favor instead of
         competing where everyone else applies.
       </p>
-      <h2>1. Build a Profile That Removes the Guesswork</h2>
+      <h2 id="build-a-profile-no-reviews">1. Build a Profile That Removes the Guesswork</h2>
       <p>
         Homeowners aren't looking for the most interesting applicant. They're looking for the least
         risky choice. Your profile and your application messages should do the same job: make it
@@ -85,7 +85,7 @@ export const post: BlogPost = {
         </Link>
         .
       </p>
-      <h2>2. Invest the Time Upfront: Get References and Start Local</h2>
+      <h2 id="references-and-local">2. Invest the Time Upfront: Get References and Start Local</h2>
       <p>
         Before you apply anywhere, it's worth spending a little time building real credibility.
         Reach out to three people who know you well, like past employers, neighbors, or friends
@@ -97,7 +97,7 @@ export const post: BlogPost = {
         homeowners are often more comfortable choosing someone who can meet in person before the
         sit, you're not competing with every long-distance traveler for those listings.
       </p>{' '}
-      <h2>3. Start with Cats and Short Stays</h2>
+      <h2 id="start-with-cats-and-short-stays">3. Start with Cats and Short Stays</h2>
       <p>
         Cats are usually much easier to care for, and fewer things can go wrong. Homeowners are
         generally more comfortable trusting a new sitter with a three-day cat sit than a three-week
@@ -118,7 +118,7 @@ export const post: BlogPost = {
         caption="Short cat sits are the ideal entry point for building a trustworthy profile."
         aspectRatio="3/2"
       />
-      <h2>4. Choose High-Demand, Low-Competition Locations</h2>
+      <h2 id="low-competition-locations">4. Choose High-Demand, Low-Competition Locations</h2>
       <p>This is one of the most underrated strategies for getting your first sit.</p>
       <ul>
         <li>

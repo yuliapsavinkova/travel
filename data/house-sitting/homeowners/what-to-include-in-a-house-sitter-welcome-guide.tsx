@@ -63,7 +63,7 @@ export const post: BlogPost = {
 
       {/* Draft note: Add 1–2 sentences from experience on why sending the guide 2–3 days before arrival beats handing over a binder only at the door. */}
 
-      <h2>1. Emergency Contacts &amp; Veterinary Authorization</h2>
+      <h2 id="emergency-contacts">1. Emergency Contacts &amp; Veterinary Authorization</h2>
       <p>Put this section right on page one so nobody has to search for it under stress:</p>
       <div className="prose-accent-box">
         <span className="accent-box-label">Page-One Safety Info</span>
