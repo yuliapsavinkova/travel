@@ -138,7 +138,8 @@ export const post: BlogPost = {
           <h3 className="comparison-column-header">Choose Exchange If:</h3>
           <ul>
             <li>
-              <strong>Affordability:</strong> The most affordable way to find care for your home and pets.
+              <strong>Affordability:</strong> The most affordable way to find care for your home and
+              pets.
             </li>
             <li>
               <strong>You enjoy hosting:</strong> You like reviewing applications, chatting with
@@ -164,14 +165,16 @@ export const post: BlogPost = {
               and trust.
             </li>
             <li>
-              <strong>Privacy and stability:</strong> You'd like to save time and keep your pet details, home photos, and travel dates off public listings.
+              <strong>Privacy and stability:</strong> You'd like to save time and keep your pet
+              details, home photos, and travel dates off public listings.
             </li>
             <li>
               <strong>Firm dates:</strong> You like your dates set when you book, so your plans
               depend less on another traveler's schedule.
             </li>
             <li>
-              <strong>Extra care needs:</strong> Your pets are anxious, elderly, or on medication and benefit from an experienced, consistent sitter.
+              <strong>Extra care needs:</strong> Your pets are anxious, elderly, or on medication
+              and benefit from an experienced, consistent sitter.
             </li>
           </ul>
         </div>
@@ -179,17 +182,18 @@ export const post: BlogPost = {
 
       <h2>A Note From My Experience</h2>
       <p>
-        As a sitter, I enjoy both models. I use TrustedHousesitters when I want to explore a destination, and I also offer professional house sitting services.
+        As a sitter, I enjoy both models. I use TrustedHousesitters when I want to explore a
+        destination, and I also house sit professionally.
       </p>
 
       <p>
-        If you want to try the exchange community and welcome travelers into your home, you can use my
-        invite link for{' '}
+        If you want to try the exchange community and welcome travelers into your home, you can use
+        my invite link for{' '}
         <a href={REFERRALS.THS.link} target="_blank" rel="noopener noreferrer">
           {REFERRALS.THS.ratePercent} off your membership
         </a>
-        . If you're interested in my professional house sitting services, you can find more
-        details at{' '}
+        . If you're interested in my professional house sitting services, you can find more details
+        at{' '}
         <a href={YULIA_SITTER_JOURNEY_URL} target="_blank" rel="noopener noreferrer">
           {YULIA_SITTER_JOURNEY_DISPLAY}
         </a>
