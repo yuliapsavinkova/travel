@@ -5,7 +5,6 @@ import {
   REFERRALS,
   YULIA_SITTER_JOURNEY_DISPLAY,
   YULIA_SITTER_JOURNEY_URL,
-  sits_completed,
 } from '../../../types';
 
 export const post: BlogPost = {
@@ -19,7 +18,7 @@ export const post: BlogPost = {
     'The practical interview questions that reveal real pet experience, calm judgment, and reliability before handing over your keys.',
   excerpt:
     'Wondering how to vet a pet or house sitter? Use these practical interview questions covering daily schedule, pet emergencies, communication habits, and red flags.',
-  date: 'November 23, 2026',
+  date: 'November 28, 2026',
   category: 'Guide',
   location: 'Global',
   sortOrder: 4,
@@ -53,107 +52,109 @@ export const post: BlogPost = {
     <>
       <p className="prose-lead">
         Handing someone the keys to your home and trusting them with your pets is a big decision.
-        Having been on the other side of over {sits_completed} homeowner video calls and handovers,
-        I have noticed that the best interviews are short, specific, and practical.
+        From my experience, the best homeowner calls are short, specific and practical.
       </p>
 
       <p>
-        You do not need an interrogation. A handful of targeted questions about daily routine,
-        emergencies, and home habits quickly shows whether a sitter is calm, observant, and a good
-        match for your animals.
+        A few good questions about daily routine, emergencies and house rules quickly show whether a
+        sitter is a good match for your home and your pets.
       </p>
 
       {/* Draft note: Add a brief opening anecdote about what separates thoughtful homeowner calls from rushed ones. */}
 
-      <h2>1. Pet Care &amp; Temperament Questions</h2>
-      <p>Start with how the sitter handles your specific pets, not pets in general:</p>
+      <h2 id="pet-questions">1. Questions About Your Pets</h2>
+      <p>Ask about your own pets, not pets in general.</p>
       <ul>
         <li>
           <strong>
-            “Have you cared for a pet with [anxiety / reactivity / medical needs] before?”
+            “Have you cared for a pet like mine (anxious, reactive or with medical needs)?”
           </strong>{' '}
-          Listen for specific examples rather than a generic “I love all animals.”
+          Listen for a real example, not just “I love all animals.”
         </li>
         <li>
           <strong>“What does your typical day look like while sitting?”</strong> If your dog cannot
-          stay alone for 8 hours, clarify remote work habits, errands, and time at home upfront.
+          stay alone for 8 hours, ask about remote work, errands and time at home.
         </li>
         <li>
-          <strong>“What do you do if a pet refuses food or seems off?”</strong> You want a sitter
-          who notices subtle changes early and reaches out promptly instead of guessing.
+          <strong>“What do you do if a pet refuses food or seems off?”</strong> You want someone who
+          notices small changes early and tells you, instead of guessing.
         </li>
       </ul>
 
       {/* Draft note: Include a real example from one of your sits showing how you adapted to a shy cat, senior dog, or strict medication schedule. */}
 
-      <h2>2. Emergencies, Travel Delays &amp; Backup Plans</h2>
+      <h2 id="emergency-questions">2. Emergencies and Backup Plans</h2>
       <p>
-        Things rarely go wrong, but knowing how a sitter thinks under pressure matters far more than
-        how charming they sound on video:
+        Things rarely go wrong, but how a sitter thinks under pressure matters more than how
+        charming they are on video.
       </p>
       <div className="prose-accent-box">
-        <span className="accent-box-label">Safety &amp; Judgment Questions</span>
+        <span className="accent-box-label">Safety and Judgment Questions</span>
         <ul>
           <li>
-            <strong>“How would you handle an urgent vet visit?”</strong> Confirm they have reliable
-            transportation and are comfortable acting quickly if you are unreachable on a flight.
+            <strong>“How would you handle an urgent vet visit?”</strong> Make sure they have
+            reliable transportation and are comfortable acting fast if you are unreachable on a
+            flight.
           </li>
           <li>
-            <strong>“What happens if our flight is delayed by a day?”</strong> Honest sitters tell
-            you clearly whether they have buffer time or another commitment right after your dates.
+            <strong>“What happens if our flight is delayed by a day?”</strong> An honest sitter will
+            tell you if they have extra time or another commitment right after your dates.
           </li>
           <li>
             <strong>
-              “Have you handled a home issue (leak, power outage, lock problem) before?”
+              “Have you dealt with a home problem like a leak, a power outage or a lock issue?”
             </strong>{' '}
-            Practical problem-solving protects your house as well as your pets.
+            Someone who can solve practical problems protects your house as well as your pets.
           </li>
         </ul>
       </div>
 
-      <h2 id="home-respect-and-boundaries">3. Home Respect, Guests &amp; Communication</h2>
-      <p>Clear boundaries prevent awkward surprises mid-trip:</p>
+      <h2 id="home-respect-and-boundaries">3. House Rules and Communication</h2>
+      <p>Clear rules prevent awkward surprises mid-trip.</p>
       <ul>
         <li>
-          <strong>“How often do you send photo updates, and what channel works best?”</strong> Daily
-          reassuring updates should feel natural to an experienced sitter.
+          <strong>“How often do you send photo updates, and what channel works best?”</strong> A
+          good sitter finds daily updates natural.
         </li>
         <li>
-          <strong>“Are you comfortable with our guest and house rules?”</strong> Be direct about
-          visitors, smoking, security cameras, and off-limit rooms.
+          <strong>“Are you comfortable with our house rules?”</strong> Be direct about visitors,
+          smoking and off-limits rooms. If you have cameras inside the home, say so now, before
+          anything is agreed.
         </li>
         <li>
-          <strong>“Do you have any questions about our routine or neighborhood?”</strong> Strong
-          sitters ask thoughtful questions back about leash habits, vet preferences, or sleep rules.
+          <strong>“Do you have any questions about our routine or neighborhood?”</strong> Good
+          sitters ask back about leash habits, pet behaviors or sleep rules.
         </li>
       </ul>
 
-      {/* Draft note: Add 2–3 bullet points of questions you always love hearing from homeowners (or green flags you notice). */}
-
-      <h2 id="green-flags-red-flags">4. Quick Green Flags vs. Red Flags</h2>
-      <div className="prose-accent-box variant-highlight">
-        <span className="accent-box-label">What to Watch For</span>
-        <p className="serif-italic">
-          <strong>Green flags:</strong> asks specific questions about your pet’s routine, answers
-          clearly about schedule and travel logistics, and keeps replies prompt and transparent.
-          <br />
-          <strong>Red flags:</strong> vague answers on availability, skipping questions about pet
-          quirks, or pushing against simple home boundaries.
-        </p>
+      <h2 id="green-flags-red-flags">4. Green Flags and Red Flags</h2>
+      <div className="prose-accent-box">
+        <span className="accent-box-label">Green Flags</span>
+        <ul>
+          <li>Asks specific questions about your pet’s routine</li>
+          <li>Answers clearly about schedule and travel</li>
+          <li>Replies promptly</li>
+          <li>Has reviews from past homeowners and is happy to share them</li>
+        </ul>
+      </div>
+      <div className="prose-accent-box">
+        <span className="accent-box-label">Red Flags</span>
+        <ul>
+          <li>Vague answers about availability</li>
+          <li>No questions about your pet’s quirks</li>
+          <li>Pushback on simple house rules</li>
+        </ul>
       </div>
 
-      <h2>Next Steps Once You Choose a Sitter</h2>
+      <h2 id="next-steps">Next Steps Once You Choose a Sitter</h2>
       <p>
-        Once you have chosen the right person, set the stay up for success with my{' '}
+        Once you have chosen someone, set the stay up for success with my{' '}
         <Link href="/how-to-prepare-your-home-for-a-house-sitter">
           checklist for preparing your home for a house sitter
         </Link>{' '}
         and{' '}
-        <Link href="/what-to-include-in-a-house-sitter-welcome-guide">
-          house sitter welcome guide checklist
-        </Link>
-        . Still weighing whether an exchange community or a dedicated sitter fits your trip better?
-        Compare both routes in{' '}
+        <Link href="/what-to-include-in-a-house-sitter-welcome-guide">welcome guide checklist</Link>
+        . Still deciding between an exchange community and a dedicated sitter? Read{' '}
         <Link href="/trusted-housesitters-exchange-vs-professional-house-sitting">
           exchange vs. professional house sitting
         </Link>
@@ -161,9 +162,8 @@ export const post: BlogPost = {
       </p>
 
       <div className="prose-end">
-        <strong>Ready to Find the Right Sitter?</strong>
-        Whether you interview sitters through TrustedHousesitters, where you can use my invite link
-        for{' '}
+        <strong>Ready to Find the Right Sitter?</strong> Whether you interview sitters through
+        TrustedHousesitters, where you can use my invite link for{' '}
         <a href={REFERRALS.THS.link} target="_blank" rel="noopener noreferrer">
           {REFERRALS.THS.ratePercent} off your membership
         </a>
