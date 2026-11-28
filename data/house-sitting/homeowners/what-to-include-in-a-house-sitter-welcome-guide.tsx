@@ -13,12 +13,12 @@ export const post: BlogPost = {
   slug: 'what-to-include-in-a-house-sitter-welcome-guide',
   track: 'homeowners',
   topic: 'Homeowners',
-  title: 'What to Include in a House Sitter Welcome Guide (Checklist)',
+  title: 'What to Include in a House Sitter Welcome Guide',
   navTitle: 'Welcome Guide Checklist',
   subtitle: 'The welcome guide details I find most helpful on a sit, based on my own stays.',
   excerpt:
-    'Learn exactly what to leave in a house sitter welcome guide: pet feeding and medication routines, emergency vet authorization, Wi-Fi and appliance quirks, and local contacts.',
-  date: 'November 23, 2026',
+    'What to leave in a house sitter welcome guide: emergency and vet contacts, pet feeding and medication routines, Wi-Fi, trash days, plant care, mail, and your return details.',
+  date: 'November 28, 2026',
   category: 'Guide',
   location: 'Global',
   sortOrder: 3,
@@ -38,7 +38,7 @@ export const post: BlogPost = {
   ],
   seoTitle: 'What to Include in a House Sitter Welcome Guide | Homeowner Checklist',
   seoDescription:
-    'A welcome guide checklist shared from a house sitter perspective: pet routines, emergency vet details, lock and Wi-Fi instructions, trash schedules, and house quirks.',
+    'A welcome guide checklist from a house sitter perspective: emergency vet details, pet routines, Wi-Fi and lock instructions, trash days, plant care, mail and your return details.',
   seoKeywords: [
     'house sitter welcome guide',
     'what to include in a house sitter welcome guide',
@@ -49,103 +49,103 @@ export const post: BlogPost = {
   body: (
     <>
       <p className="prose-lead">
-        Across {sits_completed}+ sits, the single document that prevents almost every mid-trip text
-        question is a clear, well-organized Welcome Guide. You do not need a 30-page manual, just
-        the practical details someone actually needs at 7 a.m. or in an unexpected moment.
+        From my experience, what makes every housesit easier is a simple welcome guide. You do not
+        need a 30-page manual, just the practical details someone actually needs at 7 a.m. or in an
+        unexpected moment.
       </p>
 
       <p>
-        Whether you write it in a shared Google Doc, use TrustedHousesitters’ built-in Welcome
-        Guide, or leave a printed binder on the kitchen counter, aim to send a copy a few days
-        before arrival so your sitter can review it ahead of time.
+        Write it in a shared Google Doc, use the built-in welcome guide on TrustedHousesitters, or
+        leave a printed version on the kitchen counter. Whichever you choose, send a copy a few days
+        before arrival so your sitter can read it ahead of time.
       </p>
 
       {/* Draft note: Add 1–2 sentences from experience on why sending the guide 2–3 days before arrival beats handing over a binder only at the door. */}
 
-      <h2 id="emergency-contacts">1. Emergency Contacts &amp; Veterinary Authorization</h2>
-      <p>Put this section right on page one so nobody has to search for it under stress:</p>
+      <h2 id="emergency-contacts">1. Emergency Contacts and Vet Authorization</h2>
+      <p>Put this on page one so nobody has to search for it under stress.</p>
       <div className="prose-accent-box">
         <span className="accent-box-label">Page-One Safety Info</span>
         <ul>
           <li>
-            <strong>Your reachable contact info:</strong> Phone, WhatsApp, and any time-zone or
-            flight blackout windows.
+            How to reach you (phone, WhatsApp), and any time zone or flight times when you cannot
+            answer
           </li>
           <li>
-            <strong>Primary vet &amp; 24-hour emergency clinic:</strong> Clinic names, addresses,
-            phone numbers, and a signed note or pre-authorized card on file for urgent care.
+            Your regular vet and the nearest 24-hour emergency clinic, with addresses and phone
+            numbers
           </li>
           <li>
-            <strong>Local backup person:</strong> A nearby friend, family member, or trusted
-            neighbor who has a spare key and knows your pets.
+            Whether the sitter can approve treatment and up to what cost, with a signed note or a
+            card on file
           </li>
+          <li>Vaccination records and microchip number</li>
           <li>
-            <strong>Home repair contacts:</strong> Plumber, HVAC, or property manager in case an
-            appliance or pipe acts up.
+            A nearby friend, family member or neighbor who has a spare key and knows your pets
           </li>
+          <li>A plumber, HVAC or property manager in case something breaks</li>
         </ul>
       </div>
 
-      <h2>2. Pet Routines, Quirks &amp; Medications</h2>
-      <p>Spell out habits clearly, even ones that feel automatic to you:</p>
+      <h2 id="pet-routines">2. Pet Routines, Quirks and Medications</h2>
+      <p>Write down habits that feel automatic to you, because the sitter has never seen them.</p>
       <ul>
+        <li>Meals: scoop sizes, feeding times, treats, table scraps to avoid, and any allergies</li>
         <li>
-          <strong>Feeding &amp; treats:</strong> Exact scoop sizes, feeding times, forbidden table
-          scraps, and allergies.
+          Medications: dose, exact timing, where it is stored (fridge or cabinet), and what works
+          for getting a pill down
         </li>
         <li>
-          <strong>Medications:</strong> Dosage, exact timing, storage (fridge vs. cabinet), and
-          tricks that actually work for giving pills.
+          Walks: usual length, leash reactivity, recall, and whether they can meet other dogs or
+          visitors
         </li>
-        <li>
-          <strong>Walks &amp; behavior triggers:</strong> Typical walk length, leash reactivity,
-          recall reliability, and whether they can greet other dogs or visitors.
-        </li>
-        <li>
-          <strong>Hiding spots &amp; house rules:</strong> Favorite napping spots, counters they try
-          to jump on, or doors/gates that must stay latched.
-        </li>
+        <li>Bedtime habits, favorite napping and hiding spots, and counters they try to jump on</li>
+        <li>Doors or gates that must stay closed</li>
       </ul>
 
       {/* Draft note: Share a quick story of a pet quirk or trick (e.g., an anxious cat's hiding spot or a specific walk trigger) that was huge to know in advance. */}
 
-      <h2>3. House Mechanics, Keys &amp; Utilities</h2>
-      <p>Include quick instructions for the everyday systems in your home:</p>
+      <h2 id="house-basics">3. House Basics</h2>
+      <p>Cover the everyday things the sitter will touch in the first 24 hours.</p>
       <ul>
+        <li>Wi-Fi name and password</li>
         <li>
-          <strong>Access &amp; Wi-Fi:</strong> Network name and password, smart lock codes, alarm
-          disarm steps, and any stiff deadbolts.
+          Smart lock codes, how to disarm the alarm and what to do if it goes off, and any stiff
+          deadbolts
+        </li>
+        <li>Thermostat range, and any quirks with the dishwasher or washing machine</li>
+        <li>Trash and recycling days, and where the bins go at the curb</li>
+        <li>
+          Mail and packages: where to collect them, where to leave packages, and whether anything
+          urgent should be forwarded to you
         </li>
         <li>
-          <strong>Trash, recycling &amp; mail:</strong> Bin pickup days, where bins go at the curb,
-          and mailbox key location.
+          Plant care: which plants need water, how much and how often, and which to leave alone
         </li>
-        <li>
-          <strong>Thermostat &amp; appliances:</strong> Preferred temperature range,
-          dishwasher/laundry quirks, and plant watering schedule.
-        </li>
-        <li>
-          <strong>Emergency shut-offs:</strong> Breaker panel and main water shut-off locations.
-        </li>
+        <li>Where the breaker panel and the main water shut-off are</li>
       </ul>
 
-      <h2>4. Helpful Neighborhood &amp; Arrival Notes</h2>
+      <h2 id="return-and-neighborhood">4. Your Return and Neighborhood Notes</h2>
+      <p>
+        Put your return date and approximate time in the guide. It saves the sitter from wondering,
+        and it helps them plan the last day.
+      </p>
       <div className="prose-accent-box variant-highlight">
         <span className="accent-box-label">Small Extras That Help</span>
         <p className="serif-italic">
-          A short note on the closest grocery store, favorite quiet walking trail, safe street
-          parking rules, or regular visitors (gardeners, cleaners, mail carriers) helps your sitter
-          feel settled immediately.
+          A short note on the closest grocery store, a quiet walking trail, street parking rules, or
+          regular visitors like gardeners, cleaners and mail carriers helps your sitter feel settled
+          right away.
         </p>
       </div>
 
-      <h2>Putting It All Together</h2>
+      <h2 id="putting-it-together">Putting It All Together</h2>
       <p>
-        Pair your Welcome Guide with my{' '}
+        Pair your welcome guide with my{' '}
         <Link href="/how-to-prepare-your-home-for-a-house-sitter">
           checklist for preparing your home before a house sitter arrives
         </Link>
-        , and make sure you cover key expectations early using these{' '}
+        , and cover expectations early with these{' '}
         <Link href="/questions-to-ask-before-hiring-a-house-sitter">
           questions to ask before hiring a house sitter
         </Link>
@@ -153,9 +153,8 @@ export const post: BlogPost = {
       </p>
 
       <div className="prose-end">
-        <strong>Looking for a Trusted Sitter?</strong>
-        If you use TrustedHousesitters, where their built-in Welcome Guide template makes sharing
-        all of this simple, you can use my invite link for{' '}
+        <strong>Looking for a Trusted Sitter?</strong> If you use TrustedHousesitters, its built-in
+        welcome guide template makes all of this easy to share. You can use my invite link for{' '}
         <a href={REFERRALS.THS.link} target="_blank" rel="noopener noreferrer">
           {REFERRALS.THS.ratePercent} off your membership
         </a>
