@@ -82,7 +82,6 @@ const CommonDetail = ({
             <div className="container text-center">{articleHeaderContent}</div>
           </header>
 
-          {/* Top Prev / Next Navigation Bar (Matches bottom article navigation style) */}
           {(prevLink || nextLink) && (
             <div className="detail-hero-nav-wrapper">
               <nav
@@ -151,7 +150,6 @@ const CommonDetail = ({
 
             {faqs && faqs.length > 0 && <FAQSection items={faqs} linkHeading={true} />}
 
-            {/* Bottom Prev / Next Navigation (shown only on non-sidebar utility pages) */}
             {!sidebar && (prevLink || nextLink) && (
               <nav
                 className="article-navigation article-navigation-bottom"

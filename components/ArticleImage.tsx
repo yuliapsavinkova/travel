@@ -9,15 +9,11 @@ interface ArticleImageProps {
   priority?: boolean;
 }
 
-/**
- * ArticleImage provides a standardized, optimized image block for use within long-form content.
- * It uses next/image for performance and handles the prose-specific styling.
- */
 const ArticleImage = ({
   src,
   alt,
   caption,
-  aspectRatio = '4/3', // Default to iPhone native ratio
+  aspectRatio = '4/3',
   priority = false,
 }: ArticleImageProps) => {
   return (

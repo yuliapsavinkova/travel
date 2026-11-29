@@ -1,8 +1,3 @@
-/* ==========================================================================
-   LAYOUT FOUNDATION & UTILITIES
-   ========================================================================== */
-
-/* Global Container */
 .container {
   width: 100%;
   max-width: var(--container-width-standard);
@@ -31,7 +26,6 @@
   }
 }
 
-/* Standard Card Grid - 3-Column Responsive Grid */
 .grid-standard {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -47,7 +41,6 @@
   }
 }
 
-/* Section Margins */
 .section-margin {
   margin-bottom: var(--gap-section);
 }
@@ -58,7 +51,6 @@
   }
 }
 
-/* Alignment & Flex Utilities */
 .text-center {
   text-align: center;
 }
@@ -102,7 +94,6 @@
   gap: var(--gap-grid);
 }
 
-/* Viewports & Media */
 .media-viewport {
   position: relative;
   overflow: hidden;
@@ -117,7 +108,6 @@
   z-index: 2;
 }
 
-/* Clickable Stretched Link */
 .stretched-link::after {
   content: "";
   position: absolute;
@@ -127,7 +117,6 @@
   cursor: pointer;
 }
 
-/* Archive Spacing */
 .archive-page-container {
   padding-top: calc(var(--h-header) + var(--s-7));
   scroll-margin-top: calc(var(--h-header) + var(--s-4));

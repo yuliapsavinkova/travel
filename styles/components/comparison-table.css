@@ -1,4 +1,3 @@
-/* Comparison Table Component - Strict Two-Column Architecture */
 .prose-table-wrap {
   margin: var(--s-6) 0 var(--s-8) 0;
   width: 100%;
@@ -40,7 +39,6 @@
   border-right: 1px solid var(--color-border-primary);
 }
 
-/* Feature Topic Header spanning across both columns */
 .comparison-table .table-topic-row th {
   width: 100%;
   background: var(--color-bg-secondary-translucent);
@@ -77,7 +75,6 @@
   border-bottom: none;
 }
 
-/* iPhone & Mobile Precision Layout */
 @media (max-width: 680px) {
   .prose-table-wrap {
     margin: var(--s-5) 0 var(--s-7) 0;

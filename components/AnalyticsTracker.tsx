@@ -5,17 +5,42 @@ import { useEffect, useRef } from 'react';
 import {
   detectReferralPartner,
   detectSocialNetwork,
+  isAnalyticsEnabled,
   trackInArticleReferralClick,
   trackPageView,
   trackPortfolioVisit,
   trackSocialClick,
 } from '../utils/analytics';
 
-/**
- * Global client-side analytics listener.
- * Tracks Next.js App Router soft navigations and automatically monitors clicks
- * on referral, affiliate, portfolio, and social links.
- */
+function resolveLinkPlacement(anchor: HTMLAnchorElement) {
+  const isFooter = Boolean(anchor.closest('#site-footer, footer'));
+  const isResourceCard = Boolean(anchor.closest('.card-internal-cta, .card-wrapper'));
+  const isSidebarCallout = Boolean(anchor.closest('.detail-sidebar .sidebar-callout-card'));
+  const isFaqCallout = Boolean(anchor.closest('.faq-archive-panel .sidebar-callout-card'));
+  const isProseCallout = Boolean(anchor.closest('.prose-accent-box'));
+  const isAboutPage = window.location.pathname === '/about';
+  const isInsideProse = Boolean(anchor.closest('.prose-content, .detail-rich-content, article'));
+
+  return {
+    isResourceCard,
+    placement: isFooter
+      ? ('footer' as const)
+      : isResourceCard
+        ? ('resource_card' as const)
+        : isSidebarCallout
+          ? ('sidebar_callout' as const)
+          : isFaqCallout
+            ? ('faq_callout' as const)
+            : isProseCallout
+              ? ('resource_callout' as const)
+              : isAboutPage
+                ? ('about_page' as const)
+                : isInsideProse
+                  ? ('in_article' as const)
+                  : ('general' as const),
+  };
+}
+
 export default function AnalyticsTracker() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -23,38 +48,40 @@ export default function AnalyticsTracker() {
   const previousUrlRef = useRef<string | null>(null);
 
   useEffect(() => {
+    if (!isAnalyticsEnabled()) return;
+
     const currentUrl = search ? `${pathname}?${search}` : pathname;
-    if (!currentUrl) return;
+    if (!currentUrl || previousUrlRef.current === currentUrl) return;
 
-    // Initial load is tracked by gtag('config', ...) in app/layout.tsx
-    if (previousUrlRef.current === null) {
-      previousUrlRef.current = currentUrl;
-      return;
-    }
+    let attempts = 0;
+    let timerId = 0;
 
-    if (previousUrlRef.current === currentUrl) return;
-    previousUrlRef.current = currentUrl;
+    const dispatchPageView = () => {
+      if (typeof window.gtag === 'function' || attempts >= 80) {
+        previousUrlRef.current = currentUrl;
+        trackPageView({
+          pagePath: currentUrl,
+          pageLocation: window.location.href,
+          pageTitle: document.title,
+        });
+        return;
+      }
+      attempts += 1;
+      timerId = window.setTimeout(dispatchPageView, 50);
+    };
 
-    const timer = window.setTimeout(() => {
-      trackPageView({
-        pagePath: currentUrl,
-        pageLocation: window.location.href,
-        pageTitle: document.title,
-      });
-    }, 50);
+    timerId = window.setTimeout(dispatchPageView, 50);
 
-    return () => window.clearTimeout(timer);
+    return () => window.clearTimeout(timerId);
   }, [pathname, search]);
 
   useEffect(() => {
     const handleGlobalClick = (event: MouseEvent) => {
-      // Only process trusted user clicks (ignore synthetic / script triggers)
       if (event && !event.isTrusted) return;
 
       const target = event.target as HTMLElement | null;
       if (!target) return;
 
-      // Find the closest anchor element
       const anchor = target.closest('a') as HTMLAnchorElement | null;
       if (!anchor || !anchor.href) return;
 
@@ -64,23 +91,14 @@ export default function AnalyticsTracker() {
         return;
       }
 
-      // Extract article title from page heading or document title
       const headingEl = document.querySelector('h1.detail-title-text, h1');
       const articleTitle =
         headingEl?.textContent?.trim() || document.title.replace(/\s*\|.*$/, '').trim();
 
-      // Check if this link points to Yulia's Professional Portfolio
       if (href.includes('yulia.sitterjourney.com')) {
-        const isFooter = Boolean(anchor.closest('#site-footer, footer'));
-        const isAboutPage = window.location.pathname === '/about';
-        const isProse = Boolean(anchor.closest('.prose-content, .detail-rich-content, article'));
-        const linkPlacement = isFooter
-          ? 'footer'
-          : isAboutPage
-            ? 'about_page'
-            : isProse
-              ? 'in_article'
-              : 'general';
+        const { placement } = resolveLinkPlacement(anchor);
+        const linkPlacement =
+          placement === 'resource_card' ? 'general' : placement;
         const linkText =
           anchor.textContent?.trim() ||
           anchor.getAttribute('aria-label') ||
@@ -95,7 +113,6 @@ export default function AnalyticsTracker() {
         return;
       }
 
-      // Check if this link is a social profile link
       const { network, isSocial } = detectSocialNetwork(href);
       if (isSocial) {
         const isFooter = Boolean(anchor.closest('#site-footer, footer'));
@@ -120,40 +137,17 @@ export default function AnalyticsTracker() {
         return;
       }
 
-      // Check if this link points to a known referral or partner program
       const { partner, isReferral } = detectReferralPartner(href);
       if (!isReferral) return;
 
-      // Determine placement context
-      const isFooter = Boolean(anchor.closest('#site-footer, footer'));
-      const isResourceCard = Boolean(anchor.closest('.card-internal-cta, .card-wrapper'));
-      const isSidebarCallout = Boolean(anchor.closest('.detail-sidebar .sidebar-callout-card'));
-      const isFaqCallout = Boolean(anchor.closest('.faq-archive-panel .sidebar-callout-card'));
-      const isProseCallout = Boolean(anchor.closest('.prose-accent-box'));
-      const isInsideProse = Boolean(
-        anchor.closest('.prose-content, .detail-rich-content, article')
-      );
-
-      const linkPlacement = isFooter
-        ? 'footer'
-        : isResourceCard
-          ? 'resource_card'
-          : isSidebarCallout
-            ? 'sidebar_callout'
-            : isFaqCallout
-              ? 'faq_callout'
-              : isProseCallout
-                ? 'resource_callout'
-                : isInsideProse
-                  ? 'in_article'
-                  : 'general';
+      const { isResourceCard, placement } = resolveLinkPlacement(anchor);
+      const linkPlacement = placement === 'about_page' ? 'in_article' : placement;
 
       const contextTitle = isResourceCard
         ? anchor.closest('.card-wrapper')?.querySelector('.card-title')?.textContent?.trim() ||
           articleTitle
         : articleTitle;
 
-      // Link text or label
       const linkText =
         anchor.textContent?.trim() ||
         anchor.getAttribute('aria-label') ||
@@ -169,7 +163,7 @@ export default function AnalyticsTracker() {
       });
     };
 
-    // Use capturing phase so we intercept before external tab triggers
+    // Capture phase intercepts clicks before external navigation
     document.addEventListener('click', handleGlobalClick, { capture: true });
 
     return () => {

@@ -1,17 +1,9 @@
-/* ==========================================================================
-   1. Standardized Hero Navigation Wrapper
-   ========================================================================== */
-
 .detail-hero-nav-wrapper {
   max-width: calc(var(--container-width-narrow) + (var(--pad-page-mobile) * 2));
   margin: 0 auto;
   padding: 0 var(--pad-page-mobile);
   box-sizing: border-box;
 }
-
-/* ==========================================================================
-   Hero Image Section Container
-   ========================================================================== */
 
 .detail-hero-section {
   position: relative;
@@ -41,10 +33,6 @@
   object-fit: cover;
   opacity: 1;
 }
-
-/* ==========================================================================
-   Responsive Breakpoints
-   ========================================================================== */
 
 @media (max-width: 768px) {
   .detail-hero-section {

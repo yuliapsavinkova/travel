@@ -207,6 +207,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                   window.gtag = gtag;
                   gtag('js', new Date());
                   gtag('config', '${gaId}', {
+                    send_page_view: false,
                     page_path: window.location.pathname,
                   });
                 }

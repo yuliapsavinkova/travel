@@ -1,8 +1,3 @@
-/* ==========================================================================
-   SECTION DIVIDER
-   Standalone organic dual-wave separator with optional sibling edge overlap
-   ========================================================================== */
-
 .section-divider {
   --wave-h: clamp(32px, 4.5vw, 64px);
   --divider-back: color-mix(in srgb, var(--color-brand-secondary) 16%, var(--color-bg-primary));

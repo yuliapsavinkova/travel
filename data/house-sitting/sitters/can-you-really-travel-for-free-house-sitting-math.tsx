@@ -28,7 +28,7 @@ export const post: BlogPost = {
   ],
   seoTitle: 'Can You Really Travel for Free? House Sitting Math & Reality',
   seoDescription:
-    'A real look at "free travel" from my own house sitting numbers, budget math, and hidden costs.',
+    'A real look at "free travel" through my house sitting budget math, hidden costs like transit and gaps, and what you actually save staying in real homes.',
   seoKeywords: [
     'travel for free math',
     'house sitting cost breakdown',

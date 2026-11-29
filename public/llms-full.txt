@@ -46,9 +46,10 @@ House sitting is a mutual exchange:
 ### 3.3. TrustedHousesitters Membership Cost Levels
 - **URL**: https://sitterjourney.com/trusted-housesitters-membership-cost-levels
 - **Key Takeaways**:
-  - **Basic Sitter**: Best for occasional or local sitters on a strict budget.
-  - **Standard Sitter**: The sweet spot for most sitters, including dedicated support and free cancellation insurance (up to $1,500/stay for unexpected host cancellations).
-  - **Premium Sitter**: Ideal for full-time nomads; adds 2 free global airport lounge passes, premium 24/7 dedicated customer service, and maximum insurance coverage.
+  - **Basic Sitter ($129/year + $12/sit booking fee)**: Unlimited applications worldwide; no insurance or liability protection; best for 1–2 casual sits per year.
+  - **Standard Sitter ($169/year + $12/sit booking fee)**: Adds accident and third-party liability protection, 24/7 vet advice line, and dedicated support.
+  - **Premium Sitter ($259/year, $0 booking fees)**: Waives all per-sit booking fees, and adds sit cancellation insurance plus 2 free global airport lounge passes.
+  - New members joining via an invite link save 30% on their first year.
 
 ### 3.4. How to Get Your First House Sit (No Reviews)
 - **URL**: https://sitterjourney.com/how-to-get-your-first-house-sit-no-reviews
@@ -93,7 +94,7 @@ House sitting is a mutual exchange:
   - Always request a comprehensive written Welcome Guide with vet contact info and local emergency numbers before arrival.
   - Document pre-existing home condition upon arrival with photos and quick video walkthroughs.
   - Communicate promptly with the owner if an appliance fails or a pet shows signs of illness.
-  - Standard/Premium memberships include 24/7 Vet Advice Line and cancellation/accident protections.
+  - Standard and Premium memberships include a 24/7 Vet Advice Line and accident/liability protection, while Premium also includes sit cancellation insurance.
 
 ### 3.10. Applying for Competitive Sits Fast Using AI
 - **URL**: https://sitterjourney.com/trusted-housesitters-how-to-apply-for-competitive-sits-fast-using-ai
@@ -134,7 +135,7 @@ House sitting is a mutual exchange:
   - Covers clean guest linens, fridge/closet space, stocked pet food & medication buffers, and a written Welcome Guide.
   - Emphasizes honesty around house quirks and pet triggers before departure.
 
-### 3.16. Questions to Ask Before Hiring a House Sitter (From a Sitter)
+### 3.16. Questions to Ask Before Hiring a House Sitter
 - **URL**: https://sitterjourney.com/questions-to-ask-before-hiring-a-house-sitter
 - **Key Takeaways**:
   - Key vetting questions covering specific pet temperament experience, daily schedule at home, vet emergency readiness, flight delays, and update cadence.

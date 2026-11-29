@@ -1,11 +1,9 @@
-/* Base Section Wrap for Hierarchy */
 .home-section-wrap {
   padding: var(--s-9) 0;
   position: relative;
   z-index: 2;
 }
 
-/* Section Intros */
 .home-section-intro {
   margin-bottom: var(--s-6);
   max-width: var(--container-width-narrow);
@@ -14,7 +12,6 @@
   color: var(--color-text-secondary);
 }
 
-/* Pillar Card Styles */
 .home-pillar-media {
   position: relative;
   width: 100%;
@@ -80,7 +77,6 @@
   transform: translateX(3px);
 }
 
-/* Centered Documentation/Growth Cards */
 .home-feature-card {
   max-width: var(--container-width-medium);
   margin: 0 auto;
@@ -101,7 +97,6 @@
   margin-bottom: var(--s-4);
 }
 
-/* Metadata Groups */
 .home-metadata-group-dim {
   display: flex;
   justify-content: center;
@@ -117,7 +112,6 @@
   color: var(--color-brand-primary);
 }
 
-/* Stat Card Media & Overlays */
 .home-stat-media {
   position: relative;
   width: 100%;
@@ -149,7 +143,6 @@
   margin-bottom: var(--s-1);
 }
 
-/* Footer CTA Group */
 .home-cta-group {
   display: flex;
   justify-content: center;

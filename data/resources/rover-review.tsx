@@ -14,12 +14,21 @@ export const resource: ResourceItem = {
   link: REFERRALS.ROVER.link,
   icon: 'heart',
   imageUrl:
-    'https://images.unsplash.com/photo-1544568100-847a948585b9?auto=format&fit=crop&q=80&w=1200',
+    'https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&q=80&w=1200',
   faqIds: ['rover-between-sits'],
   relatedSlugs: [
     'trusted-housesitters-vs-rover-comparison',
     'trusted-housesitters-vs-other-house-sitting-websites',
     'how-to-get-your-first-house-sit-no-reviews',
+  ],
+  seoTitle: 'Rover Review & $20 Credit: Earning Between House Sits | Sitter Journey',
+  seoDescription:
+    'How I use Rover for paid overnight house sitting and drop-in pet visits to fill calendar gaps between longer house sits, plus a $20 Rover credit for pet owners.',
+  seoKeywords: [
+    'rover review',
+    'rover pet sitter review',
+    'rover 20 dollar credit',
+    'paid pet sitting between house sits',
   ],
   body: (
     <>

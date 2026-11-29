@@ -7,7 +7,7 @@ export const post: BlogPost = {
   slug: 'questions-to-ask-before-hiring-a-house-sitter',
   track: 'homeowners',
   topic: 'Homeowners',
-  title: 'Questions to Ask Before Hiring a House Sitter (From a Sitter)',
+  title: 'Questions to Ask Before Hiring a House Sitter',
   navTitle: 'Vetting a House Sitter',
   subtitle:
     'The practical interview questions that reveal real pet experience, calm judgment, and reliability before handing over your keys.',
@@ -18,7 +18,7 @@ export const post: BlogPost = {
   location: 'Global',
   sortOrder: 4,
   imageUrl:
-    'https://images.unsplash.com/photo-1563986768609-322da13575f3?q=80&w=2070&auto=format&fit=crop',
+    'https://images.unsplash.com/photo-1557495235-340eb888a9fb?auto=format&fit=crop&q=80&w=1200',
 
   ctaLabel: REFERRALS.THS.label,
   ctaLink: REFERRALS.THS.link,
@@ -55,8 +55,6 @@ export const post: BlogPost = {
         sitter is a good match for your home and your pets.
       </p>
 
-      {/* Draft note: Add a brief opening anecdote about what separates thoughtful homeowner calls from rushed ones. */}
-
       <h2 id="pet-questions">1. Questions About Your Pets</h2>
       <p>Ask about your own pets, not pets in general.</p>
       <ul>
@@ -75,8 +73,6 @@ export const post: BlogPost = {
           notices small changes early and tells you, instead of guessing.
         </li>
       </ul>
-
-      {/* Draft note: Include a real example from one of your sits showing how you adapted to a shy cat, senior dog, or strict medication schedule. */}
 
       <h2 id="emergency-questions">2. Emergencies and Backup Plans</h2>
       <p>

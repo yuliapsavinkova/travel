@@ -2,9 +2,6 @@ import type { ReactNode } from 'react';
 
 export type BlogTrack = 'sitters' | 'homeowners';
 
-/**
- * SINGLE SOURCE OF TRUTH FOR INVITES, DISCOUNTS & PROMO CARDS
- */
 export const INVITE_BADGE = 'Friend Invite';
 export const THS_DISCOUNT_PERCENT = 30;
 export const sits_completed = 41;
@@ -139,7 +136,7 @@ export interface BlogPost {
   navTitle?: string;
   subtitle?: string;
   excerpt: string;
-  body: string | ReactNode;
+  body: ReactNode;
   date?: ContentDate;
   updatedDate?: ContentDate;
   category: string;
@@ -178,7 +175,7 @@ export interface TravelGuide {
   navTitle?: string;
   location: string;
   excerpt: string;
-  body: string | ReactNode;
+  body: ReactNode;
   imageUrl: string;
   date?: ContentDate;
   updatedDate?: ContentDate;
@@ -196,7 +193,7 @@ export interface ResourceItem {
   navTitle?: string;
   subtitle?: string;
   description: string;
-  body: string | ReactNode;
+  body: ReactNode;
   date?: ContentDate;
   updatedDate?: ContentDate;
   discountText?: string;

@@ -70,7 +70,6 @@ export default function HomePage() {
       </HomeHero>
 
       <div className="container">
-        {/* SECTION: MISSION / TOP ARTICLES */}
         <section className="home-section-wrap text-center" id="mission">
           <h2 className="display-title display-title-md">
             Where to start
@@ -110,7 +109,6 @@ export default function HomePage() {
                       src={pillar.img}
                       alt={pillar.title}
                       fill
-                      unoptimized
                       sizes="(max-width: 1024px) 100vw, 33vw"
                       style={{ objectFit: 'cover' }}
                     />
@@ -174,7 +172,6 @@ export default function HomePage() {
                       src={stat.img}
                       alt={stat.label}
                       fill
-                      unoptimized
                       sizes="(max-width: 1024px) 100vw, 33vw"
                       style={{ objectFit: 'cover' }}
                     />
@@ -194,7 +191,6 @@ export default function HomePage() {
       <SectionDivider />
       */}
 
-      {/* SECTION: ROADMAP */}
       <div className="container">
         <section className="home-section-wrap text-center">
           <div className="glass-card home-feature-card">

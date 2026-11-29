@@ -12,10 +12,6 @@ export interface ErrorViewProps {
   showHomeLink?: boolean;
 }
 
-/**
- * Reusable error presentation view shared between segment error boundaries (error.tsx)
- * and root error boundaries (global-error.tsx).
- */
 export default function ErrorView({
   error,
   reset,
@@ -25,7 +21,6 @@ export default function ErrorView({
   showHomeLink = true,
 }: ErrorViewProps) {
   useEffect(() => {
-    // Log error details for diagnostics
     console.error('[Sitter Journey Error Boundary]', error);
   }, [error]);
 

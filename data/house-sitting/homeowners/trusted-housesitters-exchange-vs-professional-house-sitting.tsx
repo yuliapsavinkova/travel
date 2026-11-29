@@ -19,7 +19,7 @@ export const post: BlogPost = {
   location: 'Global',
   sortOrder: 1,
   imageUrl:
-    'https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?q=80&w=1200&auto=format&fit=crop',
+    'https://images.unsplash.com/photo-1722058379396-f64d513ad892?auto=format&fit=crop&q=80&w=1200',
   ctaLabel: REFERRALS.THS.label,
   ctaLink: REFERRALS.THS.link,
   audience: ['Pet Parents'],
@@ -68,7 +68,6 @@ export const post: BlogPost = {
 
       <h2 id="how-they-compare">How Exchange and Professional Sitting Compare</h2>
 
-      {/* Comparison 1: How They Work (facts only) */}
       <div className="prose-table-wrap">
         <table className="comparison-table">
           <thead>
@@ -126,7 +125,6 @@ export const post: BlogPost = {
       <h2 id="which-option-fits-best">Which Option Fits You Best?</h2>
       <p>Here are a few quick scenarios to help you decide:</p>
 
-      {/* Comparison 2: Decision Matrix */}
       <div className="comparison-columns">
         <div className="comparison-column variant-exchange">
           <span className="comparison-tag">Exchange</span>

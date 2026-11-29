@@ -1,13 +1,3 @@
-/* ==========================================================================
-   BUTTONS & INTERACTIVE CONTROLS
-   Standard, generic design-system primitives reusable across projects.
-   Strictly token-driven (no hardcoded colors).
-   All interactive states: Default, Hover, Focus-Visible, Active, Disabled.
-   ========================================================================== */
-
-/* --------------------------------------------------------------------------
-   1. Shared Base Button Primitives (.btn)
-   -------------------------------------------------------------------------- */
 .btn,
 .btn-gold,
 .secondary-btn {
@@ -37,9 +27,6 @@
     box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* --------------------------------------------------------------------------
-   2. Primary Filled Button (.btn-fill / .btn-gold)
-   -------------------------------------------------------------------------- */
 .btn-fill,
 .btn-gold {
   background-color: var(--color-brand-primary);
@@ -67,9 +54,6 @@
   opacity: 0.95;
 }
 
-/* --------------------------------------------------------------------------
-   3. Dark Outline / Secondary Button (.btn-outline-dark / .secondary-btn)
-   -------------------------------------------------------------------------- */
 .btn-outline-dark,
 .secondary-btn {
   background-color: transparent;
@@ -97,9 +81,6 @@
   color: var(--color-brand-primary) !important;
 }
 
-/* --------------------------------------------------------------------------
-   4. Outline Button (.btn-outline)
-   -------------------------------------------------------------------------- */
 .btn-outline {
   background-color: transparent;
   border-color: var(--color-border-primary);
@@ -120,9 +101,6 @@
   box-shadow: var(--shadow-sm);
 }
 
-/* --------------------------------------------------------------------------
-   5. Light / Surface Button (.btn-light)
-   -------------------------------------------------------------------------- */
 .btn-light {
   background-color: var(--color-bg-secondary);
   border-color: var(--color-border-primary);
@@ -148,9 +126,6 @@
   box-shadow: var(--shadow-sm);
 }
 
-/* --------------------------------------------------------------------------
-   6. Ghost / Borderless Button (.btn-ghost)
-   -------------------------------------------------------------------------- */
 .btn-ghost {
   background-color: transparent;
   border-color: transparent;
@@ -167,9 +142,6 @@
   transform: translateY(0);
 }
 
-/* --------------------------------------------------------------------------
-   7. Universal Focus & Disabled States
-   -------------------------------------------------------------------------- */
 .btn:focus-visible,
 .btn-gold:focus-visible,
 .secondary-btn:focus-visible,
@@ -201,9 +173,6 @@
   box-shadow: none;
 }
 
-/* --------------------------------------------------------------------------
-   8. Navigation Link Button (.btn-nav)
-   -------------------------------------------------------------------------- */
 .btn-nav {
   color: var(--color-text-secondary);
   opacity: 0.75;
@@ -250,9 +219,6 @@
   outline-offset: 2px;
 }
 
-/* --------------------------------------------------------------------------
-   10. Layout Modifiers (.btn-full, .btn-wide, .btn-auto-sm)
-   -------------------------------------------------------------------------- */
 .btn-full,
 .btn-wide {
   width: 100%;

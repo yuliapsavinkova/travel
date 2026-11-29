@@ -97,7 +97,6 @@
   transform: scale(0.95);
 }
 
-/* MOBILE MENU OVERLAY */
 .mobile-menu-overlay {
   position: fixed;
   inset: 0;

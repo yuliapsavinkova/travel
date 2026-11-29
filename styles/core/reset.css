@@ -40,7 +40,6 @@ a {
   color: inherit;
 }
 
-/* Standard clickable elements get pointer cursor naturally */
 a,
 button,
 [role="button"],

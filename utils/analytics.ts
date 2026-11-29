@@ -17,20 +17,15 @@ const recentEvents = new Map<string, number>();
 
 const PRODUCTION_HOSTNAMES = new Set(['sitterjourney.com', 'www.sitterjourney.com']);
 
-function isAnalyticsEnabled(): boolean {
+export function isAnalyticsEnabled(): boolean {
   if (typeof window === 'undefined') return false;
   if (process.env.NODE_ENV !== 'production') return false;
   return PRODUCTION_HOSTNAMES.has(window.location.hostname);
 }
 
-/**
- * Dispatches a single canonical event to Google Analytics (gtag.js) and dataLayer.
- * Safe to call in browser environments; no-ops during SSR and outside production hostnames.
- */
 function trackEvent(eventName: string, params?: AnalyticsEventParams): void {
   if (!isAnalyticsEnabled()) return;
 
-  // Deduplicate identical events triggered in rapid succession (< 800ms)
   const dedupeKey = `${eventName}:${params?.link_url || params?.form_name || params?.page_path || params?.event_label || ''}`;
   const now = Date.now();
   const lastTime = recentEvents.get(dedupeKey);
@@ -39,7 +34,6 @@ function trackEvent(eventName: string, params?: AnalyticsEventParams): void {
   }
   recentEvents.set(dedupeKey, now);
 
-  // Prune cache if it grows
   if (recentEvents.size > 40) {
     for (const [key, timestamp] of recentEvents.entries()) {
       if (now - timestamp > 4000) {
@@ -69,9 +63,6 @@ interface ReferralPartnerInfo {
   isReferral: boolean;
 }
 
-/**
- * Detects if a URL is a known referral or partner program and returns its brand name.
- */
 export function detectReferralPartner(url: string): ReferralPartnerInfo {
   if (!url) return { partner: 'Unknown', isReferral: false };
   const lower = url.toLowerCase();
@@ -86,7 +77,6 @@ export function detectReferralPartner(url: string): ReferralPartnerInfo {
     return { partner: 'Visible Wireless', isReferral: true };
   }
 
-  // General check for referral / affiliate URL query patterns
   if (
     lower.includes('/refer/') ||
     lower.includes('referralcode=') ||
@@ -104,9 +94,6 @@ interface SocialNetworkInfo {
   isSocial: boolean;
 }
 
-/**
- * Detects if a URL points to a social network profile or email link.
- */
 export function detectSocialNetwork(url: string): SocialNetworkInfo {
   if (!url) return { network: 'Unknown', isSocial: false };
   const lower = url.toLowerCase();
@@ -136,10 +123,6 @@ export function detectSocialNetwork(url: string): SocialNetworkInfo {
   return { network: 'External', isSocial: false };
 }
 
-/**
- * 0. PAGE VIEW (INITIAL + NEXT.JS SOFT NAVIGATIONS)
- * Ensures accurate page_path and document.title on client-side App Router transitions.
- */
 export function trackPageView(options?: {
   pagePath?: string;
   pageLocation?: string;
@@ -161,10 +144,6 @@ export function trackPageView(options?: {
   });
 }
 
-/**
- * 1. FLOATING READER CTA CLICK
- * Triggered when a reader clicks the sticky discount bar at the bottom of articles.
- */
 export function trackFloatingCtaClick(options: {
   text: string;
   promoLink: string;
@@ -204,10 +183,6 @@ export function trackFloatingCtaClick(options: {
   });
 }
 
-/**
- * 2. IN-ARTICLE REFERRAL CLICK
- * Triggered when a reader clicks a referral or affiliate partner link inside an article, sidebar, card, or footer.
- */
 export function trackInArticleReferralClick(options: {
   linkUrl: string;
   linkText: string;
@@ -258,10 +233,6 @@ export function trackInArticleReferralClick(options: {
   });
 }
 
-/**
- * 3. CONTACT MODAL OPEN & FORM SUBMISSION
- * Triggered when a visitor opens or submits the contact message modal.
- */
 export function trackContactModalOpen(options?: {
   placement?: 'footer' | 'about_page' | 'general';
 }): void {
@@ -302,14 +273,17 @@ export function trackContactFormSubmit(options?: {
   });
 }
 
-/**
- * 4. PROFESSIONAL PORTFOLIO VISIT
- * Triggered when a reader clicks out to Yulia's Pet Sitting Portfolio (yulia.sitterjourney.com).
- */
 export function trackPortfolioVisit(options: {
   linkUrl: string;
   linkText?: string;
-  linkPlacement?: 'footer' | 'about_page' | 'in_article' | 'general';
+  linkPlacement?:
+    | 'footer'
+    | 'about_page'
+    | 'sidebar_callout'
+    | 'faq_callout'
+    | 'resource_callout'
+    | 'in_article'
+    | 'general';
   articleTitle?: string;
 }): void {
   const currentPath = typeof window !== 'undefined' ? window.location.pathname : '';
@@ -341,10 +315,6 @@ export function trackPortfolioVisit(options: {
   });
 }
 
-/**
- * 5. SOCIAL PROFILE CLICK
- * Triggered when a reader clicks an Instagram, Facebook, TikTok, Pinterest, or Email link.
- */
 export function trackSocialClick(options: {
   network: string;
   linkUrl: string;
@@ -371,10 +341,6 @@ export function trackSocialClick(options: {
   });
 }
 
-/**
- * 6. GUIDE / FAQ TRACK SWITCH
- * Triggered when a visitor switches between House Sitters and Homeowners tabs.
- */
 export function trackGuideTrackSwitch(options: {
   section: 'guides' | 'faq';
   track: 'sitters' | 'homeowners';

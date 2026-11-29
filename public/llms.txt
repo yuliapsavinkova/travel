@@ -15,7 +15,7 @@ Sitter Journey shares real-world guides, financial breakdowns, strategy blueprin
 - [Home](https://sitterjourney.com/): Introduction to full-time house sitting, travel philosophy, stats, and verified discounts.
 - [Guides for Sitters](https://sitterjourney.com/sitters-guides): Dedicated reading track for aspiring and full-time house sitters.
 - [Guides for Homeowners](https://sitterjourney.com/homeowners-guides): Dedicated reading track for homeowners and pet parents hiring or hosting sitters.
-- [Resources](https://sitterjourney.com/resources): Essential tools, nomad phone plans, nationwide gym access, and pet care platforms.
+- [Resources](https://sitterjourney.com/resources): Essential tools, nomad phone plans, and pet care platforms.
 - [Travel Guides](https://sitterjourney.com/travel): Slow travel narratives, destination insights, and mindful nomadism.
 - [FAQ](https://sitterjourney.com/faq): Comprehensive answers to common questions about house sitting logistics, trust, safety, and budgeting.
 - [About](https://sitterjourney.com/about): Yulia's story, background, housesitting philosophy, and portfolio links.
@@ -41,7 +41,7 @@ Sitter Journey shares real-world guides, financial breakdowns, strategy blueprin
 - [Exchange vs. Professional House Sitting: Which Is Right for You?](https://sitterjourney.com/trusted-housesitters-exchange-vs-professional-house-sitting): Clear comparison of community exchange platforms and dedicated professional pet sitting for homeowners.
 - [How to Prepare Your Home for a House Sitter: Practical Checklist](https://sitterjourney.com/how-to-prepare-your-home-for-a-house-sitter): Practical home-prep, welcome guide, and pet supply checklist before leaving town.
 - [What to Include in a House Sitter Welcome Guide (Checklist)](https://sitterjourney.com/what-to-include-in-a-house-sitter-welcome-guide): Detailed checklist covering vet authorization, pet routines, Wi-Fi, utilities, and emergency contacts.
-- [Questions to Ask Before Hiring a House Sitter (From a Sitter)](https://sitterjourney.com/questions-to-ask-before-hiring-a-house-sitter): Practical interview questions covering routines, emergencies, boundaries, and green/red flags.
+- [Questions to Ask Before Hiring a House Sitter](https://sitterjourney.com/questions-to-ask-before-hiring-a-house-sitter): Practical interview questions covering routines, emergencies, boundaries, and green/red flags.
 
 ## Travel Narratives & Slow Travel
 - [Bali: Ubud Slow Travel Narrative](https://sitterjourney.com/travel/bali-ubud-slow-travel): A month of intentional living, wellness, and quiet exploration among the terraced rice fields.
@@ -56,4 +56,4 @@ Sitter Journey shares real-world guides, financial breakdowns, strategy blueprin
 - **House Sitting Economics**: How mutual-benefit exchanges eliminate lodging fees without monetary transactions between sitters and homeowners.
 - **Application Speed & Quality**: Why the 5-application limit on TrustedHousesitters demands fast, tailored cover messages with personal pet stories.
 - **Homeowner Readiness & Vetting**: Welcome guides, safety protocols, and targeted interview questions to ensure calm, reliable in-home pet care.
-- **Digital Nomad Infrastructure**: Mobile hotspots, reliable Wi-Fi verification, gym access for wellness/showers, and emergency pet protocols.
+- **Digital Nomad Infrastructure**: Mobile hotspots, reliable Wi-Fi verification, and emergency pet protocols.

@@ -2,16 +2,11 @@ import { type ReactNode, type SVGProps, useId } from 'react';
 
 interface IconProps extends SVGProps<SVGSVGElement> {
   size?: number | string;
-  // Explicitly add common SVG attributes to satisfy strict TypeScript checking
   className?: string;
   strokeWidth?: number | string;
-  // Add children property to support nested SVG content
   children?: ReactNode;
 }
 
-/**
- * Base wrapper to ensure all icons share the same aesthetic DNA
- */
 const IconBase = ({ size = 24, strokeWidth = 2, children, ...props }: IconProps) => (
   <svg
     width={size}
@@ -72,28 +67,15 @@ export const SJLogo = ({ size = 48, className, ...props }: IconProps) => {
       </defs>
 
       <g clipPath={`url(#${clipId})`}>
-        {/* Coastal Sky */}
         <rect x="0" y="0" width="100" height="100" fill={`url(#${skyId})`} />
-
-        {/* Travel Sun */}
         <circle cx="38" cy="38" r="14" fill={`url(#${sunId})`} />
-
-        {/* North Star / Compass Sparkle */}
         <path
           d="M 69 19 Q 69 26.5 76.5 26.5 Q 69 26.5 69 34 Q 69 26.5 61.5 26.5 Q 69 26.5 69 19 Z"
           fill="#FAF6EE"
         />
-
-        {/* Minimalist Home Silhouette (grounded seamlessly into headland) */}
         <path d="M 62 50 L 70 42.5 L 78 50 V 61 H 62 Z" fill="#FAF6EE" />
-
-        {/* Sunlit Coastal Headland */}
         <path d="M 24 67 Q 58 51 98 63 L 98 100 L 20 100 Z" fill={`url(#${sandId})`} />
-
-        {/* Ocean Swell */}
         <path d="M 0 60 Q 28 51 56 65 T 100 61 L 100 100 L 0 100 Z" fill={`url(#${seaId})`} />
-
-        {/* Journey Wave Crests */}
         <path
           d="M 4 72 Q 30 62 56 73 T 97 72"
           stroke="#FAF6EE"
@@ -110,13 +92,10 @@ export const SJLogo = ({ size = 48, className, ...props }: IconProps) => {
         />
       </g>
 
-      {/* High-contrast Medallion Rim (legible on both light & dark tabs) */}
       <circle cx="50" cy="50" r="46" stroke="#E4C488" strokeWidth="3.5" />
     </svg>
   );
 };
-
-/* --- BRAND & SOCIAL --- */
 
 export const InstagramIcon = (props: IconProps) => (
   <IconBase {...props}>
@@ -159,8 +138,6 @@ export const MessageSquareIcon = (props: IconProps) => (
   </IconBase>
 );
 
-/* --- INTERFACE & NAVIGATION --- */
-
 export const MenuIcon = (props: IconProps) => (
   <IconBase {...props}>
     <line x1="4" x2="20" y1="12" y2="12" />
@@ -195,8 +172,6 @@ export const ChevronDownIcon = (props: IconProps) => (
     <path d="m6 9 6 6 6-6" />
   </IconBase>
 );
-
-/* --- FUNCTIONAL & DECORATIVE --- */
 
 export const MapPinIcon = (props: IconProps) => (
   <IconBase {...props}>

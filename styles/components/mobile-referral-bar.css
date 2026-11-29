@@ -1,7 +1,4 @@
-/* ==========================================================================
-   MOBILE STICKY REFERRAL BAR (<= 1024px Only)
-   Full-area tappable bottom strip without backdrop-filter/transform iOS Safari artifacts
-   ========================================================================== */
+/* Avoid backdrop-filter/transform on fixed bar to prevent iOS Safari artifacts */
 
 .mobile-referral-bar {
   display: none;

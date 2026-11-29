@@ -1,28 +1,18 @@
 :root {
-  /* ==========================================================================
-     1. BASE PALETTE (OKLCH: Lightness %, Chroma, Hue)
-     ========================================================================== */
-  --pram-white: oklch(100% 0 0); /* Pure White */
-  --pram-gray-100: oklch(95.8% 0.005 80); /* Soft Limestone Placeholder */
-  --pram-gray-925: oklch(21% 0.008 75); /* Deep Ink Charcoal */
-  --pram-gray-600: oklch(36% 0.01 75); /* High-contrast Slate Charcoal (>7.5:1 on light) */
-  --pram-gray-050: oklch(98.5% 0.003 80); /* Warm Sunlit Alabaster */
+  --pram-white: oklch(100% 0 0);
+  --pram-gray-100: oklch(95.8% 0.005 80);
+  --pram-gray-925: oklch(21% 0.008 75);
+  --pram-gray-600: oklch(36% 0.01 75); /* >7.5:1 contrast on light */
+  --pram-gray-050: oklch(98.5% 0.003 80);
 
-  --pram-ocean-700: oklch(40% 0.13 245); /* Deep Atlantic Blue (Primary, WCAG AAA) */
-  --pram-sand-100: oklch(95.5% 0.02 84); /* Pale Coastal Sand Surface */
-  --pram-sand-500: oklch(76% 0.065 80); /* Warm Sunlit Sand (Secondary) */
+  --pram-ocean-700: oklch(40% 0.13 245); /* Primary brand, WCAG AAA */
+  --pram-sand-100: oklch(95.5% 0.02 84);
+  --pram-sand-500: oklch(76% 0.065 80);
 
-  --pram-green-600: oklch(48% 0.14 150); /* Forest Green */
-  --pram-green-400: oklch(80% 0.18 140); /* Vibrant Accent Green */
-  --pram-amber-600: oklch(45% 0.15 65); /* Warning Amber (High Contrast) */
-  --pram-red-600: oklch(52% 0.22 25); /* Error Red */
-  --pram-blue-500: oklch(55% 0.18 252); /* Info Blue */
+  --pram-green-600: oklch(48% 0.14 150);
+  --pram-red-600: oklch(52% 0.22 25);
 
-  /* ==========================================================================
-     2. ALPHA SCALE
-     ========================================================================== */
   --alpha-02: 2%;
-  --alpha-04: 4%;
   --alpha-05: 5%;
   --alpha-08: 8%;
   --alpha-12: 12%;
@@ -36,10 +26,6 @@
   --alpha-94: 94%;
   --alpha-95: 95%;
 
-  /* ==========================================================================
-     3. SEMANTIC TOKENS
-     ========================================================================== */
-  /* Brand */
   --color-brand-primary: var(--pram-ocean-700);
   --color-brand-primary-hover: color-mix(in srgb, var(--color-brand-primary) 82%, var(--pram-white));
   --color-brand-secondary: var(--pram-sand-500);
@@ -55,22 +41,11 @@
     var(--color-brand-primary) var(--alpha-12),
     transparent
   );
-  --color-brand-primary-medium: color-mix(
-    in srgb,
-    var(--color-brand-primary) var(--alpha-20),
-    transparent
-  );
-  --color-brand-primary-bold: color-mix(
-    in srgb,
-    var(--color-brand-primary) var(--alpha-30),
-    transparent
-  );
 
   /* Text */
   --color-text-primary: var(--pram-gray-925);
   --color-text-secondary: var(--pram-gray-600);
   --color-text-primary-inverse: var(--pram-gray-050);
-  --color-text-secondary-inverse: oklch(88% 0.01 50);
 
   /* Backgrounds & Surfaces */
   --color-bg-primary: var(--pram-gray-050);
@@ -81,39 +56,13 @@
     transparent
   );
   --color-bg-surface: var(--pram-white);
-  --color-bg-surface-alt: var(--pram-white);
-  --color-bg-surface-glass: color-mix(in srgb, var(--pram-white) var(--alpha-94), transparent);
   --color-bg-media-placeholder: var(--pram-gray-100);
-  --color-bg-dark: var(--pram-gray-925);
-  --color-bg-cream-airy: color-mix(in srgb, var(--pram-gray-050) var(--alpha-12), transparent);
-
-  --color-bg-primary-translucent: color-mix(
-    in srgb,
-    var(--pram-gray-050) var(--alpha-85),
-    transparent
-  );
-  --color-bg-dark-translucent-strong: color-mix(
-    in srgb,
-    var(--pram-gray-925) var(--alpha-85),
-    transparent
-  );
-  --color-bg-dark-translucent-soft: color-mix(
-    in srgb,
-    var(--pram-gray-925) var(--alpha-30),
-    transparent
-  );
-  --color-bg-dark-translucent-faint: color-mix(
-    in srgb,
-    var(--pram-gray-925) var(--alpha-12),
-    transparent
-  );
 
   /* Borders */
   --color-border-primary: color-mix(in srgb, var(--pram-sand-500) var(--alpha-30), transparent);
   --color-border-soft: color-mix(in srgb, var(--pram-sand-500) var(--alpha-12), transparent);
   --color-border-bold: color-mix(in srgb, var(--pram-ocean-700) var(--alpha-45), transparent);
   --color-border-subtle: color-mix(in srgb, var(--pram-gray-925) var(--alpha-08), transparent);
-  --color-border-inverse-soft: color-mix(in srgb, var(--pram-sand-500) var(--alpha-20), transparent);
   --color-border-card-hover: color-mix(
     in srgb,
     var(--color-brand-primary) 35%,
@@ -121,7 +70,6 @@
   );
 
   /* Overlays & Scrims */
-  --color-overlay-light: color-mix(in srgb, var(--pram-gray-050) var(--alpha-08), transparent);
   --color-overlay-dark: color-mix(in srgb, var(--pram-gray-925) var(--alpha-65), transparent);
   --color-overlay-badge-bg: color-mix(in srgb, var(--pram-gray-925) 38%, transparent);
   --color-overlay-badge-bg-hover: color-mix(in srgb, var(--pram-gray-925) 48%, transparent);
@@ -135,34 +83,17 @@
   --color-overlay-badge-border-hover: color-mix(in srgb, var(--pram-white) 50%, transparent);
   --color-overlay-badge-highlight: color-mix(in srgb, var(--pram-white) 45%, transparent);
   --color-overlay-badge-text: var(--pram-white);
-  --color-overlay-icon-bg: color-mix(in srgb, var(--pram-gray-925) var(--alpha-45), transparent);
-  --color-image-scrim: color-mix(in srgb, var(--pram-gray-925) 35%, transparent);
   --color-image-scrim-light: linear-gradient(
     to bottom,
     color-mix(in srgb, var(--pram-gray-925) var(--alpha-02), transparent) 60%,
     color-mix(in srgb, var(--pram-gray-925) var(--alpha-25), transparent) 100%
   );
-  --color-image-scrim-cinematic: linear-gradient(
-    to bottom,
-    color-mix(in srgb, var(--pram-gray-925) 10%, transparent) 40%,
-    color-mix(in srgb, var(--pram-gray-925) 50%, transparent) 100%
-  );
 
   /* Status */
-  --color-status-success: var(--pram-green-600);
   --color-status-success-bg: color-mix(in srgb, var(--pram-green-600) var(--alpha-08), transparent);
   --color-status-success-border: color-mix(
     in srgb,
     var(--pram-green-600) var(--alpha-12),
-    transparent
-  );
-  --color-status-success-vibrant: var(--pram-green-400);
-
-  --color-status-warning: var(--pram-amber-600);
-  --color-status-warning-bg: color-mix(in srgb, var(--pram-amber-600) var(--alpha-08), transparent);
-  --color-status-warning-border: color-mix(
-    in srgb,
-    var(--pram-amber-600) var(--alpha-12),
     transparent
   );
 
@@ -170,17 +101,9 @@
   --color-status-error-bg: color-mix(in srgb, var(--pram-red-600) var(--alpha-05), transparent);
   --color-status-error-border: color-mix(in srgb, var(--pram-red-600) var(--alpha-12), transparent);
 
-  --color-status-info: var(--pram-blue-500);
-  --color-status-info-bg: color-mix(in srgb, var(--pram-blue-500) var(--alpha-08), transparent);
-  --color-status-info-border: color-mix(in srgb, var(--pram-blue-500) var(--alpha-12), transparent);
-
   /* Focus Rings */
   --color-focus-ring: var(--color-brand-primary);
-  --color-focus-ring-offset: var(--color-bg-primary);
 
-  /* ==========================================================================
-     4. SHADOWS
-     ========================================================================== */
   --shadow-tint: color-mix(in srgb, var(--pram-gray-925) var(--alpha-08), transparent);
   --shadow-tint-faint: color-mix(in srgb, var(--pram-gray-925) var(--alpha-05), transparent);
 
@@ -191,34 +114,9 @@
   --shadow-xl: 0 20px 25px -5px var(--shadow-tint), 0 10px 10px -5px var(--shadow-tint);
   --shadow-card: 0 1px 3px var(--shadow-tint-faint), 0 6px 16px -2px var(--shadow-tint-faint);
   --shadow-card-hover: 0 12px 30px -4px var(--shadow-tint), 0 4px 12px -2px var(--shadow-tint-faint);
-  --shadow-card-hover-sm: 0 8px 20px -2px var(--shadow-tint);
-  --shadow-badge: 0 2px 8px var(--shadow-tint);
   --shadow-action-hover: 0 4px 10px
     color-mix(in srgb, var(--pram-gray-925) var(--alpha-12), transparent);
 
-  /* Text Shadows */
-  --text-shadow-strong: 0 2px 10px
-    color-mix(in srgb, var(--pram-gray-925) var(--alpha-95), transparent);
-  --text-shadow-medium: 0 1.5px 8px
-    color-mix(in srgb, var(--pram-gray-925) var(--alpha-90), transparent);
-
-  /* ==========================================================================
-     5. BREAKPOINTS & LAYOUT BOUNDS
-     ========================================================================== */
-  /* Centralized Breakpoint Dimensions */
-  --bp-small: 480px;
-  --bp-medium: 768px;
-  --bp-large: 1024px;
-  --bp-xlarge: 1280px;
-  --bp-xxlarge: 1440px;
-  --bp-ultra: 1920px;
-
-  /* Legacy aliases for backward compatibility */
-  --bp-desktop: var(--bp-large);
-  --bp-tablet: var(--bp-medium);
-  --bp-mobile: var(--bp-small);
-
-  /* Container Widths */
   --container-width-narrow: 640px;
   --container-width-medium: 896px;
   --container-width-standard: 1024px;
@@ -229,33 +127,22 @@
   --h-nav-tablet: 3.75rem;
   --h-nav-mobile: 3.5rem;
   --h-header: 5.25rem;
-  --h-card-img: 240px;
-  --h-pillar-media: 200px;
-  --h-pillar-media-mobile: 180px;
-  --h-hero-min: 480px;
-  --h-hero-card-min: 440px;
-  --h-hero-card-tablet: 340px;
-  --h-hero-card-mobile: 260px;
   --h-icon-btn: 42px;
   --h-icon-btn-sm: 40px;
   --h-icon-btn-mobile: 38px;
-  --h-action-arrow: 36px;
   --h-portal-close: 44px;
 
-  --img-base-opacity: 0.95;
+  /* Spacing */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.25rem;
+  --s-6: 1.5rem;
+  --s-7: 2rem;
+  --s-8: 3rem;
+  --s-9: 4rem;
 
-  /* Spacing Scale (Base unit 4px) */
-  --s-1: 0.25rem; /* 4px */
-  --s-2: 0.5rem; /* 8px */
-  --s-3: 0.75rem; /* 12px */
-  --s-4: 1rem; /* 16px */
-  --s-5: 1.25rem; /* 20px */
-  --s-6: 1.5rem; /* 24px */
-  --s-7: 2rem; /* 32px */
-  --s-8: 3rem; /* 48px */
-  --s-9: 4rem; /* 64px */
-
-  /* Semantic Spacing Aliases */
   --pad-page: var(--s-7);
   --pad-page-mobile: var(--s-4);
   --gap-section: var(--s-9);
@@ -270,7 +157,7 @@
   --r-lg: 2rem;
   --r-pill: 9999px;
 
-  /* Typography Fallback Stacks */
+  /* Typography */
   --f-serif: "Cormorant Garamond", Garamond, Georgia, serif;
   --f-main: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --f-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -278,28 +165,16 @@
   /* Transitions */
   --t-fast: 0.2s ease;
   --t-base: 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  --t-slow: 0.45s cubic-bezier(0.16, 1, 0.3, 1);
 
-  /* Z-Index Hierarchy */
-  --z-back: -10;
-  --z-base: 1;
-  --z-mobile-menu: 900;
+  /* Z-Index */
   --z-nav: 1000;
   --z-overlay: 1100;
   --z-portal: 1200;
 
-  /* Gradients */
-  --g-champagne: linear-gradient(135deg, var(--color-brand-primary) 0%, var(--pram-sand-500) 100%);
   --g-hero-veil: linear-gradient(
     to bottom,
     color-mix(in srgb, var(--pram-gray-925) 75%, transparent) 0%,
     color-mix(in srgb, var(--pram-gray-925) 45%, transparent) 50%,
     color-mix(in srgb, var(--pram-gray-925) 80%, transparent) 100%
   );
-  --g-overlay-cinematic: linear-gradient(
-    to bottom,
-    transparent 0%,
-    color-mix(in srgb, var(--pram-gray-925) 85%, transparent) 100%
-  );
-  --g-gold-btn: linear-gradient(135deg, var(--color-brand-primary) 0%, var(--pram-sand-500) 100%);
 }

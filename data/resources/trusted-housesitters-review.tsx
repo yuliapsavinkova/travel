@@ -23,6 +23,15 @@ export const resource: ResourceItem = {
     'trusted-housesitters-membership-cost-levels',
     'can-you-really-travel-for-free-house-sitting-math',
   ],
+  seoTitle: 'TrustedHousesitters Review & 30% Invite Discount | Sitter Journey',
+  seoDescription:
+    'How I use TrustedHousesitters to travel full-time across the US, what makes the review system work, real savings, and a verified 30% first-year invite discount.',
+  seoKeywords: [
+    'trustedhousesitters review',
+    'trustedhousesitters discount code',
+    'trustedhousesitters referral link 30 off',
+    'house sitting travel platform',
+  ],
   body: (
     <>
       <p className="prose-lead">

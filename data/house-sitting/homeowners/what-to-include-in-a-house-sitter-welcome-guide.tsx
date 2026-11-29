@@ -16,7 +16,8 @@ export const post: BlogPost = {
   category: 'Guide',
   location: 'Global',
   sortOrder: 3,
-  imageUrl: '/cute-cat-in-blankets.jpeg',
+  imageUrl:
+    'https://images.unsplash.com/photo-1789724919850-20d7f3a30af0?auto=format&fit=crop&q=80&w=1200',
   ctaLabel: REFERRALS.THS.label,
   ctaLink: REFERRALS.THS.link,
   audience: ['Homeowners'],
@@ -53,8 +54,6 @@ export const post: BlogPost = {
         leave a printed version on the kitchen counter. Whichever you choose, send a copy a few days
         before arrival so your sitter can read it ahead of time.
       </p>
-
-      {/* Draft note: Add 1–2 sentences from experience on why sending the guide 2–3 days before arrival beats handing over a binder only at the door. */}
 
       <h2 id="emergency-contacts">1. Emergency Contacts and Vet Authorization</h2>
       <p>Put this on page one so nobody has to search for it under stress.</p>
@@ -96,8 +95,6 @@ export const post: BlogPost = {
         <li>Bedtime habits, favorite napping and hiding spots, and counters they try to jump on</li>
         <li>Doors or gates that must stay closed</li>
       </ul>
-
-      {/* Draft note: Share a quick story of a pet quirk or trick (e.g., an anxious cat's hiding spot or a specific walk trigger) that was huge to know in advance. */}
 
       <h2 id="house-basics">3. House Basics</h2>
       <p>Cover the everyday things the sitter will touch in the first 24 hours.</p>

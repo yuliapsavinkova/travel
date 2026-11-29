@@ -27,18 +27,14 @@ const Navigation = ({ blogPaths = [], resourcePaths = [] }: NavigationProps) => 
       const currentScrollY = window.scrollY;
       setIsScrolled(currentScrollY > 24);
 
-      // If mobile menu is open, never hide the header
       if (isMobileMenuOpen) {
         setIsHidden(false);
         return;
       }
 
-      // Always show header at or near the top of the page, or when scrolling UP
       if (currentScrollY <= 60 || currentScrollY < lastScrollY.current) {
         setIsHidden(false);
-      }
-      // Scrolling DOWN and well past top hero threshold: Hide header
-      else if (currentScrollY > lastScrollY.current && currentScrollY > 150) {
+      } else if (currentScrollY > lastScrollY.current && currentScrollY > 150) {
         setIsHidden(true);
       }
 

@@ -18,7 +18,7 @@ export const post: BlogPost = {
   location: 'Global',
   sortOrder: 2,
   imageUrl:
-    'https://images.unsplash.com/photo-1554995207-c18c203602cb?auto=format&fit=crop&q=80&w=1200',
+    'https://images.unsplash.com/photo-1722487631997-cf1e0f92c2c4?auto=format&fit=crop&q=80&w=1200',
 
   ctaLabel: REFERRALS.THS.label,
   ctaLink: REFERRALS.THS.link,
@@ -164,8 +164,6 @@ export const post: BlogPost = {
         .
       </p>
 
-      {/* Draft note: Share a quick example of a quirky appliance, tricky lock, or hidden plant watering routine you wish an owner had written down beforehand. */}
-
       <h2 id="communication-and-handover">9. Agree on Communication and Handover</h2>
       <p>
         Agree on how often you want updates (text, WhatsApp or platform messages), whether you will
@@ -183,8 +181,6 @@ export const post: BlogPost = {
         </Link>
         .
       </p>
-
-      {/* Draft note: Wrap up with a short closing story or invite homeowners to reach out via yulia.sitterjourney.com if they want a dependable private sitter. */}
 
       <div className="prose-end">
         <strong>Ready to Welcome a Sitter?</strong> A little preparation before departure lets you

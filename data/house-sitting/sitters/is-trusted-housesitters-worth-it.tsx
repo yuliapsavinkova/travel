@@ -26,6 +26,16 @@ export const post: BlogPost = {
     'trusted-housesitters-membership-cost-levels',
     'how-to-get-your-first-house-sit-no-reviews',
   ],
+  seoTitle: 'Is TrustedHousesitters Worth It for Sitters? | Honest Review & Math',
+  seoDescription:
+    'Is TrustedHousesitters worth the annual fee? See real breakeven math, pros and cons, hidden costs, and who benefits most from pet care travel exchanges.',
+  seoKeywords: [
+    'is trustedhousesitters worth it',
+    'trustedhousesitters review for sitters',
+    'trustedhousesitters pros and cons',
+    'house sitting exchange breakeven math',
+    'is trustedhousesitters legit',
+  ],
   body: (
     <>
       <p className="prose-lead">

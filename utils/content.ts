@@ -45,9 +45,6 @@ const MONTH_NAMES = [
   'December',
 ];
 
-/**
- * Format ISO dates ("2026-11-23") or clean display dates into human-readable text.
- */
 const formatDisplayDate = (date?: string): string => {
   if (!date) return '';
   const clean = date.replace(/^Updated:\s*/i, '').trim();
@@ -64,10 +61,6 @@ const formatDisplayDate = (date?: string): string => {
   return clean;
 };
 
-/**
- * Format date for full article/detail view:
- * shows "Updated: <date>" when updatedDate is set, otherwise "Published: <date>".
- */
 export const formatArticleDate = (date?: string, updatedDate?: string): string => {
   if (updatedDate) {
     return `Updated: ${formatDisplayDate(updatedDate)}`;
@@ -79,17 +72,11 @@ export const formatArticleDate = (date?: string, updatedDate?: string): string =
   return `Published: ${formatDisplayDate(date)}`;
 };
 
-/**
- * Format date for compact card/list view (uses updatedDate when available).
- */
 export const formatCardDate = (date?: string, updatedDate?: string): string => {
   return formatDisplayDate(updatedDate || date);
 };
 
-/**
- * Convert display dates (e.g., "July 21, 2026", "January 2026") or ISO strings
- * into strict ISO 8601 YYYY-MM-DD strings for Schema.org, OpenGraph, and sitemap.
- */
+// Normalize display dates (e.g., "July 21, 2026", "January 2026") to strict YYYY-MM-DD
 export const toIsoDate = (date?: string): string | undefined => {
   if (!date) return undefined;
   const clean = date.replace(/^Updated:\s*/i, '').trim();
@@ -121,10 +108,6 @@ export const DEFAULT_OG_IMAGE =
   'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&q=80&w=1200&h=630';
 export const PUBLISHER_LOGO_URL = `${SITE_URL}/icon-512.png`;
 
-/**
- * Normalize relative asset paths (e.g., "/fast-running-dog.jpg") into canonical absolute URLs
- * for OpenGraph, Twitter cards, and Schema.org structured data.
- */
 export const toAbsoluteUrl = (url?: string): string => {
   if (!url) return PUBLISHER_LOGO_URL;
   if (url.startsWith('http://') || url.startsWith('https://')) return url;

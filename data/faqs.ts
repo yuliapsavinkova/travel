@@ -4,9 +4,7 @@ export const faqMeta: { date: ContentDate; updatedDate?: ContentDate } = {
   date: 'November 23, 2026',
 };
 
-// =====================================================
-// 1. FOR HOUSE SITTERS
-// =====================================================
+// House sitters
 export const SITTER_FAQS: FAQItem[] = [
   // Starting With No Reviews
   {
@@ -285,9 +283,7 @@ export const SITTER_FAQS: FAQItem[] = [
   },
 ];
 
-// =====================================================
-// 2. FOR HOMEOWNERS
-// =====================================================
+// Homeowners
 export const HOMEOWNER_FAQS: FAQItem[] = [
   // Preparing Your Home
   {
