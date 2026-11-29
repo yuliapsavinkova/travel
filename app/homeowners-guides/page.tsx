@@ -19,8 +19,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: DEFAULT_OG_IMAGE,
-        width: 1200,
-        height: 630,
+        width: 1600,
+        height: 840,
         alt: 'Sitter Journey - Guides for Homeowners & Pet Parents',
       },
     ],

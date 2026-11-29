@@ -109,8 +109,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: OG_IMAGE_URL,
-        width: 1200,
-        height: 630,
+        width: 1600,
+        height: 840,
         alt: 'Sitter Journey - Full-Time Travel & House Sitting',
       },
     ],

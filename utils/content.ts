@@ -104,8 +104,7 @@ export const toIsoDate = (date?: string): string | undefined => {
   return undefined;
 };
 
-export const DEFAULT_OG_IMAGE =
-  'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&q=80&w=1200&h=630';
+export const DEFAULT_OG_IMAGE = `${SITE_URL}/daisy-banner.jpg`;
 export const PUBLISHER_LOGO_URL = `${SITE_URL}/icon-512.png`;
 
 export const toAbsoluteUrl = (url?: string): string => {

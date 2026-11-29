@@ -5,6 +5,7 @@ import ContentRenderer from '../../components/ContentRenderer';
 import { MailIcon, MessageSquareIcon } from '../../components/Icons';
 import { aboutMeta, body as aboutBody } from '../../data/about';
 import { SITE_CONFIG } from '../../site-config';
+import { DEFAULT_OG_IMAGE } from '../../utils/content';
 
 export const metadata: Metadata = {
   title: 'About Yulia: Full-Time Housesitter & Traveler | Sitter Journey',
@@ -21,9 +22,9 @@ export const metadata: Metadata = {
     type: 'profile',
     images: [
       {
-        url: 'https://sitterjourney.com/yulia-with-dog.jpg',
-        width: 1200,
-        height: 630,
+        url: DEFAULT_OG_IMAGE,
+        width: 1600,
+        height: 840,
         alt: 'Yulia - Professional House Sitter and Solo Female Traveler',
       },
     ],
@@ -33,7 +34,7 @@ export const metadata: Metadata = {
     title: 'About Yulia: Full-Time Housesitter & Traveler',
     description:
       'Learn more about my journey as a solo female housesitter and how I travel intentionally and across the United States.',
-    images: ['https://sitterjourney.com/yulia-with-dog.jpg'],
+    images: [DEFAULT_OG_IMAGE],
   },
 };
 
