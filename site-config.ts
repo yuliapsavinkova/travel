@@ -1,6 +1,4 @@
-import { REFERRALS, sits_completed } from './types';
-
-export const TRUSTED_HOUSESITTERS_REF_LINK = REFERRALS.THS.link;
+import { sits_completed } from './types';
 
 export const CURRENT_YEAR = new Date().getFullYear();
 

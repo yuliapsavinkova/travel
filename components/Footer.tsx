@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { type ReactNode, useId } from 'react';
-import { CURRENT_YEAR, NAV_ITEMS, TRUSTED_HOUSESITTERS_REF_LINK } from '../site-config';
+import { CURRENT_YEAR, NAV_ITEMS } from '../site-config';
+import { REFERRALS, YULIA_SITTER_JOURNEY } from '../types';
 import BrandLogo from './BrandLogo';
 import { ContactTrigger, EmailTrigger } from './ClientTriggers';
 import { ExternalLinkIcon, MailIcon, MessageSquareIcon } from './Icons';
@@ -17,8 +18,8 @@ interface FooterLink {
 const SITE_NAME = 'sitterjourney.com';
 
 const EXTERNAL_LINKS: FooterLink[] = [
-  { href: 'https://yulia.sitterjourney.com', label: 'House & Pet Sitting Services' },
-  { href: TRUSTED_HOUSESITTERS_REF_LINK, label: 'TrustedHousesitters', sponsored: true },
+  { href: YULIA_SITTER_JOURNEY.link, label: 'House & Pet Sitting Services' },
+  { href: REFERRALS.THS.link, label: 'TrustedHousesitters', sponsored: true },
 ];
 
 const LEGAL_LINKS: FooterLink[] = [

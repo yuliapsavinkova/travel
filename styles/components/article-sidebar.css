@@ -141,21 +141,10 @@
   gap: var(--s-2);
 }
 
-.sidebar-callout-card-secondary {
-  background: var(--color-bg-surface);
-  border-color: var(--color-border-primary);
-}
-
 @media (min-width: 1025px) {
   .detail-sidebar .sidebar-callout-stack {
     position: sticky;
     top: var(--h-header);
-  }
-}
-
-@media (max-width: 1024px) {
-  .detail-sidebar .sidebar-callout-card:not(.sidebar-callout-card-secondary) {
-    display: none;
   }
 }
 

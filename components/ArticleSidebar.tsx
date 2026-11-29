@@ -1,7 +1,11 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { INVITE_BADGE, REFERRALS, type RelatedArticleItem } from '../types';
-import ReferralPromoCard, { type ReferralPromoCardProps } from './ReferralPromoCard';
+import {
+  type PromoCardConfig,
+  type RelatedArticleItem,
+  THS_SITTERS_PROMO,
+} from '../types';
+import ReferralPromoCard from './ReferralPromoCard';
 
 interface ArticleSidebarProps {
   promoBadge?: string;
@@ -10,20 +14,34 @@ interface ArticleSidebarProps {
   promoLink?: string;
   promoLabel?: string;
   showPromo?: boolean;
-  secondaryPromo?: ReferralPromoCardProps;
+  promos?: PromoCardConfig[];
   relatedArticles?: RelatedArticleItem[];
 }
 
 export default function ArticleSidebar({
-  promoBadge = INVITE_BADGE,
-  promoTitle = 'TrustedHousesitters',
-  promoDescription = REFERRALS.THS.sitterInviteText,
-  promoLink = REFERRALS.THS.link,
-  promoLabel = REFERRALS.THS.cta,
+  promoBadge = THS_SITTERS_PROMO.badge,
+  promoTitle = THS_SITTERS_PROMO.title,
+  promoDescription = THS_SITTERS_PROMO.description,
+  promoLink = THS_SITTERS_PROMO.link,
+  promoLabel = THS_SITTERS_PROMO.ctaLabel,
   showPromo = true,
-  secondaryPromo,
+  promos,
   relatedArticles = [],
 }: ArticleSidebarProps) {
+  const resolvedPromos =
+    promos ??
+    (showPromo
+      ? [
+          {
+            badge: promoBadge,
+            title: promoTitle,
+            description: promoDescription,
+            link: promoLink,
+            ctaLabel: promoLabel,
+          },
+        ]
+      : []);
+
   return (
     <div className="detail-sidebar-stack">
       <section className="sidebar-card sidebar-author-card" aria-label="About the author">
@@ -99,18 +117,11 @@ export default function ArticleSidebar({
         </nav>
       )}
 
-      {(showPromo || secondaryPromo) && (
+      {resolvedPromos.length > 0 && (
         <div className="sidebar-callout-stack">
-          {showPromo && (
-            <ReferralPromoCard
-              badge={promoBadge}
-              title={promoTitle}
-              description={promoDescription}
-              link={promoLink}
-              ctaLabel={promoLabel}
-            />
-          )}
-          {secondaryPromo && <ReferralPromoCard {...secondaryPromo} />}
+          {resolvedPromos.map((promo, index) => (
+            <ReferralPromoCard key={`${promo.title ?? 'promo'}-${index}`} {...promo} />
+          ))}
         </div>
       )}
     </div>

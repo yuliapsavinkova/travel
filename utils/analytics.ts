@@ -15,12 +15,20 @@ interface AnalyticsEventParams {
 // In-memory cache to prevent rapid duplicate events within 800ms (e.g. accidental double-clicks)
 const recentEvents = new Map<string, number>();
 
+const PRODUCTION_HOSTNAMES = new Set(['sitterjourney.com', 'www.sitterjourney.com']);
+
+function isAnalyticsEnabled(): boolean {
+  if (typeof window === 'undefined') return false;
+  if (process.env.NODE_ENV !== 'production') return false;
+  return PRODUCTION_HOSTNAMES.has(window.location.hostname);
+}
+
 /**
  * Dispatches a single canonical event to Google Analytics (gtag.js) and dataLayer.
- * Safe to call in browser environments; no-ops during SSR.
+ * Safe to call in browser environments; no-ops during SSR and outside production hostnames.
  */
 function trackEvent(eventName: string, params?: AnalyticsEventParams): void {
-  if (typeof window === 'undefined') return;
+  if (!isAnalyticsEnabled()) return;
 
   // Deduplicate identical events triggered in rapid succession (< 800ms)
   const dedupeKey = `${eventName}:${params?.link_url || params?.form_name || params?.page_path || params?.event_label || ''}`;

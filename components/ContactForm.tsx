@@ -14,8 +14,11 @@ const ContactForm = ({ onClose }: ContactFormProps) => {
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [nextUrl, setNextUrl] = useState('');
 
   useEffect(() => {
+    setNextUrl(window.location.href);
+
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
@@ -101,11 +104,7 @@ const ContactForm = ({ onClose }: ContactFormProps) => {
             <form onSubmit={handleSubmit} className="flex-col flex-gap-md portal-form-top">
               <input type="hidden" name="_subject" value="New message from Sitter Journey" />
               <input type="hidden" name="_captcha" value="false" />
-              <input
-                type="hidden"
-                name="_next"
-                value={typeof window !== 'undefined' ? window.location.href : ''}
-              />
+              <input type="hidden" name="_next" value={nextUrl} />
 
               <div className="form-grid">
                 <div className="form-group">

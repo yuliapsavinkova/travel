@@ -1,11 +1,6 @@
 import Link from 'next/link';
 import React from 'react';
-import {
-  BlogPost,
-  REFERRALS,
-  YULIA_SITTER_JOURNEY_DISPLAY,
-  YULIA_SITTER_JOURNEY_URL,
-} from '../../../types';
+import { BlogPost, REFERRALS, YULIA_SITTER_JOURNEY } from '../../../types';
 
 export const post: BlogPost = {
   id: '14',
@@ -59,7 +54,7 @@ export const post: BlogPost = {
           TrustedHousesitters
         </a>{' '}
         or hiring a{' '}
-        <a href={YULIA_SITTER_JOURNEY_URL} target="_blank" rel="noopener noreferrer">
+        <a href={YULIA_SITTER_JOURNEY.link} target="_blank" rel="noopener noreferrer">
           professional house sitter
         </a>
         .
@@ -196,8 +191,8 @@ export const post: BlogPost = {
         </a>
         . If you're interested in my professional house sitting services, you can find more details
         at{' '}
-        <a href={YULIA_SITTER_JOURNEY_URL} target="_blank" rel="noopener noreferrer">
-          {YULIA_SITTER_JOURNEY_DISPLAY}
+        <a href={YULIA_SITTER_JOURNEY.link} target="_blank" rel="noopener noreferrer">
+          {YULIA_SITTER_JOURNEY.display}
         </a>
         .
       </p>

@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react';
 
+export type BlogTrack = 'sitters' | 'homeowners';
+
 /**
- * SINGLE SOURCE OF TRUTH FOR INVITES & DISCOUNTS
- * Update INVITE_BADGE or THS_DISCOUNT_PERCENT here to update all callout cards,
- * mobile bars, articles, FAQs, and pricing breakdowns in one place.
+ * SINGLE SOURCE OF TRUTH FOR INVITES, DISCOUNTS & PROMO CARDS
  */
 export const INVITE_BADGE = 'Friend Invite';
 export const THS_DISCOUNT_PERCENT = 30;
@@ -17,11 +17,7 @@ export const REFERRALS = {
     discount: `${THS_DISCOUNT_PERCENT}% Off`,
     label: `${THS_DISCOUNT_PERCENT}% Off Membership`,
     cta: `${THS_DISCOUNT_PERCENT}% Off Membership`,
-    sitterInviteText: 'Ready to start house sitting? Sign up using my link.',
-    homeownerInviteText:
-      'Ready to welcome a traveler into your home in exchange for caring for your home and pets while you are away?',
   },
-
   ROVER: {
     link: 'https://www.rover.com/ambas-refer-a-friend/Q93GankN',
     discount: '$20 Credit',
@@ -36,20 +32,53 @@ export const REFERRALS = {
   },
 };
 
-/**
- * PROFESSIONAL HOUSESITTING SERVICES LINK
- */
 export const YULIA_SITTER_JOURNEY = {
   link: 'https://yulia.sitterjourney.com/',
   display: 'yulia.sitterjourney.com',
-  badge: 'Private Sitting',
-  title: 'Hire Yulia Directly',
-  description:
-    'Prefer having one reliable sitter you can invite back every time you travel? Explore my private services.',
-  cta: 'Explore My Services',
 };
-export const YULIA_SITTER_JOURNEY_URL = YULIA_SITTER_JOURNEY.link;
-export const YULIA_SITTER_JOURNEY_DISPLAY = YULIA_SITTER_JOURNEY.display;
+
+export interface PromoCardConfig {
+  badge?: string;
+  title?: string;
+  description?: string;
+  link?: string;
+  ctaLabel?: string;
+  ariaLabel?: string;
+}
+
+export const THS_SITTERS_PROMO: PromoCardConfig = {
+  badge: INVITE_BADGE,
+  title: 'TrustedHousesitters',
+  description: 'Join the TrustedHousesitters community to travel the world and enjoy free home stays in exchange for caring for pets.',
+  link: REFERRALS.THS.link,
+  ctaLabel: REFERRALS.THS.cta,
+  ariaLabel: 'TrustedHousesitters invite for house sitters',
+};
+
+export const THS_HOMEOWNERS_PROMO: PromoCardConfig = {
+  badge: INVITE_BADGE,
+  title: 'TrustedHousesitters',
+  description:
+    'Join the TrustedHousesitters community to find a trusted sitter for your home and pets while you are away.',
+  link: REFERRALS.THS.link,
+  ctaLabel: REFERRALS.THS.cta,
+  ariaLabel: 'TrustedHousesitters invite for homeowners',
+};
+
+export const PRIVATE_SITTING_PROMO: PromoCardConfig = {
+  badge: 'Private Sitting',
+  title: 'Invite Yulia Directly',
+  description:
+    'Prefer having one reliable sitter you can invite back every time you travel? Explore my services.',
+  link: YULIA_SITTER_JOURNEY.link,
+  ctaLabel: 'Explore My Services',
+  ariaLabel: 'Hire Yulia directly for private house sitting',
+};
+
+export const TRACK_PROMOS: Record<BlogTrack, PromoCardConfig[]> = {
+  sitters: [THS_SITTERS_PROMO],
+  homeowners: [THS_HOMEOWNERS_PROMO, PRIVATE_SITTING_PROMO],
+};
 
 export interface NavLink {
   label: string;
@@ -80,8 +109,6 @@ export interface Review {
 }
 
 type BlogAudience = 'Sitters' | 'Pet Parents' | 'Homeowners';
-
-export type BlogTrack = 'sitters' | 'homeowners';
 
 type BlogPillar = 'House Sitting' | 'Minimalism' | 'Destinations' | 'Freedom' | (string & {});
 

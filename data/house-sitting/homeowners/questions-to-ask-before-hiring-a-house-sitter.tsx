@@ -1,11 +1,6 @@
 import Link from 'next/link';
 import React from 'react';
-import {
-  BlogPost,
-  REFERRALS,
-  YULIA_SITTER_JOURNEY_DISPLAY,
-  YULIA_SITTER_JOURNEY_URL,
-} from '../../../types';
+import { BlogPost, REFERRALS, YULIA_SITTER_JOURNEY } from '../../../types';
 
 export const post: BlogPost = {
   id: '16',
@@ -168,8 +163,8 @@ export const post: BlogPost = {
           {REFERRALS.THS.ratePercent} off your membership
         </a>
         , or hire a private sitter directly at{' '}
-        <a href={YULIA_SITTER_JOURNEY_URL} target="_blank" rel="noopener noreferrer">
-          {YULIA_SITTER_JOURNEY_DISPLAY}
+        <a href={YULIA_SITTER_JOURNEY.link} target="_blank" rel="noopener noreferrer">
+          {YULIA_SITTER_JOURNEY.display}
         </a>
         , asking focused questions upfront leads to calmer sits for everyone.
       </div>

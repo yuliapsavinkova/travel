@@ -1,39 +1,25 @@
-import { INVITE_BADGE, REFERRALS } from '../types';
+import { type PromoCardConfig, THS_SITTERS_PROMO } from '../types';
 import { ArrowUpRightIcon } from './Icons';
 
-export interface ReferralPromoCardProps {
-  badge?: string;
-  title?: string;
-  description?: string;
-  link?: string;
-  ctaLabel?: string;
-  variant?: 'primary' | 'secondary';
-  ariaLabel?: string;
-}
-
 export default function ReferralPromoCard({
-  badge = INVITE_BADGE,
-  title = 'TrustedHousesitters',
-  description = REFERRALS.THS.sitterInviteText,
-  link = REFERRALS.THS.link,
-  ctaLabel = REFERRALS.THS.cta,
-  variant = 'primary',
+  badge = THS_SITTERS_PROMO.badge,
+  title = THS_SITTERS_PROMO.title,
+  description = THS_SITTERS_PROMO.description,
+  link = THS_SITTERS_PROMO.link,
+  ctaLabel = THS_SITTERS_PROMO.ctaLabel,
   ariaLabel = 'Member invite',
-}: ReferralPromoCardProps) {
-  const isSecondary = variant === 'secondary';
-  const cardClass = isSecondary
-    ? 'sidebar-card sidebar-callout-card sidebar-callout-card-secondary'
-    : 'sidebar-card sidebar-callout-card';
-  const ctaClass = isSecondary
-    ? 'btn-outline-dark sidebar-callout-cta'
-    : 'btn-gold sidebar-callout-cta';
-
+}: PromoCardConfig) {
   return (
-    <section className={cardClass} aria-label={ariaLabel}>
+    <section className="sidebar-card sidebar-callout-card" aria-label={ariaLabel}>
       <span className="sidebar-callout-badge">{badge}</span>
       <h3 className="sidebar-callout-title">{title}</h3>
       <p className="sidebar-callout-desc">{description}</p>
-      <a href={link} target="_blank" rel="noopener noreferrer" className={ctaClass}>
+      <a
+        href={link}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="btn-gold sidebar-callout-cta"
+      >
         <span>{ctaLabel}</span>
         <ArrowUpRightIcon size={13} style={{ marginLeft: '6px' }} aria-hidden="true" />
       </a>

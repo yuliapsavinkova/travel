@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { type BlogTrack, type FAQItem, REFERRALS, YULIA_SITTER_JOURNEY } from '../types';
+import { type BlogTrack, type FAQItem, TRACK_PROMOS } from '../types';
 import { trackGuideTrackSwitch } from '../utils/analytics';
 import { ChevronDownIcon } from './Icons';
 import ReferralPromoCard from './ReferralPromoCard';
@@ -18,19 +18,16 @@ const TRACK_COPY: Record<
   {
     srHeading: string;
     subtitle: string;
-    promoDescription: string;
   }
 > = {
   sitters: {
     srHeading: 'Common Questions for House Sitters',
     subtitle: 'My insights on getting started, profile tips, memberships, and more.',
-    promoDescription: REFERRALS.THS.sitterInviteText,
   },
   homeowners: {
     srHeading: 'Common Questions for Homeowners',
     subtitle:
       'My insights on preparing your home, writing a welcome guide, vetting sitters, and comparing options.',
-    promoDescription: REFERRALS.THS.homeownerInviteText,
   },
 };
 
@@ -60,6 +57,7 @@ export default function FAQArchive({
   };
 
   const activeCopy = TRACK_COPY[activeTrack];
+  const promos = TRACK_PROMOS[activeTrack];
 
   return (
     <>
@@ -144,21 +142,16 @@ export default function FAQArchive({
             </section>
           </div>
 
-          {activeTrack === 'homeowners' ? (
+          {promos.length > 1 ? (
             <div className="faq-promo-pair">
-              <ReferralPromoCard description={activeCopy.promoDescription} />
-              <ReferralPromoCard
-                variant="secondary"
-                badge={YULIA_SITTER_JOURNEY.badge}
-                title={YULIA_SITTER_JOURNEY.title}
-                description={YULIA_SITTER_JOURNEY.description}
-                link={YULIA_SITTER_JOURNEY.link}
-                ctaLabel={YULIA_SITTER_JOURNEY.cta}
-                ariaLabel="Hire Yulia directly for private house sitting"
-              />
+              {promos.map((promo, index) => (
+                <ReferralPromoCard key={`${promo.title ?? 'promo'}-${index}`} {...promo} />
+              ))}
             </div>
           ) : (
-            <ReferralPromoCard description={activeCopy.promoDescription} />
+            promos.map((promo, index) => (
+              <ReferralPromoCard key={`${promo.title ?? 'promo'}-${index}`} {...promo} />
+            ))
           )}
         </div>
       </div>

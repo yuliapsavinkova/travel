@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { getFaqsByIds } from '../data/faqs';
-import { type BlogPost, INVITE_BADGE, REFERRALS, YULIA_SITTER_JOURNEY } from '../types';
+import { type BlogPost, INVITE_BADGE, REFERRALS, TRACK_PROMOS } from '../types';
 import {
   PUBLISHER_LOGO_URL,
   estimateReadingTime,
@@ -160,29 +160,7 @@ export default function BlogPostDetail({ post }: { post: BlogPost }) {
         isAffiliate={post.isAffiliate ?? true}
         faqs={faqs}
         sidebar={
-          <ArticleSidebar
-            promoDescription={
-              track === 'homeowners'
-                ? REFERRALS.THS.homeownerInviteText
-                : REFERRALS.THS.sitterInviteText
-            }
-            promoLink={post.ctaLink || REFERRALS.THS.link}
-            promoLabel={post.ctaLabel || REFERRALS.THS.cta}
-            secondaryPromo={
-              track === 'homeowners'
-                ? {
-                    variant: 'secondary',
-                    badge: YULIA_SITTER_JOURNEY.badge,
-                    title: YULIA_SITTER_JOURNEY.title,
-                    description: YULIA_SITTER_JOURNEY.description,
-                    link: YULIA_SITTER_JOURNEY.link,
-                    ctaLabel: YULIA_SITTER_JOURNEY.cta,
-                    ariaLabel: 'Hire Yulia directly for private house sitting',
-                  }
-                : undefined
-            }
-            relatedArticles={relatedArticles}
-          />
+          <ArticleSidebar promos={TRACK_PROMOS[track]} relatedArticles={relatedArticles} />
         }
       >
         <div className="flex-col flex-gap-lg">

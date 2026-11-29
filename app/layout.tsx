@@ -174,7 +174,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     ],
   };
 
-  const gaId = SITE_CONFIG.googleAnalyticsId;
+  const isProduction = process.env.NODE_ENV === 'production';
+  const gaId = isProduction ? SITE_CONFIG.googleAnalyticsId : '';
   const blogPaths = BLOG_POSTS.map((post) => `/${post.slug}`);
   const resourcePaths = ALL_RESOURCES.map((item) => `/${item.slug}`);
 
@@ -182,8 +183,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html
       lang="en"
       className={`${dmSans.variable} ${cormorant.variable} ${jetbrainsMono.variable}`}
+      suppressHydrationWarning
     >
-      <body>
+      <body suppressHydrationWarning>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
@@ -196,12 +198,18 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             />
             <Script id="google-analytics" strategy="afterInteractive">
               {`
-                window.dataLayer = window.dataLayer || [];
-                function gtag(){dataLayer.push(arguments);}
-                gtag('js', new Date());
-                gtag('config', '${gaId}', {
-                  page_path: window.location.pathname,
-                });
+                var isProdHost = window.location.hostname === 'sitterjourney.com' || window.location.hostname === 'www.sitterjourney.com';
+                if (!isProdHost) {
+                  window['ga-disable-${gaId}'] = true;
+                } else {
+                  window.dataLayer = window.dataLayer || [];
+                  function gtag(){dataLayer.push(arguments);}
+                  window.gtag = gtag;
+                  gtag('js', new Date());
+                  gtag('config', '${gaId}', {
+                    page_path: window.location.pathname,
+                  });
+                }
               `}
             </Script>
           </>
