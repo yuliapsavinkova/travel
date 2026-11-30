@@ -49,7 +49,7 @@ export const post: BlogPost = {
 
       <p>
         Here is my breakdown of when house sitting feels close to free, when it doesn't, and why I
-        think expectations matter so much. Accommodation is often 40 to 70% of travel costs, so
+        think expectations matter so much. Accommodation is often 40% to 70% of travel costs, so
         removing it makes a big difference. If you're still deciding whether to join,{' '}
         <Link href="/is-trusted-housesitters-worth-it-for-sitters">
           read my honest breakdown of whether TrustedHousesitters is worth it

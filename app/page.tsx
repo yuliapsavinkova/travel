@@ -1,11 +1,14 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
+import CommonCard from '../components/CommonCard';
 import HomeHero from '../components/HomeHero';
-import { StarIcon } from '../components/Icons';
+import { CalendarIcon, StarIcon } from '../components/Icons';
 import SectionDivider from '../components/SectionDivider';
+import { SITTER_POSTS } from '../data/house-sitting/house-sitting';
+import { ALL_RESOURCES } from '../data/resources/resources';
 // import { SITE_STATS } from '../site-config';
-import { DEFAULT_OG_IMAGE } from '../utils/content';
+import { INVITE_BADGE } from '../types';
+import { DEFAULT_OG_IMAGE, formatCardDate, toPostSummaries } from '../utils/content';
 
 export const metadata: Metadata = {
   title: 'Sitter Journey | Professional House Sitting & Slow Travel Across America',
@@ -70,62 +73,36 @@ export default function HomePage() {
       </HomeHero>
 
       <div className="container">
-        <section className="home-section-wrap text-center" id="mission">
-          <h2 className="display-title display-title-md">
-            Where to start
-          </h2>
-          <p className="hero-paragraph home-section-intro">
-            Top 3 Articles to Get You Started
-          </p>
+        <section className="home-section-wrap" id="mission">
+          <div className="text-center">
+            <h2 className="display-title display-title-md">
+              Where to start
+            </h2>
+            <p className="hero-paragraph home-section-intro">
+              Top 3 Articles to Get You Started
+            </p>
+          </div>
 
           <div className="grid-standard">
-            {[
-              {
-                label: 'Lifestyle',
-                title: 'Is it really worth it?',
-                desc: 'What I Expected vs. What Happened',
-                img: 'https://images.unsplash.com/photo-1518717758536-85ae29035b6d?auto=format&fit=crop&q=80&w=800',
-                link: '/is-trusted-housesitters-worth-it-for-sitters',
-              },
-              {
-                label: 'Strategy',
-                title: 'How can I do this too?',
-                desc: 'My Strategies That Made It Possible',
-                img: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&q=80&w=800',
-                link: '/how-to-get-your-first-house-sit-no-reviews',
-              },
-              {
-                label: 'Financials',
-                title: 'How much do I need to save?',
-                desc: 'What I Budgeted vs. What I Needed',
-                img: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&q=80&w=800',
-                link: '/can-you-really-travel-for-free-house-sitting-math',
-              },
-            ].map((pillar) => (
-              <Link key={pillar.link} href={pillar.link} className="card-wrapper card-wrapper-link">
-                <div className="glass-card">
-                  <div className="home-pillar-media media-viewport">
-                    <Image
-                      src={pillar.img}
-                      alt={pillar.title}
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 33vw"
-                      style={{ objectFit: 'cover' }}
-                    />
-                    <div className="card-image-overlay" />
-                  </div>
-                  <div className="content-layer home-pillar-content">
-                    <div className="sub-header">{pillar.label}</div>
-                    <h3 className="serif-italic home-pillar-title">{pillar.title}</h3>
-                    <p className="home-pillar-desc">{pillar.desc}</p>
-                    <span className="home-pillar-action">Read Article &rarr;</span>
-                  </div>
-                </div>
-              </Link>
+            {toPostSummaries(SITTER_POSTS.slice(0, 3)).map((post) => (
+              <CommonCard
+                key={post.id}
+                image={post.imageUrl}
+                metadata={[
+                  {
+                    icon: <CalendarIcon size={12} />,
+                    text: formatCardDate(post.date, post.updatedDate),
+                  },
+                ]}
+                title={post.title}
+                description={post.excerpt}
+                slug={`/${post.slug}`}
+                actionLabel="Read Guide"
+              />
             ))}
           </div>
 
-          <div className="home-section-footer">
+          <div className="home-section-footer text-center">
             <Link href="/sitters-guides" className="home-footer-link">
               <span>or explore all </span>
               <span className="serif-italic">guides &rarr;</span>
@@ -136,60 +113,72 @@ export default function HomePage() {
 
       <SectionDivider />
 
-      {/* SECTION: PERSPECTIVE / STATS
       <div className="container">
-        <section className="home-section-wrap text-center" id="perspective">
-          <h2 className="display-title display-title-md">
-            Travel &amp; Life
-          </h2>
-          <p className="hero-paragraph home-section-intro">
-            I Have Visited {SITE_STATS.countriesCount} Countries, {SITE_STATS.statesCount} States,
-            and Completed {SITE_STATS.sitsCompleted} House Sits
-          </p>
-
-          <div className="grid-standard">
-            {[
-              {
-                label: 'Countries',
-                value: SITE_STATS.countriesCount,
-                img: 'https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&q=80&w=800',
-              },
-              {
-                label: 'States',
-                value: SITE_STATS.statesCount,
-                img: 'https://images.unsplash.com/photo-1526772662000-3f88f10405ff?auto=format&fit=crop&q=80&w=800',
-              },
-              {
-                label: 'Sits Completed',
-                value: SITE_STATS.sitsCompleted,
-                img: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&q=80&w=800',
-              },
-            ].map((stat) => (
-              <div key={stat.label} className="card-wrapper">
-                <div className="glass-card">
-                  <div className="card-image-viewport media-viewport home-stat-media">
-                    <Image
-                      src={stat.img}
-                      alt={stat.label}
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 33vw"
-                      style={{ objectFit: 'cover' }}
-                    />
-                    <div className="card-image-overlay" />
-                  </div>
-                  <div className="content-layer">
-                    <div className="display-title-md home-stat-value">{stat.value}</div>
-                    <div className="sub-header">{stat.label}</div>
-                  </div>
-                </div>
-              </div>
-            ))}
+        <section className="home-section-wrap text-center" id="why-house-sitting">
+          <div className="glass-card home-feature-card">
+            <span className="sub-header">My Travel Approach</span>
+            <h2 className="display-title display-title-md">Why House Sitting</h2>
+            <p className="hero-paragraph home-feature-paragraph">
+              Accommodation typically accounts for a significant share of travel expenses, often
+              40% to 70%. Finding ways to reduce that cost is what makes long-term travel possible.
+            </p>
+            <p className="hero-paragraph home-feature-paragraph">
+              House sitting allows me to stay in real homes in exchange for caring for
+              someone&rsquo;s home and pets, something I would do anyway if I had a place of my
+              own. Combined with a minimalist approach to spending and living, it allows me to
+              travel longer, explore more places, and experience local life rather than just visit
+              as a tourist.
+            </p>
+            <div className="home-cta-group">
+              <Link href="/can-you-really-travel-for-free-house-sitting-math" className="btn-gold">
+                See the Budget Math
+              </Link>
+              <Link href="/about" className="secondary-btn">
+                About My Story
+              </Link>
+            </div>
           </div>
         </section>
       </div>
 
       <SectionDivider />
-      */}
+
+      <div className="container">
+        <section className="home-section-wrap" id="tools">
+          <div className="text-center">
+            <span className="sub-header">Resources</span>
+            <h2 className="display-title display-title-md">Apps and Services I Use.</h2>
+            <p className="hero-paragraph home-section-intro">
+              I only recommend what I actually use myself on my travels and adventures.
+            </p>
+          </div>
+
+          <div className="grid-standard">
+            {ALL_RESOURCES.map((item) => (
+              <CommonCard
+                key={item.id}
+                title={item.name}
+                image={item.imageUrl}
+                description={item.description}
+                badge={item.discountText ? INVITE_BADGE : 'Tool'}
+                slug={`/${item.slug}`}
+                actionLabel="Details"
+                ctaLink={item.link}
+                ctaLabel={item.ctaLabel || item.discountText || 'Visit'}
+              />
+            ))}
+          </div>
+
+          <div className="home-section-footer text-center">
+            <Link href="/resources" className="home-footer-link">
+              <span>or view all </span>
+              <span className="serif-italic">resources &rarr;</span>
+            </Link>
+          </div>
+        </section>
+      </div>
+
+      <SectionDivider />
 
       <div className="container">
         <section className="home-section-wrap text-center">

@@ -27,11 +27,12 @@ export default function HomeHero({ children }: HomeHeroProps) {
             <SocialMediaIcons className="hero-socials" iconSize={18} />
           </div>
           <h1 className="display-title">
-            <span className="hero-title-nowrap">My Journey</span>
+            <span className="hero-title-nowrap">Hi, I&rsquo;m Yulia</span>
           </h1>
           <p className="hero-paragraph">
-            I&apos;m embarking on an adventure of slow travel around the world through house
-            sitting, discovering new places and experiencing life through local eyes.
+            I travel across the globe, blending house sitting, minimalism, and intentional living
+            to explore more places and live with more freedom and happiness. Everything I share
+            comes from personal experience, and I&rsquo;m here to show you how you can do it too.
           </p>
           <div className="hero-button-group">
             <Link href="/sitters-guides" className="btn-gold">

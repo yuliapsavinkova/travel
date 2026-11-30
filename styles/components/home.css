@@ -12,71 +12,6 @@
   color: var(--color-text-secondary);
 }
 
-.home-pillar-media {
-  position: relative;
-  width: 100%;
-  height: 220px;
-  margin-bottom: 0;
-  border-radius: 0;
-  overflow: hidden;
-  background: var(--color-bg-media-placeholder);
-}
-
-.home-pillar-media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.glass-card:hover .home-pillar-media img {
-  transform: scale(1.04);
-}
-
-.home-pillar-content {
-  padding: 1.25rem 1.25rem 1.5rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  flex: 1 1 auto;
-}
-
-.home-pillar-title {
-  font-size: 1.375rem;
-  margin: var(--s-2) 0 var(--s-1);
-  color: var(--color-text-primary);
-  line-height: 1.3;
-  font-weight: 600;
-}
-
-.home-pillar-desc {
-  font-size: 0.875rem;
-  color: var(--color-text-secondary);
-  margin-bottom: var(--s-4);
-  line-height: 1.55;
-}
-
-.home-pillar-action {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  align-self: center;
-  gap: var(--s-1);
-  color: var(--color-brand-primary);
-  font-size: 0.6875rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  transition: all 0.25s ease;
-  margin-top: auto;
-}
-
-.card-wrapper:hover .home-pillar-action {
-  color: var(--color-brand-primary-hover);
-  transform: translateX(3px);
-}
-
 .home-feature-card {
   max-width: var(--container-width-medium);
   margin: 0 auto;
@@ -184,10 +119,6 @@
   .home-cta-group {
     flex-direction: column;
     align-items: center;
-  }
-
-  .home-pillar-media {
-    height: 200px;
   }
 
   .home-stat-media {

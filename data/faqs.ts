@@ -157,7 +157,7 @@ export const SITTER_FAQS: FAQItem[] = [
     audience: 'sitters',
     question: 'How much can you actually save with house sitting?',
     answer:
-      'Accommodation typically makes up 40 to 70% of travel expenses. At $100 per night, a slow traveler doing 14-night sits for 10 months saves roughly $13,800 net per year after membership costs, while over a real 6-month (180-day) stretch with only 6 paid hotel nights ($600), my own lodging savings came to approximately $16,600.',
+      'Accommodation typically makes up 40% to 70% of travel expenses. At $100 per night, a slow traveler doing 14-night sits for 10 months saves roughly $13,800 net per year after membership costs, while over a real 6-month (180-day) stretch with only 6 paid hotel nights ($600), my own lodging savings came to approximately $16,600.',
     link: {
       label: 'Real Examples & Math',
       href: '/can-you-really-travel-for-free-house-sitting-math#my-actual-experience',
