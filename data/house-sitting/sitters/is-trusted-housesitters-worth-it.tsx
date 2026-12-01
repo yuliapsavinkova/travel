@@ -22,7 +22,7 @@ export const post: BlogPost = {
   ctaLink: REFERRALS.THS.link,
   faqIds: ['ths-worth-breakeven', 'ths-worth-competition', 'ths-worth-not-for'],
   relatedSlugs: [
-    'can-you-really-travel-for-free-house-sitting-math',
+    'how-much-does-house-sitting-save',
     'trusted-housesitters-membership-cost-levels',
     'how-to-get-your-first-house-sit-no-reviews',
   ],
@@ -149,7 +149,7 @@ export const post: BlogPost = {
 
       <p>
         For long-term or full-time travel, this math is hard to beat. I go deeper in my{' '}
-        <Link href="/can-you-really-travel-for-free-house-sitting-math">
+        <Link href="/how-much-does-house-sitting-save">
           full house sitting cost breakdown
         </Link>
         , and in my{' '}

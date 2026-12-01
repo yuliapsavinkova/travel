@@ -22,7 +22,7 @@ export const post: BlogPost = {
   ctaLabel: REFERRALS.THS.label,
   ctaLink: REFERRALS.THS.link,
   relatedSlugs: [
-    'can-you-really-travel-for-free-house-sitting-math',
+    'how-much-does-house-sitting-save',
     'is-trusted-housesitters-worth-it-for-sitters',
     'how-to-get-your-first-house-sit-no-reviews',
   ],

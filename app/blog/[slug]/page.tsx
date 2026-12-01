@@ -17,6 +17,10 @@ export default async function LegacyBlogPostRedirectPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
+  if (slug === 'can-you-really-travel-for-free-house-sitting-math') {
+    permanentRedirect('/how-much-does-house-sitting-save');
+  }
+
   const matchingPost = BLOG_POSTS.find((p) => p.slug === slug);
 
   if (matchingPost) {

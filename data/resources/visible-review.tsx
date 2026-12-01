@@ -17,7 +17,7 @@ export const resource: ResourceItem = {
     'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&q=80&w=1200',
   faqIds: ['ths-internet-remote', 'visible-hotspot-caps'],
   relatedSlugs: [
-    'can-you-really-travel-for-free-house-sitting-math',
+    'how-much-does-house-sitting-save',
     'hidden-perks-of-house-sitting',
     'is-trusted-housesitters-worth-it-for-sitters',
   ],

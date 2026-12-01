@@ -23,7 +23,7 @@ export const post: BlogPost = {
   faqIds: ['membership-which-tier', 'membership-basic-fees', 'ths-membership-discounts'],
   relatedSlugs: [
     'is-trusted-housesitters-worth-it-for-sitters',
-    'can-you-really-travel-for-free-house-sitting-math',
+    'how-much-does-house-sitting-save',
     'trusted-housesitters-vs-other-house-sitting-websites',
   ],
   seoTitle: 'Which TrustedHousesitters Sitter Membership Should You Choose? | My Insights',
@@ -235,7 +235,7 @@ export const post: BlogPost = {
 
       <p>
         For a deeper look at whether the membership investment makes sense at all, read my{' '}
-        <Link href="/can-you-really-travel-for-free-house-sitting-math">
+        <Link href="/how-much-does-house-sitting-save">
           breakdown of the actual travel math
         </Link>
         .

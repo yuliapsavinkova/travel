@@ -39,6 +39,16 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: '/can-you-really-travel-for-free-house-sitting-math',
+        destination: '/how-much-does-house-sitting-save',
+        permanent: true,
+      },
+      {
+        source: '/blog/can-you-really-travel-for-free-house-sitting-math',
+        destination: '/how-much-does-house-sitting-save',
+        permanent: true,
+      },
+      {
         source: '/blog/:slug',
         destination: '/:slug',
         permanent: true,

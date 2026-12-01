@@ -157,10 +157,10 @@ export const SITTER_FAQS: FAQItem[] = [
     audience: 'sitters',
     question: 'How much can you actually save with house sitting?',
     answer:
-      'Accommodation typically makes up 40% to 70% of travel expenses. At $100 per night, a slow traveler doing 14-night sits for 10 months saves roughly $13,800 net per year after membership costs, while over a real 6-month (180-day) stretch with only 6 paid hotel nights ($600), my own lodging savings came to approximately $16,600.',
+      'Using $100 per night as an example lodging cost and roughly $200/year for membership, occasional travelers taking two 1-week trips save around $1,200/year, frequent travelers away 12 weeks save roughly $8,200/year, and full-time house sitters can replace $36,500+ in annual lodging expenses—plus utilities, internet, and household essentials.',
     link: {
-      label: 'Real Examples & Math',
-      href: '/can-you-really-travel-for-free-house-sitting-math#my-actual-experience',
+      label: 'See Saving Scenarios',
+      href: '/how-much-does-house-sitting-save',
     },
   },
   {
@@ -170,8 +170,8 @@ export const SITTER_FAQS: FAQItem[] = [
     answer:
       'House sitting eliminates nightly lodging rates, not everyday living or transit expenses. You still pay for flights, fuel, or rental cars between sits, occasional buffer hotel nights when sit dates leave gaps, groceries, your annual membership plus $12 booking fees (unless on Premium), and the time spent applying and adapting to fixed pet schedules.',
     link: {
-      label: 'Full Cost Breakdown',
-      href: '/can-you-really-travel-for-free-house-sitting-math#the-hidden-costs',
+      label: 'Getting Around & Costs',
+      href: '/how-much-does-house-sitting-save#the-hidden-costs',
     },
   },
   {
@@ -181,8 +181,8 @@ export const SITTER_FAQS: FAQItem[] = [
     answer:
       'Most newcomers quit early because they treat TrustedHousesitters like Airbnb—waiting for exact vacation dates in peak tourist spots and sending generic messages long after listings hit the five-application limit. Consistent sitters treat it as a trust system: polished pet-first profiles, instant alerts, flexible dates or locations, and starting with shorter sits to build five-star momentum.',
     link: {
-      label: 'Why Most People Fail',
-      href: '/can-you-really-travel-for-free-house-sitting-math#why-most-people-fail',
+      label: 'Rejection Factors You Can Control',
+      href: '/why-trusted-housesitters-applications-get-rejected#factors-you-can-control',
     },
   },
   {

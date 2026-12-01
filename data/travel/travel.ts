@@ -15,7 +15,7 @@ export const TRAVEL_GUIDES: TravelGuide[] = [
     sortOrder: 1,
     relatedSlugs: [
       'gili-trawangan-slow-travel',
-      'can-you-really-travel-for-free-house-sitting-math',
+      'how-much-does-house-sitting-save',
       'hidden-perks-of-house-sitting',
     ],
     body: ubudContent,

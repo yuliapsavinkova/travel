@@ -21,7 +21,7 @@ export const resource: ResourceItem = {
   relatedSlugs: [
     'is-trusted-housesitters-worth-it-for-sitters',
     'trusted-housesitters-membership-cost-levels',
-    'can-you-really-travel-for-free-house-sitting-math',
+    'how-much-does-house-sitting-save',
   ],
   seoTitle: 'TrustedHousesitters Review & 30% Invite Discount | Sitter Journey',
   seoDescription:

@@ -4,7 +4,7 @@ import { post as prepareHome } from './homeowners/how-to-prepare-your-home-for-a
 import { post as questionsToAsk } from './homeowners/questions-to-ask-before-hiring-a-house-sitter';
 import { post as exchangeVsProfessional } from './homeowners/trusted-housesitters-exchange-vs-professional-house-sitting';
 import { post as welcomeGuide } from './homeowners/what-to-include-in-a-house-sitter-welcome-guide';
-import { post as math } from './sitters/can-you-really-travel-for-free-house-sitting-math';
+import { post as math } from './sitters/how-much-does-house-sitting-save';
 import { post as hiddenPerks } from './sitters/hidden-perks-of-house-sitting';
 import { post as firstSit } from './sitters/how-to-get-your-first-house-sit-no-reviews';
 import { post as updatingOwners } from './sitters/how-to-update-homeowners-while-house-sitting';

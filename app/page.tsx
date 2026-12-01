@@ -130,7 +130,7 @@ export default function HomePage() {
               as a tourist.
             </p>
             <div className="home-cta-group">
-              <Link href="/can-you-really-travel-for-free-house-sitting-math" className="btn-gold">
+              <Link href="/how-much-does-house-sitting-save" className="btn-gold">
                 See the Budget Math
               </Link>
               <Link href="/about" className="secondary-btn">
