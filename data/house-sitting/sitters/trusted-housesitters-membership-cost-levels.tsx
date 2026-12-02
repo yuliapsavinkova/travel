@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import React from 'react';
-import { BlogPost, REFERRALS } from '../../../types';
+import { BlogPost, REFERRALS, THS_PRICING } from '../../../types';
+import { formatOrdinal } from '../../../utils/content';
 
 export const post: BlogPost = {
   id: '4',
@@ -11,7 +12,7 @@ export const post: BlogPost = {
   navTitle: 'Membership Guide',
   excerpt:
     'Breaking down Basic, Standard, and Premium sitter memberships to find the right fit for your travel style.',
-  date: 'June 26, 2026',
+  date: THS_PRICING.verifiedDate,
   category: 'Sitter Guide',
   location: 'Financial',
   sortOrder: 3,
@@ -32,7 +33,7 @@ export const post: BlogPost = {
   seoKeywords: [
     'trustedhousesitters membership fee insurance',
     'trustedhousesitters higher-tier membership perks',
-    'trustedhousesitters membership price 2026',
+    `trustedhousesitters membership price ${THS_PRICING.year}`,
     'trustedhousesitters basic vs standard vs premium plans',
     'is TrustedHousesitters premium worth it',
     'which TrustedHousesitters plan to choose',
@@ -133,8 +134,8 @@ export const post: BlogPost = {
       </p>
       <ul>
         <li>
-          <strong>No booking fees:</strong> If you're doing 8+ sits per year at regular pricing (or
-          6+ with a{' '}
+          <strong>No booking fees:</strong> If you're doing {THS_PRICING.breakEvenRegular}+ sits per year at regular pricing (or{' '}
+          {THS_PRICING.breakEvenDiscounted}+ with a{' '}
           <a href={REFERRALS.THS.link} target="_blank" rel="noopener noreferrer">
             {REFERRALS.THS.ratePercent} invite discount
           </a>
@@ -154,9 +155,9 @@ export const post: BlogPost = {
             <li>
               1-2 sits → Choose Basic unless you want the extra protection that comes with Standard.
             </li>
-            <li>3-7 sits → Standard is usually the best value.</li>
+            <li>3–{THS_PRICING.breakEvenRegular - 1} sits → Standard is usually the best value.</li>
             <li>
-              8+ sits → Premium generally becomes the better financial choice because there are no
+              {THS_PRICING.breakEvenRegular}+ sits → Premium generally becomes the better financial choice because there are no
               booking fees.
             </li>
           </ul>
@@ -189,7 +190,7 @@ export const post: BlogPost = {
 
       <p>
         <strong>
-          At current pricing as of June 26, 2026 (check the{' '}
+          At current pricing as of {THS_PRICING.verifiedDate} (check the{' '}
           <a href={REFERRALS.THS.link} target="_blank" rel="noopener noreferrer">
             TrustedHousesitters
           </a>{' '}
@@ -198,24 +199,29 @@ export const post: BlogPost = {
       </p>
 
       <ul>
-        <li>Basic: $129 annual membership + $12 booking fee for each confirmed sit.</li>
-        <li>Standard: $169 annual membership + $12 booking fee for each confirmed sit.</li>
-        <li>Premium: $259 annual membership only (no booking fees).</li>
+        <li>
+          Basic: ${THS_PRICING.basic.price} annual membership + ${THS_PRICING.basic.bookingFee} booking fee for each confirmed sit.
+        </li>
+        <li>
+          Standard: ${THS_PRICING.standard.price} annual membership + ${THS_PRICING.standard.bookingFee} booking fee for each confirmed sit.
+        </li>
+        <li>
+          Premium: ${THS_PRICING.premium.price} annual membership only (no booking fees).
+        </li>
       </ul>
 
       <p>
-        Premium becomes the less expensive option starting with your 8th confirmed sit. New members
-        using my{' '}
+        Premium becomes the less expensive option starting with your{' '}
+        {formatOrdinal(THS_PRICING.breakEvenRegular)} confirmed sit. New members using my{' '}
         <a href={REFERRALS.THS.link} target="_blank" rel="noopener noreferrer">
           invite link
         </a>{' '}
         receive <strong>{REFERRALS.THS.ratePercent} off</strong> their first year's membership. That
-        brings the prices to approximately{' '}
-        <strong>${Math.round(129 * (1 - REFERRALS.THS.rate / 100))}</strong> for Basic,{' '}
-        <strong>${Math.round(169 * (1 - REFERRALS.THS.rate / 100))}</strong> for Standard, and{' '}
-        <strong>${Math.round(259 * (1 - REFERRALS.THS.rate / 100))}</strong> for Premium. With
-        discounted pricing, Premium becomes the less expensive option starting with your 6th
-        confirmed sit.
+        brings the prices to approximately <strong>${THS_PRICING.basic.discounted}</strong> for
+        Basic, <strong>${THS_PRICING.standard.discounted}</strong> for Standard, and{' '}
+        <strong>${THS_PRICING.premium.discounted}</strong> for Premium. With discounted pricing,
+        Premium becomes the less expensive option starting with your{' '}
+        {formatOrdinal(THS_PRICING.breakEvenDiscounted)} confirmed sit.
       </p>
 
       <h2>My Recommendation</h2>

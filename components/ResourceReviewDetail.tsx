@@ -15,6 +15,8 @@ import MobileReferralBar from './MobileReferralBar';
 
 export function getResourceMetadata(item: ResourceItem): Metadata {
   const canonicalUrl = `https://sitterjourney.com/${item.slug}`;
+  const publishedTime = toIsoDate(item.date);
+  const modifiedTime = toIsoDate(item.updatedDate) || publishedTime;
   const absoluteImageUrl = item.imageUrl ? toAbsoluteUrl(item.imageUrl) : undefined;
 
   return {
@@ -28,6 +30,10 @@ export function getResourceMetadata(item: ResourceItem): Metadata {
       title: item.seoTitle || `${item.name} | Resources`,
       description: item.seoDescription || item.description,
       url: canonicalUrl,
+      type: 'article',
+      publishedTime,
+      modifiedTime,
+      authors: ['Yulia'],
       images: absoluteImageUrl ? [{ url: absoluteImageUrl }] : [],
     },
     twitter: {
@@ -51,55 +57,32 @@ export default function ResourceReviewDetail({ item }: { item: ResourceItem }) {
 
   const graphEntities: Record<string, unknown>[] = [
     {
-      '@type': 'Product',
-      '@id': `${resourceUrl}#product`,
-      name: productName,
-      description: item.description,
+      '@type': 'Article',
+      '@id': `${resourceUrl}#article`,
+      headline: item.seoTitle || item.name,
+      description: item.seoDescription || item.description,
       image: imageFormatted,
-      offers: {
-        '@type': 'Offer',
+      datePublished: publishedIso,
+      dateModified: modifiedIso,
+      mainEntityOfPage: resourceUrl,
+      articleSection: 'Resources',
+      keywords: item.seoKeywords?.join(', '),
+      about: {
+        '@type': 'Thing',
+        name: productName,
         url: item.link || resourceUrl,
-        priceCurrency: 'USD',
-        price: '0',
-        priceValidUntil: '2027-12-31',
-        availability: 'https://schema.org/InStock',
-        description: item.discountText || item.description,
       },
-      aggregateRating: {
-        '@type': 'AggregateRating',
-        ratingValue: '5.0',
-        reviewCount: '1',
-        bestRating: '5',
-        worstRating: '1',
+      author: {
+        '@type': 'Person',
+        '@id': 'https://sitterjourney.com/#author',
+        name: 'Yulia',
+        url: 'https://sitterjourney.com/about',
       },
-      review: {
-        '@type': 'Review',
-        '@id': `${resourceUrl}#review`,
-        headline: item.seoTitle || item.name,
-        description: item.seoDescription || item.description,
-        reviewBody: item.seoDescription || item.description,
-        image: imageFormatted,
-        datePublished: publishedIso,
-        dateModified: modifiedIso,
-        mainEntityOfPage: resourceUrl,
-        author: {
-          '@type': 'Person',
-          '@id': 'https://sitterjourney.com/#author',
-          name: 'Yulia',
-          url: 'https://sitterjourney.com/about',
-        },
-        publisher: {
-          '@type': 'Organization',
-          '@id': 'https://sitterjourney.com/#organization',
-          name: 'Sitter Journey',
-          logo: PUBLISHER_LOGO_URL,
-        },
-        reviewRating: {
-          '@type': 'Rating',
-          ratingValue: '5',
-          bestRating: '5',
-          worstRating: '1',
-        },
+      publisher: {
+        '@type': 'Organization',
+        '@id': 'https://sitterjourney.com/#organization',
+        name: 'Sitter Journey',
+        logo: PUBLISHER_LOGO_URL,
       },
     },
     {

@@ -164,7 +164,7 @@ export function trackFloatingCtaClick(options: {
 
   const slug =
     options.articleSlug ||
-    currentPath.replace(/^\/(?:travel\/)?/, '').replace(/\/$/, '') ||
+    currentPath.replace(/^\//, '').replace(/\/$/, '') ||
     'unknown';
 
   trackEvent('floating_cta_click', {
@@ -211,7 +211,7 @@ export function trackInArticleReferralClick(options: {
 
   const slug =
     options.articleSlug ||
-    currentPath.replace(/^\/(?:travel\/)?/, '').replace(/\/$/, '') ||
+    currentPath.replace(/^\//, '').replace(/\/$/, '') ||
     'unknown';
 
   const partnerName = options.partner || detectReferralPartner(options.linkUrl).partner;

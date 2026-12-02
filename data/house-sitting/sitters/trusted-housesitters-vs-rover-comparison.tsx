@@ -25,6 +25,7 @@ export const post: BlogPost = {
     'is-trusted-housesitters-worth-it-for-sitters',
     'how-to-get-your-first-house-sit-no-reviews',
   ],
+  faqIds: ['ths-vs-rover-difference', 'who-should-choose-rover-vs-ths', 'rover-between-sits'],
   seoTitle: 'TrustedHousesitters vs Rover: Professional Pet Care Comparison',
   seoDescription:
     'My insights on why Rover and TrustedHousesitters serve very different purposes, and how I use both around my schedule.',
@@ -50,7 +51,7 @@ export const post: BlogPost = {
         actually looking for.
       </p>
 
-      <h2>The core difference: exchange vs transaction</h2>
+      <h2 id="exchange-vs-transaction">The core difference: exchange vs transaction</h2>
 
       <div className="prose-accent-box">
         <p>
@@ -125,7 +126,7 @@ export const post: BlogPost = {
         .
       </p>
 
-      <h2>Who should choose Rover</h2>
+      <h2 id="who-should-choose-rover">Who should choose Rover</h2>
       <ul>
         <li>You want income</li>
         <li>You want flexible, short stays</li>

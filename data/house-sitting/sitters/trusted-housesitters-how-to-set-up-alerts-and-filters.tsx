@@ -25,6 +25,7 @@ export const post: BlogPost = {
     'why-trusted-housesitters-applications-get-rejected',
     'how-to-get-your-first-house-sit-no-reviews',
   ],
+  faqIds: ['ths-heart-favorite-listings', 'ths-how-many-alerts', 'ths-filter-criteria'],
   seoTitle: 'TrustedHousesitters Alert Strategy | Real Sitter Examples',
   seoDescription:
     'Real examples of how I set up my TrustedHousesitters alerts and filters to catch the sits that fit my schedule.',
@@ -43,7 +44,7 @@ export const post: BlogPost = {
         examples you can adapt to your own situation.
       </p>
 
-      <h2>You're Going to Get Addicted (And That's Okay)</h2>
+      <h2 id="heart-favorite-listings">You're Going to Get Addicted (And That's Okay)</h2>
       <p>
         Let me be honest: you will find yourself browsing TrustedHousesitters constantly. Looking at
         beautiful homes, reading about adorable pets, imagining yourself in different cities. It's
@@ -64,7 +65,7 @@ export const post: BlogPost = {
         sits this way.
       </p>
 
-      <h2>My Alert Strategy</h2>
+      <h2 id="my-alert-strategy">My Alert Strategy</h2>
       <p>
         Everyone's filters will be different because we all want different things. Here's how I set
         mine up. Use these as examples to build your own system.
@@ -183,7 +184,7 @@ export const post: BlogPost = {
         </li>
       </ul>
 
-      <h2>Don't Overdo It</h2>
+      <h2 id="dont-overdo-it">Don't Overdo It</h2>
 
       <p>
         Start with 2 or 3 alerts that match what you actually want. You can always add more later.

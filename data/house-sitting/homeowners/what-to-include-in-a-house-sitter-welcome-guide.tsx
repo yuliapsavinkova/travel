@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import React from 'react';
-import { BlogPost, REFERRALS, YULIA_SITTER_JOURNEY, sits_completed } from '../../../types';
+import { BlogPost, REFERRALS, YULIA_SITTER_JOURNEY } from '../../../types';
 
 export const post: BlogPost = {
   id: '17',

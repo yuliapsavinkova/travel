@@ -2,9 +2,61 @@ import type { ReactNode } from 'react';
 
 export type BlogTrack = 'sitters' | 'homeowners';
 
+type MonthName =
+  | 'January'
+  | 'February'
+  | 'March'
+  | 'April'
+  | 'May'
+  | 'June'
+  | 'July'
+  | 'August'
+  | 'September'
+  | 'October'
+  | 'November'
+  | 'December';
+
+/** Standard human-readable date format (e.g., "November 23, 2026") */
+export type ContentDate = `${MonthName} ${number}, ${number}`;
+
 export const INVITE_BADGE = 'Friend Invite';
 export const THS_DISCOUNT_PERCENT = 30;
 export const sits_completed = 41;
+
+const THS_PRICING_YEAR = 2026;
+const THS_BASIC_PRICE = 129;
+const THS_STANDARD_PRICE = 169;
+const THS_PREMIUM_PRICE = 259;
+const THS_BOOKING_FEE = 12;
+const THS_MULTIPLIER = 1 - THS_DISCOUNT_PERCENT / 100;
+
+const THS_BASIC_DISCOUNTED = Math.round(THS_BASIC_PRICE * THS_MULTIPLIER);
+const THS_STANDARD_DISCOUNTED = Math.round(THS_STANDARD_PRICE * THS_MULTIPLIER);
+const THS_PREMIUM_DISCOUNTED = Math.round(THS_PREMIUM_PRICE * THS_MULTIPLIER);
+
+export const THS_PRICING = {
+  verifiedDate: `June 26, ${THS_PRICING_YEAR}` as ContentDate,
+  year: THS_PRICING_YEAR,
+  bookingFee: THS_BOOKING_FEE,
+  basic: {
+    price: THS_BASIC_PRICE,
+    discounted: THS_BASIC_DISCOUNTED,
+    bookingFee: THS_BOOKING_FEE,
+  },
+  standard: {
+    price: THS_STANDARD_PRICE,
+    discounted: THS_STANDARD_DISCOUNTED,
+    bookingFee: THS_BOOKING_FEE,
+  },
+  premium: {
+    price: THS_PREMIUM_PRICE,
+    discounted: THS_PREMIUM_DISCOUNTED,
+    bookingFee: 0,
+  },
+  breakEvenRegular: Math.floor((THS_PREMIUM_PRICE - THS_STANDARD_PRICE) / THS_BOOKING_FEE) + 1,
+  breakEvenDiscounted:
+    Math.floor((THS_PREMIUM_DISCOUNTED - THS_STANDARD_DISCOUNTED) / THS_BOOKING_FEE) + 1,
+};
 
 export const REFERRALS = {
   THS: {
@@ -109,23 +161,6 @@ type BlogAudience = 'Sitters' | 'Pet Parents' | 'Homeowners';
 
 type BlogPillar = 'House Sitting' | 'Minimalism' | 'Destinations' | 'Freedom' | (string & {});
 
-type MonthName =
-  | 'January'
-  | 'February'
-  | 'March'
-  | 'April'
-  | 'May'
-  | 'June'
-  | 'July'
-  | 'August'
-  | 'September'
-  | 'October'
-  | 'November'
-  | 'December';
-
-/** Standard human-readable date format (e.g., "November 23, 2026") */
-export type ContentDate = `${MonthName} ${number}, ${number}`;
-
 export interface BlogPost {
   id: string;
   slug: string;
@@ -167,24 +202,6 @@ export interface RelatedArticleItem {
 }
 
 export type BlogPostSummary = Omit<BlogPost, 'body'>;
-
-export interface TravelGuide {
-  id: string;
-  slug: string;
-  title: string;
-  navTitle?: string;
-  location: string;
-  excerpt: string;
-  body: ReactNode;
-  imageUrl: string;
-  date?: ContentDate;
-  updatedDate?: ContentDate;
-  sortOrder?: number;
-  prevLink?: NavLink;
-  nextLink?: NavLink;
-  faqIds?: string[];
-  relatedSlugs?: string[];
-}
 
 export interface ResourceItem {
   id: string;

@@ -1,7 +1,9 @@
-import { type ContentDate, type FAQItem, REFERRALS } from '../types';
+import { type ContentDate, type FAQItem, REFERRALS, THS_PRICING, sits_completed } from '../types';
+import { formatOrdinal } from '../utils/content';
 
 export const faqMeta: { date: ContentDate; updatedDate?: ContentDate } = {
   date: 'November 23, 2026',
+  updatedDate: 'December 1, 2026',
 };
 
 // House sitters
@@ -89,8 +91,7 @@ export const SITTER_FAQS: FAQItem[] = [
     id: 'ths-rejection-common',
     audience: 'sitters',
     question: 'Is it normal to get rejected on TrustedHousesitters?',
-    answer:
-      'Yes—even experienced sitters with 40+ completed five-star stays still get declined regularly. A "no" usually comes down to a returning past sitter applying, a local match who can visit beforehand, or timing around the five-application pause rather than anything wrong with your profile. Send strong applications and move straight to the next listing without overthinking declines.',
+    answer: `Yes—even experienced sitters with ${Math.floor(sits_completed / 10) * 10}+ completed five-star stays still get declined regularly. A "no" usually comes down to a returning past sitter applying, a local match who can visit beforehand, or timing around the five-application pause rather than anything wrong with your profile. Send strong applications and move straight to the next listing without overthinking declines.`,
     link: {
       label: 'Why Applications Get Rejected',
       href: '/why-trusted-housesitters-applications-get-rejected',
@@ -124,7 +125,7 @@ export const SITTER_FAQS: FAQItem[] = [
     id: 'ths-worth-breakeven',
     audience: 'sitters',
     question: 'Is the TrustedHousesitters membership fee actually worth it?',
-    answer: `At conservative hotel rates of roughly $100 per night, even the Basic membership ($129/year + $12 per confirmed sit, or about $90 the first year with a ${REFERRALS.THS.ratePercent} invite discount) pays for itself in a single two-night weekend stay. Every confirmed sit after that first weekend is direct lodging savings, making the fee an easy break-even if you travel even occasionally.`,
+    answer: `At conservative hotel rates of roughly $100 per night, even the Basic membership ($${THS_PRICING.basic.price}/year + $${THS_PRICING.basic.bookingFee} per confirmed sit, or about $${THS_PRICING.basic.discounted} the first year with a ${REFERRALS.THS.ratePercent} invite discount) pays for itself in a single two-night weekend stay. Every confirmed sit after that first weekend is direct lodging savings, making the fee an easy break-even if you travel even occasionally.`,
     link: {
       label: 'See The Breakeven Math',
       href: '/is-trusted-housesitters-worth-it-for-sitters#breakeven-math',
@@ -167,8 +168,7 @@ export const SITTER_FAQS: FAQItem[] = [
     id: 'travel-math-hidden-costs',
     audience: 'sitters',
     question: 'What are the hidden costs of house sitting?',
-    answer:
-      'House sitting eliminates nightly lodging rates, not everyday living or transit expenses. You still pay for flights, fuel, or rental cars between sits, occasional buffer hotel nights when sit dates leave gaps, groceries, your annual membership plus $12 booking fees (unless on Premium), and the time spent applying and adapting to fixed pet schedules.',
+    answer: `House sitting eliminates nightly lodging rates, not everyday living or transit expenses. You still pay for flights, fuel, or rental cars between sits, occasional buffer hotel nights when sit dates leave gaps, groceries, your annual membership plus $${THS_PRICING.bookingFee} booking fees (unless on Premium), and the time spent applying and adapting to fixed pet schedules.`,
     link: {
       label: 'Getting Around & Costs',
       href: '/how-much-does-house-sitting-save#the-hidden-costs',
@@ -189,8 +189,7 @@ export const SITTER_FAQS: FAQItem[] = [
     id: 'membership-which-tier',
     audience: 'sitters',
     question: 'Which TrustedHousesitters membership level should I choose?',
-    answer:
-      'Match your plan to annual sit frequency and backup options: Basic ($129/year + $12/sit) fits 1–2 casual sits a year; Standard ($169/year + $12/sit) suits 3–7 sits with third-party liability protection and a 24/7 vet line; Premium ($259/year, $0 booking fees) wins once you complete 6–8+ sits per year or need sit-cancellation hotel coverage.',
+    answer: `Match your plan to annual sit frequency and backup options: Basic ($${THS_PRICING.basic.price}/year + $${THS_PRICING.basic.bookingFee}/sit) fits 1–2 casual sits a year; Standard ($${THS_PRICING.standard.price}/year + $${THS_PRICING.standard.bookingFee}/sit) suits 3–${THS_PRICING.breakEvenRegular - 1} sits with third-party liability protection and a 24/7 vet line; Premium ($${THS_PRICING.premium.price}/year, $0 booking fees) wins once you complete ${THS_PRICING.breakEvenDiscounted}–${THS_PRICING.breakEvenRegular}+ sits per year or need sit-cancellation hotel coverage.`,
     link: {
       label: 'Membership Decision Guide',
       href: '/trusted-housesitters-membership-cost-levels#how-to-decide',
@@ -200,7 +199,7 @@ export const SITTER_FAQS: FAQItem[] = [
     id: 'membership-basic-fees',
     audience: 'sitters',
     question: 'What are the per-sit booking fees for Basic and Standard?',
-    answer: `Both Basic ($129/year) and Standard ($169/year) charge a $12 booking fee each time a sit is confirmed, whereas Premium ($259/year) charges zero per-sit fees. At regular pricing, Premium becomes cheaper than Standard starting on your 8th confirmed sit in a year—or your 6th sit if you join with a ${REFERRALS.THS.ratePercent} first-year discount.`,
+    answer: `Both Basic ($${THS_PRICING.basic.price}/year) and Standard ($${THS_PRICING.standard.price}/year) charge a $${THS_PRICING.bookingFee} booking fee each time a sit is confirmed, whereas Premium ($${THS_PRICING.premium.price}/year) charges zero per-sit fees. At regular pricing, Premium becomes cheaper than Standard starting on your ${formatOrdinal(THS_PRICING.breakEvenRegular)} confirmed sit in a year—or your ${formatOrdinal(THS_PRICING.breakEvenDiscounted)} sit if you join with a ${REFERRALS.THS.ratePercent} first-year discount.`,
     link: {
       label: 'Fee Structure & Breakeven',
       href: '/trusted-housesitters-membership-cost-levels#the-break-even-math',
@@ -210,7 +209,7 @@ export const SITTER_FAQS: FAQItem[] = [
     id: 'ths-membership-discounts',
     audience: 'sitters',
     question: 'Are there discounts or free trials for new TrustedHousesitters members?',
-    answer: `You can browse active listings for free to check destinations, though you need a paid plan to message owners or apply. Joining via an invite link gives new members ${REFERRALS.THS.ratePercent} off their first year—lowering regular rates to roughly $90 for Basic, $118 for Standard, and $181 for Premium.`,
+    answer: `You can browse active listings for free to check destinations, though you need a paid plan to message owners or apply. Joining via an invite link gives new members ${REFERRALS.THS.ratePercent} off their first year—lowering regular rates to roughly $${THS_PRICING.basic.discounted} for Basic, $${THS_PRICING.standard.discounted} for Standard, and $${THS_PRICING.premium.discounted} for Premium.`,
     link: {
       label: 'Discounted Pricing Math',
       href: '/trusted-housesitters-membership-cost-levels#the-break-even-math',
@@ -281,6 +280,188 @@ export const SITTER_FAQS: FAQItem[] = [
       href: '/rover-review#turning-animal-care-into-income',
     },
   },
+
+  // Comparing Platforms & Models
+  {
+    id: 'ths-vs-other-platforms',
+    audience: 'sitters',
+    question: 'Which house sitting website has the most sits?',
+    answer:
+      'TrustedHousesitters has by far the largest volume of house sits worldwide, especially in major cities and popular travel destinations. That global supply makes it much easier to stay consistently booked with selective dates and locations compared to smaller platforms.',
+    link: {
+      label: 'Compare House Sitting Sites',
+      href: '/trusted-housesitters-vs-other-house-sitting-websites#how-to-actually-decide',
+    },
+  },
+  {
+    id: 'nomador-vs-mindmyhouse',
+    audience: 'sitters',
+    question: 'When are alternatives like Nomador or MindMyHouse a better fit?',
+    answer:
+      'Nomador is strongest in Europe—particularly France—with a lower membership fee than TrustedHousesitters, while MindMyHouse, HouseSittersAmerica, and HouseCarers offer lower-cost, less competitive regional or niche listings. They work well as budget tests or regional supplements, though sparse listing volume makes them harder to rely on as a sole primary platform.',
+    link: {
+      label: 'Platform Breakdown',
+      href: '/trusted-housesitters-vs-other-house-sitting-websites#nomador',
+    },
+  },
+  {
+    id: 'multi-platform-sitting',
+    audience: 'sitters',
+    question: 'Should I pay for multiple house sitting websites at once?',
+    answer:
+      'Additional annual memberships add up quickly, so paying for more than one site usually only makes sense if you travel full-time or focus heavily on a specific region such as Europe with Nomador. For most general travel across multiple regions, TrustedHousesitters alone provides enough volume to keep your calendar full.',
+    link: {
+      label: 'Multi-Platform Strategy',
+      href: '/trusted-housesitters-vs-other-house-sitting-websites#multi-platform-strategy',
+    },
+  },
+  {
+    id: 'ths-vs-rover-difference',
+    audience: 'sitters',
+    question: 'What is the main difference between TrustedHousesitters and Rover?',
+    answer:
+      'TrustedHousesitters is an unpaid mutual exchange of pet care for longer stays and free lodging, whereas Rover is a transactional paid marketplace for short local gigs like drop-ins, walks, and overnight pet sitting. Comparing them misses that one solves travel housing while the other pays for pet care work.',
+    link: {
+      label: 'Exchange vs. Transaction',
+      href: '/trusted-housesitters-vs-rover-comparison#exchange-vs-transaction',
+    },
+  },
+  {
+    id: 'who-should-choose-rover-vs-ths',
+    audience: 'sitters',
+    question: 'When should a sitter choose Rover instead of TrustedHousesitters?',
+    answer:
+      'Choose Rover if earning direct income and taking flexible, short local stays matters more than free travel accommodation—keeping in mind that Rover takes a platform fee, leaves taxes and liability to you, and comes with customer-style availability expectations. Choose TrustedHousesitters when free lodging on longer, planned stays fits your goals.',
+    link: {
+      label: 'Who Should Choose Which',
+      href: '/trusted-housesitters-vs-rover-comparison#who-should-choose-rover',
+    },
+  },
+
+  // Fast Applications & Alert Strategy
+  {
+    id: 'ai-application-not-generic',
+    audience: 'sitters',
+    question: 'How do I use AI for TrustedHousesitters applications without sounding robotic?',
+    answer:
+      'Save a clear base template in your own voice with fixed sections and personalization slots, then paste the full listing into your AI assistant to extract the owner’s name, pet names, special requirements, and your personal red flags. Always review and adjust the draft before sending so it stays accurate and genuinely specific to that home.',
+    link: {
+      label: 'Template & AI Prompt',
+      href: '/trusted-housesitters-how-to-apply-for-competitive-sits-fast-using-ai#use-ai-to-fill-template',
+    },
+  },
+  {
+    id: 'when-not-to-use-speed-mode',
+    audience: 'sitters',
+    question: 'When should I slow down instead of using a fast application template?',
+    answer:
+      'Skip speed mode when a listing involves complex multi-pet households, special-needs pets with behavioral or medical routines, extended sits of 30 days or longer, or rural and unusual properties with extra upkeep. Those stays reward slower reading and deeper, more detailed questions.',
+    link: {
+      label: 'When Not to Rush',
+      href: '/trusted-housesitters-how-to-apply-for-competitive-sits-fast-using-ai#when-not-to-use-speed-mode',
+    },
+  },
+  {
+    id: 'ths-heart-favorite-listings',
+    audience: 'sitters',
+    question: 'What happens when you heart or save a listing on TrustedHousesitters?',
+    answer:
+      'Clicking the heart or like button on an appealing listing—even when its current dates do not fit your schedule—saves that home to your favorites so TrustedHousesitters automatically sends you an alert the next time that homeowner posts new dates.',
+    link: {
+      label: 'Favorite Listings Trick',
+      href: '/trusted-housesitters-how-to-set-up-alerts-and-filters#heart-favorite-listings',
+    },
+  },
+  {
+    id: 'ths-how-many-alerts',
+    audience: 'sitters',
+    question: 'How many saved alerts should I set up on TrustedHousesitters?',
+    answer:
+      'Start with two or three focused alerts that match sits you would genuinely accept—such as long-term cat sits or upcoming target states—plus temporary exact-date alerts only when filling short 1- to 5-day gaps. Flooding yourself with too many broad alerts causes notification fatigue so you start ignoring them.',
+    link: {
+      label: 'Keep Alerts Focused',
+      href: '/trusted-housesitters-how-to-set-up-alerts-and-filters#dont-overdo-it',
+    },
+  },
+  {
+    id: 'ths-filter-criteria',
+    audience: 'sitters',
+    question: 'Which filters matter most when setting up TrustedHousesitters alerts?',
+    answer:
+      'Anchor your filters around practical constraints: location radius based on whether you have a car or need public transit, minimum stay length (including short gap-filler windows when needed), pet types you enjoy caring for, Wi-Fi reliability if you work remotely, and whether guest pets are allowed.',
+    link: {
+      label: 'Filter & Alert Examples',
+      href: '/trusted-housesitters-how-to-set-up-alerts-and-filters#my-alert-strategy',
+    },
+  },
+
+  // Perks & Owner Communication
+  {
+    id: 'house-sitting-hidden-perks',
+    audience: 'sitters',
+    question: 'What unexpected perks come with house sitting beyond free lodging?',
+    answer:
+      'Beyond a private home, sits frequently include stocked kitchen spices and coffee, bathroom essentials, streaming subscriptions, dedicated home-office desks, local restaurant tips, and sometimes extras like EV charging, bicycles, garden produce, or neighborhood pool and park passes.',
+    link: {
+      label: 'Common & Bonus Perks',
+      href: '/hidden-perks-of-house-sitting#extra-perks-frequent-sitters',
+    },
+  },
+  {
+    id: 'house-sitting-utilities-savings',
+    audience: 'sitters',
+    question: 'Do house sitters pay for utilities or internet during a sit?',
+    answer:
+      'No—electricity, water, gas, and internet are all included while you care for the homeowner’s pets and property. Eliminating those monthly household bills alongside rent and hotel rates creates one of the largest ongoing savings for full-time sitters.',
+    link: {
+      label: 'Full-Time Utility Savings',
+      href: '/hidden-perks-of-house-sitting#full-time-no-bills',
+    },
+  },
+  {
+    id: 'house-sitting-perks-expectations',
+    audience: 'sitters',
+    question: 'Should sitters expect homeowners to share food, cars, or gifts?',
+    answer:
+      'Never expect perks beyond what is written in the listing and welcome guide. Treat thoughtful extras like pantry access, welcome notes, or local gifts as bonuses, and never use food, vehicles, or household supplies unless the owner has explicitly invited you to.',
+    link: {
+      label: 'Setting Clear Expectations',
+      href: '/hidden-perks-of-house-sitting#set-right-expectations',
+    },
+  },
+  {
+    id: 'how-often-update-homeowners',
+    audience: 'sitters',
+    question: 'How often should a house sitter update homeowners?',
+    answer:
+      'Confirm the owner’s preferred messaging channel and update cadence before arrival or at handover, then treat that as your baseline. Unless agreed otherwise on a very long stay, sending a concise daily update with photos keeps owners reassured even on quiet days.',
+    link: {
+      label: 'Set Cadence Before Arrival',
+      href: '/how-to-update-homeowners-while-house-sitting#set-expectations-before-sit',
+    },
+  },
+  {
+    id: 'what-to-include-in-sitter-updates',
+    audience: 'sitters',
+    question: 'What should I include—and avoid—in daily pet sitting updates?',
+    answer:
+      'Include clear confirmation of meals, walks, medications, mood, and one or two photos or a short clip, adding a quick detail about the pet’s personality when natural. Avoid vague phrases like "nothing to report" or "seemed weird," and share real home or pet issues promptly with clear timing and context.',
+    link: {
+      label: 'Update Essentials & Examples',
+      href: '/how-to-update-homeowners-while-house-sitting#what-to-include-in-updates',
+    },
+  },
+  {
+    id: 'how-to-handle-issues-or-quiet-days',
+    audience: 'sitters',
+    question: 'What if an owner stops replying or something breaks during a sit?',
+    answer:
+      'If an owner gets quiet while traveling, keep sending scheduled updates at your agreed cadence—short notes confirming routines are normal still matter—and maintain a clear message trail. If something breaks or malfunctions in the home, report it early rather than leaving it as a surprise on their return.',
+    link: {
+      label: 'Handling Quiet Days & Issues',
+      href: '/how-to-update-homeowners-while-house-sitting#handling-common-situations',
+    },
+  },
 ];
 
 // Homeowners
@@ -305,7 +486,7 @@ export const HOMEOWNER_FAQS: FAQItem[] = [
       'Make the sleeping area with fresh linens and set out two clean bath towels, free up one empty drawer and a small stretch of hanging closet space, clear one refrigerator and freezer shelf for groceries, and leave the kitchen sink and trash bin empty so a sitter can settle straight into caring for your pets.',
     link: {
       label: 'Living & Kitchen Prep',
-      href: '/how-to-prepare-your-home-for-a-house-sitter#living-and-sleeping-spaces',
+      href: '/how-to-prepare-your-home-for-a-house-sitter#clean-and-ready',
     },
   },
   {

@@ -12,14 +12,13 @@ import SurfHorizon from './SurfHorizon';
 interface FooterLink {
   href: string;
   label: string;
-  sponsored?: boolean;
 }
 
 const SITE_NAME = 'sitterjourney.com';
 
 const EXTERNAL_LINKS: FooterLink[] = [
   { href: YULIA_SITTER_JOURNEY.link, label: 'House & Pet Sitting Services' },
-  { href: REFERRALS.THS.link, label: 'TrustedHousesitters', sponsored: true },
+  { href: REFERRALS.THS.link, label: 'TrustedHousesitters' },
 ];
 
 const LEGAL_LINKS: FooterLink[] = [
@@ -27,13 +26,13 @@ const LEGAL_LINKS: FooterLink[] = [
   { href: '/disclosure', label: 'Disclosure' },
 ];
 
-interface NewTabLinkProps extends Pick<FooterLink, 'href' | 'sponsored'> {
+interface NewTabLinkProps extends Pick<FooterLink, 'href'> {
   showIcon?: boolean;
   children: ReactNode;
 }
 
-const NewTabLink = ({ href, sponsored = false, showIcon = false, children }: NewTabLinkProps) => (
-  <Link href={href} target="_blank" rel={`noopener noreferrer${sponsored ? ' sponsored' : ''}`}>
+const NewTabLink = ({ href, showIcon = false, children }: NewTabLinkProps) => (
+  <Link href={href} target="_blank" rel="noopener noreferrer">
     {children}
     {showIcon && <ExternalLinkIcon size={12} aria-hidden="true" />}
     <span className="sr-only"> (opens in a new tab)</span>
@@ -81,9 +80,9 @@ const Footer = () => (
 
         <div className="footer-col-stack">
           <FooterNav title="External Networks">
-            {EXTERNAL_LINKS.map(({ href, label, sponsored }) => (
+            {EXTERNAL_LINKS.map(({ href, label }) => (
               <li key={href}>
-                <NewTabLink href={href} sponsored={sponsored} showIcon>
+                <NewTabLink href={href} showIcon>
                   {label}
                 </NewTabLink>
               </li>

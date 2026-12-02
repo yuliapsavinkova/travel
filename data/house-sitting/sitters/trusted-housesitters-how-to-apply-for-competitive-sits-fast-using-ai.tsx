@@ -23,6 +23,11 @@ export const post: BlogPost = {
     'why-trusted-housesitters-applications-get-rejected',
     'trusted-housesitters-profile-tips-how-to-secure-more-sits',
   ],
+  faqIds: [
+    'ths-worth-competition',
+    'ai-application-not-generic',
+    'when-not-to-use-speed-mode',
+  ],
   seoTitle: 'How to Apply for Competitive TrustedHousesitters Sits Fast: AI Strategy & Templates',
   seoDescription:
     'How I use a reusable template and AI to apply quickly on TrustedHousesitters without sounding generic.',
@@ -120,7 +125,7 @@ export const post: BlogPost = {
         the owner a message that feels written specifically for them.
       </p>
 
-      <h2>Step 2: Use AI to Fill Your Template</h2>
+      <h2 id="use-ai-to-fill-template">Step 2: Use AI to Fill Your Template</h2>
 
       <p>
         I use an AI assistant to extract the important information from a TrustedHousesitters
@@ -259,7 +264,7 @@ export const post: BlogPost = {
         </p>
       </div>
 
-      <h2>When NOT to Use Speed Mode</h2>
+      <h2 id="when-not-to-use-speed-mode">When NOT to Use Speed Mode</h2>
 
       <p>
         This fast application strategy works well for many standard sits, but not all situations

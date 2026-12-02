@@ -26,6 +26,11 @@ export const post: BlogPost = {
     'is-trusted-housesitters-worth-it-for-sitters',
     'how-to-get-your-first-house-sit-no-reviews',
   ],
+  faqIds: [
+    'house-sitting-hidden-perks',
+    'house-sitting-utilities-savings',
+    'house-sitting-perks-expectations',
+  ],
   seoTitle: 'Hidden Perks of House Sitting: Real Benefits Beyond Free Accommodation',
   seoDescription:
     'Unexpected perks I have come across while house sitting, from stocked kitchens and streaming subscriptions to gardens and local tips.',
@@ -146,7 +151,7 @@ export const post: BlogPost = {
         expected. When these gestures do happen, they're often a pleasant surprise.
       </p>
 
-      <h2>Extra Perks for Frequent Sitters</h2>
+      <h2 id="extra-perks-frequent-sitters">Extra Perks for Frequent Sitters</h2>
       <p>
         The more sits I do, the more of these location-specific bonuses I run into. They're not
         guaranteed, but they've come up often enough that I've come to appreciate them.
@@ -234,7 +239,7 @@ export const post: BlogPost = {
         meals while you're caring for the homeowner's pets and property.
       </p>
 
-      <h2>If You're Sitting Full-Time (No Rent, No Bills)</h2>
+      <h2 id="full-time-no-bills">If You're Sitting Full-Time (No Rent, No Bills)</h2>
       <p>
         This is where the math really changes for those of us who live this lifestyle full-time; the
         biggest hidden perk is one line item: <strong>zero utilities.</strong>
@@ -255,7 +260,7 @@ export const post: BlogPost = {
         included as part of caring for their pets and home.
       </p>
 
-      <h2>Set the Right Expectations</h2>
+      <h2 id="set-right-expectations">Set the Right Expectations</h2>
       <p>Here's what I've learned:</p>
       <ul>
         <li>

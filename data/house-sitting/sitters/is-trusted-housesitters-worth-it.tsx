@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import React from 'react';
-import { BlogPost, REFERRALS } from '../../../types';
+import { BlogPost, REFERRALS, THS_PRICING } from '../../../types';
 
 export const post: BlogPost = {
   id: '3',
@@ -104,7 +104,7 @@ export const post: BlogPost = {
         </div>
       </div>
 
-      <h2 id="breakeven-math">The Real 2026 Breakeven Math</h2>
+      <h2 id="breakeven-math">The Real {THS_PRICING.year} Breakeven Math</h2>
       <p>
         Most hesitation comes from the annual fee. Here's the current reality, and if you want to
         dig deeper into which tier fits your travel pace, I break it all down in{' '}
@@ -115,13 +115,13 @@ export const post: BlogPost = {
       </p>
       <ul>
         <li>
-          <strong>Basic:</strong> $129/year, plus a $12 booking fee per confirmed sit
+          <strong>Basic:</strong> ${THS_PRICING.basic.price}/year, plus a ${THS_PRICING.basic.bookingFee} booking fee per confirmed sit
         </li>
         <li>
-          <strong>Standard:</strong> $169/year, plus the same $12 per-sit fee
+          <strong>Standard:</strong> ${THS_PRICING.standard.price}/year, plus the same ${THS_PRICING.standard.bookingFee} per-sit fee
         </li>
         <li>
-          <strong>Premium:</strong> $259/year, with no per-sit fee at all
+          <strong>Premium:</strong> ${THS_PRICING.premium.price}/year, with no per-sit fee at all
         </li>
       </ul>
 
@@ -133,7 +133,7 @@ export const post: BlogPost = {
         <strong>
           Even on the cheapest tier, one weekend in a hotel covers the entire annual fee.
         </strong>{' '}
-        After that, every stay is pure savings. If you plan to do more than five or six sits a year,
+        After that, every stay is pure savings. If you plan to do {THS_PRICING.breakEvenDiscounted}+ sits a year with an invite discount (or {THS_PRICING.breakEvenRegular}+ at regular pricing),
         the math tips toward Premium: the flat cost usually works out cheaper than paying the
         per-sit fee repeatedly on Basic or Standard, and it also includes sit-cancellation coverage
         in case a booking falls through.

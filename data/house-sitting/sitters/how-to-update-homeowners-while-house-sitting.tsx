@@ -24,6 +24,11 @@ export const post: BlogPost = {
     'trusted-housesitters-profile-tips-how-to-secure-more-sits',
     'how-to-get-your-first-house-sit-no-reviews',
   ],
+  faqIds: [
+    'how-often-update-homeowners',
+    'what-to-include-in-sitter-updates',
+    'how-to-handle-issues-or-quiet-days',
+  ],
 
   seoTitle: 'How to Update Homeowners While House Sitting | Sitter Communication Strategy',
   seoDescription:
@@ -51,7 +56,7 @@ export const post: BlogPost = {
         sitter.
       </p>
 
-      <h2>1. Set Expectations Before the Sit</h2>
+      <h2 id="set-expectations-before-sit">1. Set Expectations Before the Sit</h2>
       <p>
         Before arrival (or during handover), agree on two things specifically to avoid any
         misunderstandings:
@@ -74,7 +79,7 @@ export const post: BlogPost = {
         daily updates were “too much.”
       </p>
 
-      <h2>2. What to Include in Updates</h2>
+      <h2 id="what-to-include-in-updates">2. What to Include in Updates</h2>
       <p>Every update should be reassuring, visual, and human.</p>
 
       <div className="prose-accent-box">
@@ -157,7 +162,7 @@ export const post: BlogPost = {
         </ul>
       </div>
 
-      <h2>6. Handling Common Situations</h2>
+      <h2 id="handling-common-situations">6. Handling Common Situations</h2>
       <p>
         <strong>Quiet Days:</strong> Still update if that’s the agreement. "All is well today, walks
         and routines as usual."

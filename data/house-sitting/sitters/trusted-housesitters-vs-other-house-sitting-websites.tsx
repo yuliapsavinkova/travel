@@ -26,6 +26,7 @@ export const post: BlogPost = {
     'is-trusted-housesitters-worth-it-for-sitters',
     'trusted-housesitters-membership-cost-levels',
   ],
+  faqIds: ['ths-vs-other-platforms', 'nomador-vs-mindmyhouse', 'multi-platform-sitting'],
   seoTitle: 'TrustedHousesitters vs Other House Sitting Sites: 2026 Comparison',
   seoDescription:
     'How TrustedHousesitters compares to Nomador, MindMyHouse, HouseSittersAmerica and more, shared from my own experience.',
@@ -112,7 +113,7 @@ export const post: BlogPost = {
         aspectRatio="3/2"
       />
 
-      <h2>Nomador</h2>
+      <h2 id="nomador">Nomador</h2>
 
       <div className="prose-accent-box">
         <span className="accent-box-label">Key Features:</span>
@@ -173,7 +174,7 @@ export const post: BlogPost = {
         You'll likely still need TrustedHousesitters for consistent opportunities.
       </p>
 
-      <h2>The Multi-Platform Strategy</h2>
+      <h2 id="multi-platform-strategy">The Multi-Platform Strategy</h2>
 
       <p>Some experienced sitters use multiple platforms simultaneously:</p>
 
@@ -192,7 +193,7 @@ export const post: BlogPost = {
         if you're traveling full-time and the additional sits justify the expense.
       </p>
 
-      <h2>How to Actually Decide</h2>
+      <h2 id="how-to-actually-decide">How to Actually Decide</h2>
 
       <p>Ask yourself these questions:</p>
 

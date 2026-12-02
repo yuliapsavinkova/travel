@@ -76,6 +76,21 @@ export const formatCardDate = (date?: string, updatedDate?: string): string => {
   return formatDisplayDate(updatedDate || date);
 };
 
+export const formatOrdinal = (value: number): string => {
+  const mod100 = value % 100;
+  if (mod100 >= 11 && mod100 <= 13) return `${value}th`;
+  switch (value % 10) {
+    case 1:
+      return `${value}st`;
+    case 2:
+      return `${value}nd`;
+    case 3:
+      return `${value}rd`;
+    default:
+      return `${value}th`;
+  }
+};
+
 // Normalize display dates (e.g., "July 21, 2026", "January 2026") to strict YYYY-MM-DD
 export const toIsoDate = (date?: string): string | undefined => {
   if (!date) return undefined;

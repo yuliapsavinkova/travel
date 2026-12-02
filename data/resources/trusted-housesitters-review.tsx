@@ -23,13 +23,12 @@ export const resource: ResourceItem = {
     'trusted-housesitters-membership-cost-levels',
     'how-much-does-house-sitting-save',
   ],
-  seoTitle: 'TrustedHousesitters Review & 30% Invite Discount | Sitter Journey',
-  seoDescription:
-    'How I use TrustedHousesitters to travel full-time across the US, what makes the review system work, real savings, and a verified 30% first-year invite discount.',
+  seoTitle: `TrustedHousesitters Review & ${REFERRALS.THS.ratePercent} Invite Discount | Sitter Journey`,
+  seoDescription: `How I use TrustedHousesitters to travel full-time across the US, what makes the review system work, real savings, and a verified ${REFERRALS.THS.ratePercent} first-year invite discount.`,
   seoKeywords: [
     'trustedhousesitters review',
     'trustedhousesitters discount code',
-    'trustedhousesitters referral link 30 off',
+    `trustedhousesitters referral link ${REFERRALS.THS.rate} off`,
     'house sitting travel platform',
   ],
   body: (
