@@ -5,6 +5,18 @@
   max-width: var(--container-width-narrow);
   margin: 0 auto;
   font-weight: 400;
+  overflow-wrap: break-word;
+}
+
+.prose-content code {
+  font-family: var(--f-mono);
+  font-size: 0.84em;
+  padding: 0.12em 0.38em;
+  border-radius: 0.35rem;
+  background: var(--color-brand-primary-subtle);
+  color: var(--color-text-primary);
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 /* Unified Link Styling - Applies to inline body text links only */
@@ -128,6 +140,20 @@
   text-transform: none;
 }
 
+.prose-end p {
+  color: inherit;
+  font-family: inherit;
+  font-style: inherit;
+  font-size: inherit;
+  line-height: 1.65;
+  margin-bottom: var(--s-3);
+}
+
+.prose-end > :last-child,
+.prose-end p:last-child {
+  margin-bottom: 0;
+}
+
 .prose-content h2 {
   font-family: var(--f-serif);
   font-size: 1.9rem;
@@ -168,7 +194,7 @@
 }
 
 .prose-quote {
-  padding: var(--s-6);
+  padding: var(--s-6) var(--s-5);
   margin: var(--s-7) 0;
   text-align: center;
   color: var(--color-brand-primary);
@@ -179,7 +205,36 @@
 @media (max-width: 768px) {
   .prose-content {
     font-size: 17px;
+    line-height: 1.75;
   }
+
+  .prose-lead {
+    font-size: 1.15rem;
+    margin-bottom: var(--s-6);
+  }
+
+  .prose-content h2 {
+    font-size: 1.65rem;
+    margin-top: var(--s-7);
+    margin-bottom: var(--s-3);
+  }
+
+  .prose-content ul,
+  .prose-content ol {
+    padding-left: var(--s-5);
+    margin-bottom: var(--s-5);
+  }
+
+  .prose-caption {
+    max-width: 100%;
+  }
+
+  .prose-quote {
+    font-size: 1.25rem;
+    padding: var(--s-5) var(--s-3);
+    margin: var(--s-6) 0;
+  }
+
   .prose-end {
     margin-top: var(--s-8);
     padding: var(--s-7) var(--s-4);

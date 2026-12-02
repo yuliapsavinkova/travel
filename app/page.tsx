@@ -11,14 +11,14 @@ import { INVITE_BADGE } from '../types';
 import { DEFAULT_OG_IMAGE, formatCardDate, toPostSummaries } from '../utils/content';
 
 export const metadata: Metadata = {
-  title: 'Sitter Journey | Professional House Sitting & Slow Travel Across America',
+  title: 'Sitter Journey | House Sitting & Slow Travel Across America',
   description:
     'Follow my journey as a solo female traveler and house sitter. I share my insights from experience on traveling the USA, saving on accommodation, and caring for pets.',
   alternates: {
     canonical: 'https://sitterjourney.com',
   },
   openGraph: {
-    title: 'Sitter Journey | Professional House Sitting & Slow Travel Across America',
+    title: 'Sitter Journey | House Sitting & Slow Travel Across America',
     description:
       'Follow my journey as a solo female traveler and house sitter. I share my insights from experience on traveling the USA, saving on accommodation, and caring for pets.',
     url: 'https://sitterjourney.com',
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Sitter Journey | Professional House Sitting & Slow Travel Across America',
+    title: 'Sitter Journey | House Sitting & Slow Travel Across America',
     description:
       'Follow my journey as a solo female traveler and house sitter. I share my insights from experience on traveling the USA, saving on accommodation, and caring for pets.',
     images: [DEFAULT_OG_IMAGE],
@@ -48,7 +48,7 @@ export default function HomePage() {
     name: 'Sitter Journey | Slow Travel & House Sitting Across The World',
     url: 'https://sitterjourney.com',
     description:
-      'Follow my full-time journey as a solo female traveler and professional house sitter across America.',
+      'Follow my journey as a solo female traveler and house sitter across America.',
     breadcrumb: {
       '@type': 'BreadcrumbList',
       itemListElement: [

@@ -188,11 +188,23 @@
 }
 
 @media (max-width: 768px) {
+  .detail-container {
+    padding-bottom: var(--gap-section-mobile);
+  }
+
   .detail-header-area {
     padding-top: calc(var(--h-header) + var(--s-3));
   }
 
   .detail-container.has-sidebar {
     padding-top: calc(var(--h-header) + var(--s-2));
+  }
+}
+
+@media (max-width: 480px) {
+  .detail-article-header .detail-title-text,
+  .detail-title-text {
+    font-size: clamp(1.65rem, 6.5vw, 2rem);
+    line-height: 1.15;
   }
 }

@@ -56,7 +56,7 @@ export const post: BlogPost = {
         risky choice. Your profile and your application messages should do the same job: make it
         easy for someone to feel confident leaving their home and pets with a total stranger.
       </p>
-      <div className="prose-accent-box variant-pros">
+      <div className="prose-accent-box">
         <span className="accent-box-label">Key Elements to Include:</span>
         <ul>
           <li>
@@ -183,8 +183,9 @@ export const post: BlogPost = {
         situation. Or, if you built a good relationship with the homeowner during the sit, send a
         short, friendly message such as:
       </p>
-      <div className="prose-accent-box">
-        <p className="text-mono serif-italic">
+      <div className="prose-accent-box variant-template">
+        <span className="accent-box-label">Review Request Template</span>
+        <p className="prose-template-text">
           Hi [HOMEOWNER_NAME],{'\n\n'}I hope you're settling back in! It was a pleasure caring for
           [PET_NAMES]. If you have a moment, I'd really appreciate a review before the review window
           closes. It would mean a lot and help me with future sits.{'\n\n'}

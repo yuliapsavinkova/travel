@@ -58,7 +58,7 @@ const OG_IMAGE_URL = DEFAULT_OG_IMAGE;
 export const metadata: Metadata = {
   metadataBase: new URL('https://sitterjourney.com'),
   title: {
-    default: 'Sitter Journey | Professional House Sitting & Full-Time Travel',
+    default: 'Sitter Journey | House Sitting & Full-Time Travel',
     template: '%s | Sitter Journey',
   },
   description:
@@ -76,7 +76,7 @@ export const metadata: Metadata = {
   },
   keywords: [
     'House Sitting',
-    'Professional Housesitter',
+    'House Sitter',
     'TrustedHousesitters',
     'TrustedHousesitters Review',
     'Solo Female Travel',
@@ -101,7 +101,7 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: 'Sitter Journey | Professional House Sitting & Full-Time Travel',
+    title: 'Sitter Journey | House Sitting & Full-Time Travel',
     description:
       'Real stories, budget math, and my insights from experience with house sitting, slow travel, and pet care by Yulia.',
     url: 'https://sitterjourney.com',
@@ -119,7 +119,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Sitter Journey | Professional House Sitting & Full-Time Travel',
+    title: 'Sitter Journey | House Sitting & Full-Time Travel',
     description:
       'Real stories, budget math, and my insights from experience with house sitting, slow travel, and pet care by Yulia.',
     images: [OG_IMAGE_URL],
@@ -135,7 +135,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         '@id': 'https://sitterjourney.com/#website',
         url: 'https://sitterjourney.com',
         name: 'Sitter Journey',
-        description: 'Professional house sitting, pet care, and full-time travel blog by Yulia.',
+        description: 'House sitting, pet care, and full-time travel blog by Yulia.',
         publisher: {
           '@id': 'https://sitterjourney.com/#author',
         },
@@ -145,7 +145,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         '@id': 'https://sitterjourney.com/#author',
         name: 'Yulia',
         url: 'https://sitterjourney.com/about',
-        jobTitle: 'Professional House Sitter & Travel Writer',
+        jobTitle: 'House Sitter & Travel Writer',
         description:
           'Solo traveler and house sitter sharing personal insights, real budget math, and lessons from my stays.',
         sameAs: [

@@ -129,16 +129,14 @@ export const post: BlogPost = {
           “Quiet, cozy day here. Both cats spent a good part of the afternoon watching birds from
           the window and later settled in for a long nap on the couch. They were very relaxed and
           kept me company while I worked. I added a couple photos.”
-          <br />
-          <strong>(Calm, descriptive, reassuring)</strong>
+          <span className="prose-example-note">(Calm, descriptive, reassuring)</span>
         </p>
 
-        <p className="serif-italic" style={{ marginTop: 'var(--s-4)' }}>
+        <p className="serif-italic">
           “Fun afternoon today, with lots of playtime and a few zoomies around the house. After
           burning off all that energy, she completely crashed and slept next to me on the couch.
           Added a few photos.”
-          <br />
-          <strong>(Warm, personal, easy to picture)</strong>
+          <span className="prose-example-note">(Warm, personal, easy to picture)</span>
         </p>
       </div>
 

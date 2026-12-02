@@ -157,7 +157,7 @@ export const post: BlogPost = {
         guaranteed, but they've come up often enough that I've come to appreciate them.
       </p>
 
-      <div className="prose-accent-box variant-pros">
+      <div className="prose-accent-box">
         <span className="accent-box-label">Access & Amenities</span>
         <ul>
           <li>
@@ -189,7 +189,7 @@ export const post: BlogPost = {
         </ul>
       </div>
 
-      <div className="prose-accent-box variant-pros">
+      <div className="prose-accent-box">
         <span className="accent-box-label">Gear & Passes</span>
         <ul>
           <li>
@@ -210,7 +210,7 @@ export const post: BlogPost = {
         </ul>
       </div>
 
-      <div className="prose-accent-box variant-pros">
+      <div className="prose-accent-box">
         <span className="accent-box-label">Community</span>
         <ul>
           <li>

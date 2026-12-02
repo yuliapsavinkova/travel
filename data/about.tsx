@@ -32,11 +32,11 @@ export const body = (
       life, focusing on what matters most, and making room for experiences rather than possessions.
     </p>
 
-    <h2>Professional House Sitting</h2>
+    <h2>House &amp; Pet Sitting Services</h2>
     <p>
-      Alongside my travels, I also offer professional house- and pet-sitting services. If you or
-      anyone you know could benefit from a trusted, dedicated house sitter, you can find details
-      about my services, client testimonials, and booking inquiries on my website:{' '}
+      Alongside my travels, I also offer private house- and pet-sitting services. If you or anyone
+      you know could benefit from a trusted, dedicated house sitter, you can find details about my
+      services, client testimonials, and booking inquiries on my website:{' '}
       <a href={YULIA_SITTER_JOURNEY.link} target="_blank" rel="noopener noreferrer">
         {YULIA_SITTER_JOURNEY.display}
       </a>

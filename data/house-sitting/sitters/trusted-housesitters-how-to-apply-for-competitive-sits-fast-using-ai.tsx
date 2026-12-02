@@ -76,8 +76,7 @@ export const post: BlogPost = {
 
       <div className="prose-accent-box variant-highlight">
         <p className="serif-italic">
-          Solution:{' '}
-          <span className="shimmer-text text-bold">Reusable Template + AI assistance</span>
+          Solution: <strong>Reusable Template + AI assistance</strong>
         </p>
       </div>
 
@@ -100,8 +99,9 @@ export const post: BlogPost = {
 
       <p>Here's an example based on my own approach:</p>
 
-      <div className="prose-accent-box">
-        <p className="text-mono serif-italic">
+      <div className="prose-accent-box variant-template">
+        <span className="accent-box-label">Base Template Example</span>
+        <p className="prose-template-text">
           Hi [OWNER_NAME],{'\n\n'}
           My name is Alison, I’m a solo sitter, remote worker, and travel enthusiast. I’d love to
           care for [PET_NAMES] while you’re away. [ONE_SENTENCE_WHY_I_LIKE_THE_SIT]{'\n\n'}I treat
@@ -147,14 +147,14 @@ export const post: BlogPost = {
         learned about your preferences, and the suggestions become much more useful.
       </p>
 
-      <div className="prose-accent-box variant-pros">
-        <h3 className="text-gold">Example AI Prompt:</h3>
+      <div className="prose-accent-box variant-template">
+        <span className="accent-box-label">Example AI Prompt</span>
 
-        <p className="text-mono">
+        <p className="prose-template-text">
           Extract the following from this TrustedHousesitters listing and fill my application
           template:
           {'\n\n'}
-          <span className="text-gold text-bold">EXTRACT:</span>
+          <span className="prose-template-key">EXTRACT:</span>
           {'\n'}- Owner's first name
           {'\n'}- All pet names
           {'\n'}- One specific reason I might genuinely like this sit based on the listing and what
@@ -163,13 +163,13 @@ export const post: BlogPost = {
           medication, walks, etc.)
           {'\n'}- Any potential deal-breakers from my personal red-flag list
           {'\n\n'}
-          <span className="text-gold text-bold">MY TEMPLATE:</span>
+          <span className="prose-template-key">MY TEMPLATE:</span>
           {'\n'}[paste your template]
           {'\n\n'}
-          <span className="text-gold text-bold">LISTING:</span>
+          <span className="prose-template-key">LISTING:</span>
           {'\n'}[paste the entire listing, all 3 sections from TrustedHousesitters]
           {'\n\n'}
-          <span className="text-gold text-bold">INSTRUCTIONS:</span>
+          <span className="prose-template-key">INSTRUCTIONS:</span>
           {'\n'}- Keep the fixed parts of my template unchanged.
           {'\n'}- Replace all placeholders.
           {'\n'}- Make the personalized sentence specific to this listing and my known preferences,
@@ -183,7 +183,7 @@ export const post: BlogPost = {
         </p>
       </div>
 
-      <h3 className="text-gold">Example Red Flags List (Customize This)</h3>
+      <h3>Example Red Flags List (Customize This)</h3>
 
       <p>Mine includes:</p>
 
@@ -302,8 +302,9 @@ export const post: BlogPost = {
         don't panic. If necessary, send one short follow-up addressing the specific point.
       </p>
 
-      <div className="prose-accent-box variant-cons">
-        <p className="text-mono serif-italic">
+      <div className="prose-accent-box variant-template">
+        <span className="accent-box-label">Follow-Up Clarification Template</span>
+        <p className="prose-template-text">
           Hi [NAME],{'\n\n'}
           Just wanted to clarify: I see you mentioned [SPECIFIC DETAIL]. I can confirm [YOUR
           RELEVANT CAPABILITY].{'\n\n'}

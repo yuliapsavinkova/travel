@@ -120,14 +120,14 @@ export const post: BlogPost = {
       <h3>Good vs Bad Bio Language:</h3>
       <div className="prose-breakout">
         <div className="prose-accent-box variant-cons">
-          <span className="accent-box-label">❌ Bad Example:</span>
+          <span className="accent-box-label">Bad Example:</span>
           <p className="serif-italic">
             "I've loved animals my whole life and dream of traveling the world to experience new
             cultures and make meaningful connections."
           </p>
         </div>
         <div className="prose-accent-box variant-pros">
-          <span className="accent-box-label">✅ Good Example:</span>
+          <span className="accent-box-label">Good Example:</span>
           <p className="serif-italic">
             "I've cared for dogs and cats for 5+ years, including managing medication schedules and
             special diets. I work remotely and am home throughout the day with pets."

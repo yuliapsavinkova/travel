@@ -76,6 +76,11 @@ const Footer = () => (
               <Link href={href}>{label}</Link>
             </li>
           ))}
+          {process.env.NODE_ENV === 'development' && (
+            <li>
+              <Link href="/dev/article-styles">Article Styles (Dev)</Link>
+            </li>
+          )}
         </FooterNav>
 
         <div className="footer-col-stack">

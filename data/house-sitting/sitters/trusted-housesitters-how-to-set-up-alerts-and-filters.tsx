@@ -73,7 +73,7 @@ export const post: BlogPost = {
 
       <h3>Alert #1: Long Term Cat Sits Anywhere in the US</h3>
 
-      <div className="prose-accent-box variant-pros">
+      <div className="prose-accent-box">
         <span className="accent-box-label">My Settings:</span>
         <ul>
           <li>
@@ -105,7 +105,7 @@ export const post: BlogPost = {
 
       <h3>Alert #2: Current or Next State (2 Months Plus)</h3>
 
-      <div className="prose-accent-box variant-pros">
+      <div className="prose-accent-box">
         <span className="accent-box-label">My Settings:</span>
         <ul>
           <li>
@@ -131,7 +131,7 @@ export const post: BlogPost = {
 
       <h3>Alert #3: Gap Fillers (The Tricky Ones)</h3>
 
-      <div className="prose-accent-box variant-cons">
+      <div className="prose-accent-box">
         <span className="accent-box-label">My Settings:</span>
         <ul>
           <li>

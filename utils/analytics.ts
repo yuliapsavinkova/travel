@@ -298,7 +298,7 @@ export function trackPortfolioVisit(options: {
       : 'General Site');
 
   const placement = options.linkPlacement || 'general';
-  const cleanLinkText = (options.linkText || 'Professional Portfolio').trim().slice(0, 80);
+  const cleanLinkText = (options.linkText || 'House & Pet Sitting Services').trim().slice(0, 80);
 
   trackEvent('portfolio_visit', {
     event_category: 'portfolio',

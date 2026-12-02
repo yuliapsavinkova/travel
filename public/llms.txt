@@ -6,8 +6,8 @@
 Sitter Journey shares real-world guides, financial breakdowns, strategy blueprints, platform comparisons, and verified nomadic resources for both house sitters and homeowners.
 
 - Primary Platform: [TrustedHousesitters](https://sitterjourney.com/trusted-housesitters-review)
-- Author: Yulia (Full-time traveler & professional house sitter)
-- Professional Portfolio: [yulia.sitterjourney.com](https://yulia.sitterjourney.com/)
+- Author: Yulia (Full-time traveler & house sitter)
+- House & Pet Sitting Services: [yulia.sitterjourney.com](https://yulia.sitterjourney.com/)
 - Contact: sitterjourney@gmail.com
 - Full Documentation: [llms-full.txt](https://sitterjourney.com/llms-full.txt)
 
@@ -17,7 +17,7 @@ Sitter Journey shares real-world guides, financial breakdowns, strategy blueprin
 - [Guides for Homeowners](https://sitterjourney.com/homeowners-guides): Dedicated reading track for homeowners and pet parents hiring or hosting sitters.
 - [Resources](https://sitterjourney.com/resources): Essential tools, nomad phone plans, and pet care platforms.
 - [FAQ](https://sitterjourney.com/faq): Comprehensive answers to common questions about house sitting logistics, trust, safety, and budgeting.
-- [About](https://sitterjourney.com/about): Yulia's story, background, housesitting philosophy, and portfolio links.
+- [About](https://sitterjourney.com/about): Yulia's story, background, housesitting philosophy, and service links.
 - [Disclosure](https://sitterjourney.com/disclosure): Transparent affiliate and invite disclosure.
 - [Privacy Policy](https://sitterjourney.com/privacy): Site privacy standards and data policies.
 

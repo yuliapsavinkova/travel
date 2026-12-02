@@ -53,26 +53,28 @@ export const post: BlogPost = {
 
       <h2 id="exchange-vs-transaction">The core difference: exchange vs transaction</h2>
 
-      <div className="prose-accent-box">
-        <p>
-          <strong>TrustedHousesitters</strong>
-        </p>
-        <ul>
-          <li>No money changes hands</li>
-          <li>Long-term, immersive stays</li>
-          <li>Built on mutual trust</li>
-          <li>Planning required</li>
-        </ul>
+      <div className="comparison-columns">
+        <div className="comparison-column variant-exchange">
+          <span className="comparison-tag">Exchange</span>
+          <h3 className="comparison-column-header">TrustedHousesitters</h3>
+          <ul>
+            <li>No money changes hands</li>
+            <li>Long-term, immersive stays</li>
+            <li>Built on mutual trust</li>
+            <li>Planning required</li>
+          </ul>
+        </div>
 
-        <p>
-          <strong>Rover</strong>
-        </p>
-        <ul>
-          <li>You get paid</li>
-          <li>Short-term gigs</li>
-          <li>Transactional relationship</li>
-          <li>Easy to start, easy to quit</li>
-        </ul>
+        <div className="comparison-column variant-professional">
+          <span className="comparison-tag tag-gold">Paid Gig</span>
+          <h3 className="comparison-column-header">Rover</h3>
+          <ul>
+            <li>You get paid</li>
+            <li>Short-term gigs</li>
+            <li>Transactional relationship</li>
+            <li>Easy to start, easy to quit</li>
+          </ul>
+        </div>
       </div>
 
       <p>This isn’t about features. It’s about mindset.</p>

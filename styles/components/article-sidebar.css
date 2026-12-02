@@ -18,6 +18,12 @@
   box-sizing: border-box;
 }
 
+@media (max-width: 1024px) {
+  .detail-sidebar .sidebar-card {
+    max-width: 100%;
+  }
+}
+
 .sidebar-author-card {
   display: flex;
   flex-direction: column;

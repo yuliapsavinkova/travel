@@ -71,7 +71,7 @@ export const post: BlogPost = {
         fee for every confirmed sit. Only the Premium tier has no booking fees.
       </p>
       <h2>Basic: The Bare Minimum</h2>
-      <div className="prose-accent-box variant-cons">
+      <div className="prose-accent-box">
         <span className="accent-box-label">What You Get:</span>
         <ul>
           <li>Unlimited access to apply for sits</li>
@@ -110,7 +110,7 @@ export const post: BlogPost = {
         is significant. However, you still pay per-sit fees, which add up if you're doing many sits.
       </p>
       <h2>Premium: Frequent Sitters</h2>
-      <div className="prose-accent-box variant-pros">
+      <div className="prose-accent-box">
         <span className="accent-box-label">What You Get:</span>
         <ul>
           <li>Unlimited access to apply for sits</li>

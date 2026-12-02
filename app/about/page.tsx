@@ -25,7 +25,7 @@ export const metadata: Metadata = {
         url: DEFAULT_OG_IMAGE,
         width: 1600,
         height: 840,
-        alt: 'Yulia - Professional House Sitter and Solo Female Traveler',
+        alt: 'Yulia - House Sitter and Solo Female Traveler',
       },
     ],
   },
@@ -53,7 +53,7 @@ export default function AboutPage() {
           '@type': 'Person',
           '@id': 'https://sitterjourney.com/#author',
           name: 'Yulia',
-          jobTitle: 'Professional House Sitter & Travel Writer',
+          jobTitle: 'House Sitter & Travel Writer',
           image: 'https://sitterjourney.com/yulia-with-dog.jpg',
           url: 'https://sitterjourney.com/about',
           sameAs: [

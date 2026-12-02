@@ -119,22 +119,24 @@ export const post: BlogPost = {
       </ul>
 
       <h2 id="green-flags-red-flags">4. Green Flags and Red Flags</h2>
-      <div className="prose-accent-box">
-        <span className="accent-box-label">Green Flags</span>
-        <ul>
-          <li>Asks specific questions about your pet’s routine</li>
-          <li>Answers clearly about schedule and travel</li>
-          <li>Replies promptly</li>
-          <li>Has reviews from past homeowners and is happy to share them</li>
-        </ul>
-      </div>
-      <div className="prose-accent-box">
-        <span className="accent-box-label">Red Flags</span>
-        <ul>
-          <li>Vague answers about availability</li>
-          <li>No questions about your pet’s quirks</li>
-          <li>Pushback on simple house rules</li>
-        </ul>
+      <div className="prose-breakout">
+        <div className="prose-accent-box variant-pros">
+          <span className="accent-box-label">Green Flags</span>
+          <ul>
+            <li>Asks specific questions about your pet’s routine</li>
+            <li>Answers clearly about schedule and travel</li>
+            <li>Replies promptly</li>
+            <li>Has reviews from past homeowners and is happy to share them</li>
+          </ul>
+        </div>
+        <div className="prose-accent-box variant-cons">
+          <span className="accent-box-label">Red Flags</span>
+          <ul>
+            <li>Vague answers about availability</li>
+            <li>No questions about your pet’s quirks</li>
+            <li>Pushback on simple house rules</li>
+          </ul>
+        </div>
       </div>
 
       <h2 id="next-steps">Next Steps Once You Choose a Sitter</h2>

@@ -2,7 +2,8 @@
   margin: var(--s-6) 0 var(--s-8) 0;
   width: 100%;
   max-width: 100%;
-  overflow: hidden;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   border: 1px solid var(--color-border-primary);
   border-radius: var(--r-md);
   background: var(--color-bg-surface);
@@ -20,7 +21,6 @@
 }
 
 .comparison-table thead th {
-  width: 50%;
   background: var(--color-bg-secondary);
   color: var(--color-brand-primary);
   font-family: var(--f-serif);
@@ -35,7 +35,7 @@
   overflow-wrap: break-word;
 }
 
-.comparison-table thead th:first-child {
+.comparison-table thead th:not(:last-child) {
   border-right: 1px solid var(--color-border-primary);
 }
 
@@ -52,22 +52,23 @@
   padding: 10px var(--s-5);
   border-top: 1px solid var(--color-border-soft);
   border-bottom: 1px solid var(--color-border-soft);
+  border-right: none;
   text-align: center;
 }
 
 .comparison-table tbody td {
-  width: 50%;
   padding: var(--s-4) var(--s-5);
   border-bottom: 1px solid var(--color-border-soft);
   color: var(--color-text-primary);
   vertical-align: top;
   line-height: 1.6;
   font-size: 14.5px;
+  font-variant-numeric: tabular-nums;
   word-break: break-word;
   overflow-wrap: break-word;
 }
 
-.comparison-table tbody tr:not(.table-topic-row) td:first-child {
+.comparison-table tbody tr:not(.table-topic-row) td:not(:last-child) {
   border-right: 1px solid var(--color-border-soft);
 }
 
@@ -95,8 +96,14 @@
 
   .comparison-table tbody td {
     padding: 12px 10px;
-    font-size: 12.5px;
-    line-height: 1.45;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+}
+
+@media (max-width: 520px) {
+  .prose-table-wrap:has(th:nth-child(3)) .comparison-table {
+    min-width: 480px;
   }
 }
 
@@ -108,6 +115,6 @@
 
   .comparison-table tbody td {
     padding: 10px 8px;
-    font-size: 12px;
+    font-size: 12.5px;
   }
 }

@@ -63,41 +63,44 @@ export const post: BlogPost = {
 
       <h2>TrustedHousesitters (THS)</h2>
 
-      <div className="prose-accent-box variant-pros">
-        <span className="accent-box-label">Strengths:</span>
-        <ul>
-          <li>
-            <strong>Volume:</strong> By far the largest number of listings worldwide
-          </li>
-          <li>
-            <strong>Urban coverage:</strong> Strong presence in expensive cities and popular
-            destinations
-          </li>
-          <li>
-            <strong>Review system:</strong> Robust two-way reviews build trust quickly
-          </li>
-          <li>
-            <strong>Insurance options:</strong> Multiple membership tiers with liability protection
-          </li>
-          <li>
-            <strong>Mobile app:</strong> Well-designed app makes applying on-the-go easy
-          </li>
-        </ul>
-      </div>
+      <div className="prose-breakout">
+        <div className="prose-accent-box variant-pros">
+          <span className="accent-box-label">Strengths:</span>
+          <ul>
+            <li>
+              <strong>Volume:</strong> By far the largest number of listings worldwide
+            </li>
+            <li>
+              <strong>Urban coverage:</strong> Strong presence in expensive cities and popular
+              destinations
+            </li>
+            <li>
+              <strong>Review system:</strong> Robust two-way reviews build trust quickly
+            </li>
+            <li>
+              <strong>Insurance options:</strong> Multiple membership tiers with liability
+              protection
+            </li>
+            <li>
+              <strong>Mobile app:</strong> Well-designed app makes applying on-the-go easy
+            </li>
+          </ul>
+        </div>
 
-      <div className="prose-accent-box variant-cons">
-        <span className="accent-box-label">Weaknesses:</span>
-        <ul>
-          <li>
-            <strong>High competition:</strong> Popular sits fill quickly
-          </li>
-          <li>
-            <strong>Cost:</strong> More expensive than some alternatives
-          </li>
-          <li>
-            <strong>Per-sit fees:</strong> Basic and Standard tiers charge per confirmed sit
-          </li>
-        </ul>
+        <div className="prose-accent-box variant-cons">
+          <span className="accent-box-label">Weaknesses:</span>
+          <ul>
+            <li>
+              <strong>High competition:</strong> Popular sits fill quickly
+            </li>
+            <li>
+              <strong>Cost:</strong> More expensive than some alternatives
+            </li>
+            <li>
+              <strong>Per-sit fees:</strong> Basic and Standard tiers charge per confirmed sit
+            </li>
+          </ul>
+        </div>
       </div>
 
       <p>
