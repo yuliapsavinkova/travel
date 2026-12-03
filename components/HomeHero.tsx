@@ -17,7 +17,8 @@ export default function HomeHero({ children }: HomeHeroProps) {
           alt="Yulia on the beach in Miami, Florida"
           fill
           priority
-          sizes="(max-width: 768px) 100vw, (max-width: 1439px) 68vw, 980px"
+          fetchPriority="high"
+          sizes="(max-width: 768px) 100vw, (max-width: 1024px) 62vw, (max-width: 1439px) 68vw, 980px"
           className="hero-home-image"
         />
       </div>

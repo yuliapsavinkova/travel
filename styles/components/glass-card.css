@@ -1,3 +1,4 @@
+/* Card Shell */
 .card-wrapper {
   width: 100%;
   max-width: 100%;
@@ -11,8 +12,10 @@
   border: 1px solid var(--color-border-subtle);
   border-radius: var(--r-md);
   box-shadow: var(--shadow-card);
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s
-    cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition:
+    transform var(--t-base),
+    box-shadow var(--t-base),
+    border-color var(--t-base);
   height: 100%;
   width: 100%;
   display: flex;
@@ -24,12 +27,12 @@
 }
 
 .glass-card:hover {
-  background: var(--color-bg-surface);
   border-color: var(--color-border-card-hover);
   transform: translateY(-4px);
   box-shadow: var(--shadow-card-hover);
 }
 
+/* Media Thumbnail & Floating Badge */
 .card-image-viewport,
 .glass-card .media-viewport {
   width: 100%;
@@ -45,13 +48,12 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.6s var(--ease-out);
   opacity: 1;
 }
 
 .glass-card:hover .card-main-image {
   transform: scale(1.04);
-  opacity: 1;
 }
 
 .card-image-overlay {
@@ -60,15 +62,14 @@
   background: var(--color-image-scrim-light);
   pointer-events: none;
   opacity: 0.6;
-  transition: opacity 0.3s ease;
+  transition: opacity var(--t-base);
 }
 
 .glass-card:hover .card-image-overlay {
   opacity: 0.3;
 }
 
-.card-badge,
-.card-badge.glass-pill {
+.card-badge {
   position: absolute;
   top: var(--s-3);
   right: var(--s-3);
@@ -76,7 +77,6 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 0;
   padding: 0.3rem 0.72rem;
   font-family: var(--f-main);
   font-size: 0.625rem;
@@ -96,7 +96,10 @@
   pointer-events: none;
   white-space: nowrap;
   user-select: none;
-  transition: background-color var(--t-fast), border-color var(--t-fast), box-shadow var(--t-fast);
+  transition:
+    background-color var(--t-fast),
+    border-color var(--t-fast),
+    box-shadow var(--t-fast);
 }
 
 .glass-card:hover .card-badge {
@@ -105,8 +108,9 @@
   box-shadow: inset 0 1px 0 var(--color-overlay-badge-highlight), var(--shadow-lg);
 }
 
+/* Card Body & Typography */
 .card-content-stack {
-  padding: 1.25rem 1.25rem 1.5rem;
+  padding: var(--s-5) var(--s-5) var(--s-6);
   display: flex;
   flex-direction: column;
   flex: 1;
@@ -125,10 +129,7 @@
 
 .card-metadata .metadata-item {
   color: var(--color-text-secondary);
-  display: inline-flex;
-  align-items: center;
   gap: 4px;
-  font-weight: 500;
 }
 
 .card-metadata .metadata-item:not(:first-child):last-child {
@@ -155,6 +156,7 @@
   overflow: hidden;
 }
 
+/* Secondary Resource Link & Card Footer Action */
 .card-internal-cta {
   position: relative;
   z-index: 10;
@@ -172,7 +174,7 @@
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  transition: all 0.2s ease;
+  transition: color var(--t-fast), transform var(--t-fast);
   pointer-events: auto;
 }
 
@@ -191,7 +193,7 @@
   align-items: center;
   justify-content: space-between;
   color: var(--color-text-secondary);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: color var(--t-base);
   text-decoration: none;
 }
 
@@ -200,7 +202,7 @@
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.18em;
-  transition: all 0.2s ease;
+  transition: color var(--t-fast), transform var(--t-fast);
   color: var(--color-text-primary);
 }
 
@@ -214,21 +216,26 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition:
+    background-color 0.25s var(--ease-out),
+    border-color 0.25s var(--ease-out),
+    color 0.25s var(--ease-out),
+    transform 0.25s var(--ease-out),
+    box-shadow 0.25s var(--ease-out);
   position: relative;
   z-index: 2;
 }
 
 .action-arrow {
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.25s var(--ease-out);
 }
 
-.glass-card:hover .card-action-link {
+.glass-card:hover .card-action-link,
+.glass-card:hover .card-action-label {
   color: var(--color-brand-primary);
 }
 
 .glass-card:hover .card-action-label {
-  color: var(--color-brand-primary);
   transform: translateX(2px);
 }
 

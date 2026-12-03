@@ -34,6 +34,7 @@ const ArticleImage = ({
           alt={alt}
           fill
           priority={priority}
+          fetchPriority={priority ? 'high' : undefined}
           sizes="(max-width: 768px) 100vw, 720px"
           style={{ objectFit: 'cover' }}
         />

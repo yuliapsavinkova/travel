@@ -123,6 +123,7 @@ const CommonDetail = ({
                     alt={title}
                     fill
                     priority
+                    fetchPriority="high"
                     sizes="(max-width: 1024px) 100vw, 640px"
                     className="detail-hero-image"
                     style={{ objectFit: 'cover' }}

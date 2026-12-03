@@ -10,9 +10,9 @@ html {
   padding: 0;
 }
 
-/* Offset for fixed site header when jumping to anchors */
+/* Offset anchor targets beneath fixed header */
 [id] {
-  scroll-margin-top: calc(var(--h-header) + 20px);
+  scroll-margin-top: calc(var(--h-header) + var(--s-5));
 }
 
 body {
@@ -68,12 +68,4 @@ video {
 svg {
   display: inline-block;
   vertical-align: middle;
-}
-
-.hide-scrollbar {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-.hide-scrollbar::-webkit-scrollbar {
-  display: none;
 }

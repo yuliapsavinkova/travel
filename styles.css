@@ -2,37 +2,35 @@
 @import "./styles/core/variables.css";
 @import "./styles/core/reset.css";
 @import "./styles/core/typography.css";
-@import "./styles/core/utilities.css";
-@import "./styles/core/prose.css";
 @import "./styles/core/layout.css";
+@import "./styles/core/prose.css";
+@import "./styles/core/utilities.css";
 
-/* Modular Components */
+/* Global Navigation & Chrome */
 @import "./styles/components/buttons.css";
 @import "./styles/components/brand.css";
 @import "./styles/components/header.css";
 @import "./styles/components/footer.css";
-@import "./styles/components/surf-horizon.css";
-@import "./styles/components/hero.css";
-@import "./styles/components/home-hero.css";
 @import "./styles/components/section-divider.css";
+@import "./styles/components/surf-horizon.css";
 @import "./styles/components/glass-card.css";
+
+/* Interactive Overlays, Forms & Status Views */
 @import "./styles/components/portal.css";
 @import "./styles/components/form.css";
 @import "./styles/components/error.css";
 
-/* Home & Blog Archive Specific */
+/* Home & Archive Views */
+@import "./styles/components/hero.css";
 @import "./styles/components/home.css";
 @import "./styles/components/blog-archive.css";
 
-/* Prose Extras */
-@import "./styles/components/faq.css";
-@import "./styles/components/accent-box.css";
-@import "./styles/components/comparison-columns.css";
-@import "./styles/components/comparison-table.css";
-
-/* Detail Page Architecture */
+/* Detail Articles & Editorial Blocks */
 @import "./styles/components/detail.css";
-@import "./styles/components/hero-detail.css";
 @import "./styles/components/article-nav.css";
 @import "./styles/components/article-sidebar.css";
 @import "./styles/components/mobile-referral-bar.css";
+@import "./styles/components/accent-box.css";
+@import "./styles/components/comparison-columns.css";
+@import "./styles/components/comparison-table.css";
+@import "./styles/components/faq.css";

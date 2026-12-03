@@ -1,3 +1,4 @@
+/* Brand Wordmark */
 .brand-logo-link {
   display: inline-flex;
   align-items: center;
@@ -13,12 +14,11 @@
   align-items: center;
   gap: 0.65rem;
   min-width: 0;
-  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.28s var(--ease-out);
   will-change: transform;
 }
 
-.brand-logo-link:hover .brand-wordmark,
-.brand-logo-link:focus-visible .brand-wordmark {
+.brand-logo-link:is(:hover, :focus-visible) .brand-wordmark {
   transform: scale(1.04);
 }
 
@@ -45,6 +45,7 @@
   padding: 0.04em 0.05em 0.08em 0.02em;
 }
 
+/* Social Icon Buttons */
 .social-icons-group {
   display: inline-flex;
   flex-direction: row;
@@ -65,7 +66,12 @@
   color: var(--color-brand-primary);
   background: var(--color-bg-secondary);
   box-shadow: var(--shadow-sm);
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  transition:
+    color var(--t-base),
+    background-color var(--t-base),
+    border-color var(--t-base),
+    transform var(--t-base),
+    box-shadow var(--t-base);
   text-decoration: none;
   padding: 0;
   cursor: pointer;
@@ -84,6 +90,7 @@
   transform: translateY(-1px) scale(0.98);
 }
 
+/* Hero & Footer Social Variants */
 .hero-socials-wrapper {
   display: flex;
   justify-content: center;
@@ -106,17 +113,6 @@
 .hero-socials .social-icon-btn {
   width: var(--h-icon-btn-sm);
   height: var(--h-icon-btn-sm);
-  background: var(--color-bg-secondary);
-  border: 1px solid var(--color-border-primary);
-  color: var(--color-brand-primary);
-  box-shadow: var(--shadow-sm);
-}
-
-.hero-socials .social-icon-btn:hover {
-  background: var(--color-brand-primary);
-  color: var(--color-text-primary-inverse);
-  border-color: var(--color-brand-primary);
-  box-shadow: var(--shadow-md);
 }
 
 .footer-socials {
@@ -128,6 +124,7 @@
   .brand-logo-name {
     font-size: 1.25rem;
   }
+
   .hero-socials-wrapper {
     margin-bottom: var(--s-4);
   }
@@ -136,11 +133,12 @@
 @media (max-width: 480px) {
   .brand-logo-name {
     font-size: 1.15rem;
-    line-height: 1.25;
   }
+
   .social-icons-group {
     gap: var(--s-2);
   }
+
   .social-icon-btn {
     width: var(--h-icon-btn-mobile);
     height: var(--h-icon-btn-mobile);

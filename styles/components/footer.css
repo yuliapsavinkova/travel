@@ -1,11 +1,22 @@
+/* Footer Shell & Reset */
 .footer {
-  position: relative; /* containing block for .sr-only text */
+  position: relative;
   padding: 0;
   border-top: 1px solid var(--color-border-soft);
   background-color: var(--color-bg-secondary);
   color: var(--color-text-secondary);
   line-height: 1.6;
   overflow: hidden;
+}
+
+.footer :where(h2, p, ul) {
+  margin: 0;
+  color: inherit;
+}
+
+.footer :where(ul) {
+  padding: 0;
+  list-style: none;
 }
 
 .footer-inner {
@@ -17,20 +28,8 @@
   padding: var(--s-8) var(--s-6) var(--s-6);
 }
 
-/* One reset for the footer's elements. :where() keeps specificity at zero,
-   so every class below overrides it. */
-.footer :where(h2, p, ul) {
-  margin: 0;
-  color: inherit;
-}
-
-.footer :where(ul) {
-  padding: 0;
-  list-style: none;
-}
-
+/* Multi-Column Navigation Grid */
 .footer-columns {
-  /* Centered on mobile; flipped to start-aligned at the breakpoint */
   --footer-align: center;
   --footer-text-align: center;
 
@@ -39,18 +38,25 @@
   gap: var(--s-7);
 }
 
-.footer-col {
+.footer-col,
+.footer-col-stack {
   display: flex;
   flex-direction: column;
   align-items: var(--footer-align);
+}
+
+.footer-col {
   gap: var(--s-5);
   text-align: var(--footer-text-align);
+}
+
+.footer-col-stack {
+  gap: var(--s-6);
 }
 
 .footer-col-title {
   font-family: var(--f-main);
   text-transform: uppercase;
-  margin: 0;
   color: var(--color-brand-primary);
   font-size: 0.7rem;
   font-weight: 700;
@@ -66,48 +72,21 @@
   font-size: 0.9rem;
   font-weight: 400;
   line-height: 1.65;
-  color: var(--color-text-secondary);
   text-align: inherit;
 }
 
+/* Footer Links & Triggers */
 .footer-links-list {
   display: flex;
   flex-direction: column;
   align-items: var(--footer-align);
   gap: var(--s-3);
-  font-size: 13.5px;
+  font-size: 0.84375rem;
   font-weight: 500;
   letter-spacing: 0.01em;
-  text-transform: none;
 }
 
-:is(.footer-links-list, .footer-bottom) a,
-.footer-links-list button {
-  color: var(--color-text-secondary);
-  transition: color 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-:is(.footer-links-list, .footer-bottom) a:hover,
-:is(.footer-links-list, .footer-bottom) a:focus-visible,
-.footer-links-list button:hover,
-.footer-links-list button:focus-visible {
-  color: var(--color-brand-primary);
-}
-
-:is(.footer-links-list, .footer-bottom) a:hover,
-.footer-links-list button:hover {
-  transform: translateY(-1px);
-}
-
-:is(.footer-links-list, .footer-bottom) a:focus-visible,
-.footer-links-list button:focus-visible {
-  outline: 2px solid var(--color-brand-primary);
-  outline-offset: 4px;
-  border-radius: 4px;
-}
-
-.footer-links-list a,
-.footer-links-list button {
+.footer-links-list :is(a, button) {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -120,26 +99,38 @@
   cursor: pointer;
 }
 
+:is(.footer-links-list, .footer-bottom) :is(a, button) {
+  color: var(--color-text-secondary);
+  transition: color var(--t-fast), transform var(--t-base);
+}
+
+:is(.footer-links-list, .footer-bottom) :is(a, button):is(:hover, :focus-visible) {
+  color: var(--color-brand-primary);
+}
+
+:is(.footer-links-list, .footer-bottom) :is(a, button):hover {
+  transform: translateY(-1px);
+}
+
+:is(.footer-links-list, .footer-bottom) :is(a, button):focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
 .footer-links-list svg {
   flex-shrink: 0;
   color: var(--color-brand-primary);
   opacity: 0.85;
-  transition: transform 0.25s ease, opacity 0.25s ease;
+  transition: transform var(--t-fast), opacity var(--t-fast);
 }
 
-.footer-links-list a:hover svg,
-.footer-links-list button:hover svg {
+.footer-links-list :is(a, button):hover svg {
   opacity: 1;
   transform: translate(1px, -1px);
 }
 
-.footer-col-stack {
-  display: flex;
-  flex-direction: column;
-  align-items: var(--footer-align);
-  gap: var(--s-6);
-}
-
+/* Legal & Copyright Bottom Bar */
 .footer-bottom {
   display: flex;
   flex-wrap: wrap;
@@ -148,12 +139,10 @@
   gap: var(--s-2) var(--s-3);
   padding-top: var(--s-6);
   border-top: 1px solid var(--color-border-soft);
-  color: var(--color-text-secondary);
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 500;
   letter-spacing: 0.02em;
   text-align: center;
-  text-transform: none;
   white-space: nowrap;
 }
 
@@ -169,13 +158,11 @@
   vertical-align: middle;
 }
 
-/* Separator in front of every group except the first */
 .footer-bottom > :not(:first-child)::before {
   content: "·" / "";
   margin-right: var(--s-3);
 }
 
-/* Separator between Privacy and Disclosure */
 .footer-legal li {
   display: inline;
 }
@@ -189,7 +176,6 @@
   .footer-columns {
     --footer-align: flex-start;
     --footer-text-align: left;
-
     grid-template-columns: 2fr 1fr 1.5fr;
   }
 }

@@ -10,6 +10,24 @@
   border-width: 0;
 }
 
+.hide-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.underline {
+  text-decoration: underline;
+  font-weight: 600;
+}
+
+.opacity-50 {
+  opacity: 0.5;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

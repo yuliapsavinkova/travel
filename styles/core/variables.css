@@ -1,9 +1,10 @@
 :root {
+  /* Palette Primitives */
   --pram-white: oklch(100% 0 0);
-  --pram-gray-100: oklch(95.8% 0.005 80);
-  --pram-gray-925: oklch(21% 0.008 75);
-  --pram-gray-600: oklch(36% 0.01 75); /* >7.5:1 contrast on light */
   --pram-gray-050: oklch(98.5% 0.003 80);
+  --pram-gray-100: oklch(95.8% 0.005 80);
+  --pram-gray-600: oklch(36% 0.01 75); /* >7.5:1 contrast on light */
+  --pram-gray-925: oklch(21% 0.008 75);
 
   --pram-ocean-700: oklch(40% 0.13 245); /* Primary brand, WCAG AAA */
   --pram-sand-100: oklch(95.5% 0.02 84);
@@ -12,20 +13,17 @@
   --pram-green-600: oklch(48% 0.14 150);
   --pram-red-600: oklch(52% 0.22 25);
 
+  /* Opacity Scale */
   --alpha-02: 2%;
   --alpha-05: 5%;
   --alpha-08: 8%;
   --alpha-12: 12%;
-  --alpha-20: 20%;
-  --alpha-25: 30%;
   --alpha-30: 30%;
   --alpha-45: 45%;
   --alpha-65: 65%;
   --alpha-85: 85%;
-  --alpha-90: 90%;
-  --alpha-94: 94%;
-  --alpha-95: 95%;
 
+  /* Brand & Text */
   --color-brand-primary: var(--pram-ocean-700);
   --color-brand-primary-hover: color-mix(in srgb, var(--color-brand-primary) 82%, var(--pram-white));
   --color-brand-secondary: var(--pram-sand-500);
@@ -42,12 +40,11 @@
     transparent
   );
 
-  /* Text */
   --color-text-primary: var(--pram-gray-925);
   --color-text-secondary: var(--pram-gray-600);
   --color-text-primary-inverse: var(--pram-gray-050);
 
-  /* Backgrounds & Surfaces */
+  /* Surfaces */
   --color-bg-primary: var(--pram-gray-050);
   --color-bg-secondary: var(--pram-white);
   --color-bg-secondary-translucent: color-mix(
@@ -55,6 +52,7 @@
     var(--pram-white) var(--alpha-85),
     transparent
   );
+  --color-bg-header: color-mix(in srgb, var(--pram-gray-050) 90%, transparent);
   --color-bg-surface: var(--pram-white);
   --color-bg-media-placeholder: var(--pram-gray-100);
 
@@ -86,7 +84,7 @@
   --color-image-scrim-light: linear-gradient(
     to bottom,
     color-mix(in srgb, var(--pram-gray-925) var(--alpha-02), transparent) 60%,
-    color-mix(in srgb, var(--pram-gray-925) var(--alpha-25), transparent) 100%
+    color-mix(in srgb, var(--pram-gray-925) 25%, transparent) 100%
   );
 
   /* Status */
@@ -101,9 +99,9 @@
   --color-status-error-bg: color-mix(in srgb, var(--pram-red-600) var(--alpha-05), transparent);
   --color-status-error-border: color-mix(in srgb, var(--pram-red-600) var(--alpha-12), transparent);
 
-  /* Focus Rings */
   --color-focus-ring: var(--color-brand-primary);
 
+  /* Elevation & Shadows */
   --shadow-tint: color-mix(in srgb, var(--pram-gray-925) var(--alpha-08), transparent);
   --shadow-tint-faint: color-mix(in srgb, var(--pram-gray-925) var(--alpha-05), transparent);
 
@@ -117,12 +115,13 @@
   --shadow-action-hover: 0 4px 10px
     color-mix(in srgb, var(--pram-gray-925) var(--alpha-12), transparent);
 
+  /* Containers & Dimensions */
   --container-width-narrow: 640px;
   --container-width-medium: 896px;
   --container-width-standard: 1024px;
   --container-width-wide: 1440px;
+  --w-sidebar: 300px;
 
-  /* Layout Heights & Dimensions */
   --h-nav: 4.25rem;
   --h-nav-tablet: 3.75rem;
   --h-nav-mobile: 3.5rem;
@@ -132,7 +131,7 @@
   --h-icon-btn-mobile: 38px;
   --h-portal-close: 44px;
 
-  /* Spacing */
+  /* Spacing Scale */
   --s-1: 0.25rem;
   --s-2: 0.5rem;
   --s-3: 0.75rem;
@@ -151,7 +150,7 @@
   --gap-element: var(--s-4);
   --gap-text: var(--s-2);
 
-  /* Border Radius */
+  /* Radii */
   --r-sm: 0.75rem;
   --r-md: 1.25rem;
   --r-lg: 2rem;
@@ -162,19 +161,14 @@
   --f-main: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --f-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* Transitions */
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --t-fast: 0.2s ease;
-  --t-base: 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  --t-base: 0.3s var(--ease-out);
+  --t-slow: 0.45s var(--ease-out);
 
-  /* Z-Index */
+  /* Layering */
   --z-nav: 1000;
   --z-overlay: 1100;
   --z-portal: 1200;
-
-  --g-hero-veil: linear-gradient(
-    to bottom,
-    color-mix(in srgb, var(--pram-gray-925) 75%, transparent) 0%,
-    color-mix(in srgb, var(--pram-gray-925) 45%, transparent) 50%,
-    color-mix(in srgb, var(--pram-gray-925) 80%, transparent) 100%
-  );
 }

@@ -1,4 +1,4 @@
-.btn,
+/* Shared Action Button Base */
 .btn-gold,
 .secondary-btn {
   display: inline-flex;
@@ -10,34 +10,35 @@
   font-size: 0.6875rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  padding: 0.75rem 1.5rem;
+  padding: var(--s-3) var(--s-6);
   border-radius: var(--r-pill);
   border: 1.5px solid transparent;
   cursor: pointer;
   white-space: nowrap;
   user-select: none;
-  text-decoration: none !important;
-  font-style: normal !important;
+  text-decoration: none;
+  font-style: normal;
   -webkit-tap-highlight-color: transparent;
   transition:
-    background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-    color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    background-color 0.25s var(--ease-out),
+    border-color 0.25s var(--ease-out),
+    color 0.25s var(--ease-out),
+    transform 0.25s var(--ease-out),
+    box-shadow 0.25s var(--ease-out);
 }
 
+/* Primary Filled Button */
 .btn-gold {
   background-color: var(--color-brand-primary);
   border-color: var(--color-brand-primary);
-  color: var(--color-text-primary-inverse) !important;
+  color: var(--color-text-primary-inverse);
   box-shadow: var(--shadow-md);
 }
 
 .btn-gold:hover {
   background-color: var(--color-brand-secondary);
   border-color: var(--color-brand-secondary);
-  color: var(--color-text-primary) !important;
+  color: var(--color-text-primary);
   transform: translateY(-2px);
   box-shadow: var(--shadow-lg);
 }
@@ -47,14 +48,15 @@
   box-shadow: var(--shadow-sm);
   background-color: var(--color-brand-secondary);
   border-color: var(--color-brand-secondary);
-  color: var(--color-text-primary) !important;
+  color: var(--color-text-primary);
   opacity: 0.95;
 }
 
+/* Secondary Outline Button */
 .secondary-btn {
   background-color: transparent;
   border-color: var(--color-border-bold);
-  color: var(--color-text-primary) !important;
+  color: var(--color-text-primary);
   box-shadow: var(--shadow-sm);
   letter-spacing: 0.15em;
 }
@@ -62,7 +64,7 @@
 .secondary-btn:hover {
   background-color: var(--color-brand-primary-subtle);
   border-color: var(--color-brand-primary);
-  color: var(--color-brand-primary) !important;
+  color: var(--color-brand-primary);
   transform: translateY(-2px);
   box-shadow: var(--shadow-md);
 }
@@ -72,23 +74,16 @@
   box-shadow: var(--shadow-sm);
   background-color: var(--color-brand-primary-soft);
   border-color: var(--color-brand-primary);
-  color: var(--color-brand-primary) !important;
+  color: var(--color-brand-primary);
 }
 
-.btn:focus-visible,
-.btn-gold:focus-visible,
-.secondary-btn:focus-visible {
-  outline: 2px solid var(--color-brand-primary);
+/* Focus & Disabled States */
+:is(.btn-gold, .secondary-btn):focus-visible {
+  outline: 2px solid var(--color-focus-ring);
   outline-offset: 3px;
 }
 
-.btn:disabled,
-.btn[disabled],
-.btn.disabled,
-.btn-gold:disabled,
-.btn-gold[disabled],
-.secondary-btn:disabled,
-.secondary-btn[disabled] {
+:is(.btn-gold, .secondary-btn):is(:disabled, [disabled], .disabled) {
   opacity: 0.5;
   cursor: not-allowed;
   pointer-events: none;
@@ -96,6 +91,19 @@
   box-shadow: none;
 }
 
+/* Width Modifier */
+.btn-wide {
+  width: 100%;
+  max-width: 17.5rem;
+}
+
+@media (max-width: 480px) {
+  .btn-wide {
+    max-width: 100%;
+  }
+}
+
+/* Header Navigation Link Button */
 .btn-nav {
   color: var(--color-text-secondary);
   opacity: 0.75;
@@ -104,20 +112,20 @@
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.2em;
-  padding: 0.625rem 1rem;
+  padding: 0.625rem var(--s-4);
   background: transparent;
   border: none;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   position: relative;
-  text-decoration: none !important;
-  transition: color 0.2s ease, opacity 0.2s ease;
+  text-decoration: none;
+  transition: color var(--t-fast), opacity var(--t-fast);
 }
 
 .btn-nav:hover {
   opacity: 1;
-  color: var(--color-brand-primary) !important;
+  color: var(--color-brand-primary);
 }
 
 .btn-nav.active {
@@ -130,26 +138,14 @@
   content: "";
   position: absolute;
   bottom: 0.35rem;
-  left: 1rem;
-  right: 1rem;
+  left: var(--s-4);
+  right: var(--s-4);
   height: 2px;
   background-color: var(--color-brand-primary);
   border-radius: var(--r-pill);
 }
 
 .btn-nav:focus-visible {
-  outline: 2px solid var(--color-brand-primary);
+  outline: 2px solid var(--color-focus-ring);
   outline-offset: 2px;
-}
-
-.btn-wide {
-  width: 100%;
-  max-width: 17.5rem;
-}
-
-@media (max-width: 480px) {
-  .btn-wide {
-    width: 100%;
-    max-width: 100%;
-  }
 }

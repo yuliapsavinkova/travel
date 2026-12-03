@@ -1,3 +1,4 @@
+/* Editorial Accent Box */
 .prose-accent-box {
   background: var(--color-bg-surface);
   border: 1px solid var(--color-border-subtle);
@@ -12,44 +13,30 @@
   margin-top: 0;
 }
 
-.prose-accent-box > :last-child {
+.prose-accent-box > :last-child,
+.prose-accent-box :is(p, ul, ol, li):last-child {
   margin-bottom: 0;
 }
 
 .prose-accent-box p {
   margin-bottom: var(--s-4);
   color: var(--color-text-primary);
-  font-size: 16.5px;
+  font-size: 1.03125rem;
   line-height: 1.65;
 }
 
-.prose-accent-box p:last-child {
-  margin-bottom: 0;
-}
-
-.prose-accent-box ul,
-.prose-accent-box ol {
+.prose-accent-box :is(ul, ol) {
   padding-left: var(--s-5);
   margin-bottom: var(--s-4);
 }
 
-.prose-accent-box ul:last-child,
-.prose-accent-box ol:last-child {
-  margin-bottom: 0;
-}
-
 .prose-accent-box li {
-  font-size: 16px;
+  font-size: 1rem;
   line-height: 1.65;
   margin-bottom: var(--s-2);
 }
 
-.prose-accent-box li:last-child {
-  margin-bottom: 0;
-}
-
-.prose-accent-box .accent-box-label,
-.prose-accent-box h3 {
+.prose-accent-box :is(.accent-box-label, h3) {
   display: block;
   font-family: var(--f-serif);
   font-style: italic;
@@ -64,6 +51,7 @@
   line-height: 1.25;
 }
 
+/* Box Variants */
 .prose-accent-box.variant-pros {
   background: var(--color-status-success-bg);
   border-color: var(--color-status-success-border);
@@ -87,6 +75,7 @@
   box-shadow: var(--shadow-sm);
 }
 
+/* Prompt / Template & Example Helpers */
 .prose-template-text {
   font-family: var(--f-mono);
   font-style: normal;
@@ -114,7 +103,7 @@
   color: var(--color-text-secondary);
 }
 
-/* Two-Column Side-by-Side Callout / Pros & Cons Grid */
+/* Side-by-Side Box Grid */
 .prose-breakout {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -134,20 +123,17 @@
     margin: var(--s-6) 0;
   }
 
-  .prose-accent-box .accent-box-label,
-  .prose-accent-box h3 {
+  .prose-accent-box :is(.accent-box-label, h3) {
     font-size: 1.25rem;
     margin-bottom: var(--s-2);
   }
 
-  .prose-accent-box p,
-  .prose-accent-box li {
-    font-size: 15.5px;
+  .prose-accent-box :is(p, li) {
+    font-size: 0.96875rem;
     line-height: 1.6;
   }
 
-  .prose-accent-box ul,
-  .prose-accent-box ol {
+  .prose-accent-box :is(ul, ol) {
     padding-left: 1.15rem;
   }
 
@@ -165,9 +151,4 @@
   .prose-breakout > .prose-accent-box {
     height: auto;
   }
-}
-
-.underline {
-  text-decoration: underline;
-  font-weight: 600;
 }

@@ -1,8 +1,14 @@
+/* FAQ Section & Archive Container */
 .prose-faq {
   margin-top: var(--s-7);
   padding-top: var(--s-6);
   border-top: 1px solid var(--color-border-soft);
   width: 100%;
+}
+
+.prose-faq a {
+  text-decoration: none;
+  font-style: normal;
 }
 
 .faq-archive-panel {
@@ -31,39 +37,7 @@
   margin: 0 0 var(--s-4);
 }
 
-.faq-archive-panel .sidebar-callout-card {
-  margin-top: var(--s-8);
-}
-
-.faq-promo-pair {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--s-5);
-  max-width: 640px;
-  margin: var(--s-8) auto 0;
-  align-items: stretch;
-}
-
-.faq-promo-pair .sidebar-callout-card {
-  max-width: none;
-  height: 100%;
-  margin: 0;
-}
-
-@media (max-width: 640px) {
-  .faq-promo-pair {
-    grid-template-columns: 1fr;
-    max-width: 300px;
-  }
-}
-
-/* Reset inherited prose link/italic styling inside FAQs */
-.prose-content .prose-faq a,
-.prose-faq a {
-  text-decoration: none;
-  font-style: normal;
-}
-
+/* Section Heading (In-Article FAQ) */
 .faq-header-wrap {
   margin-bottom: var(--s-5);
 }
@@ -104,11 +78,12 @@
 }
 
 .faq-title-link:focus-visible {
-  outline: 2px solid var(--color-brand-primary);
+  outline: 2px solid var(--color-focus-ring);
   outline-offset: 4px;
   border-radius: 4px;
 }
 
+/* Accordion Rows */
 .faq-list {
   display: flex;
   flex-direction: column;
@@ -146,7 +121,7 @@
 }
 
 .faq-question:focus-visible {
-  outline: 2px solid var(--color-brand-primary);
+  outline: 2px solid var(--color-focus-ring);
   outline-offset: 2px;
   border-radius: 4px;
 }
@@ -192,14 +167,34 @@
 
 .faq-action-link:hover {
   color: var(--color-brand-primary-hover);
-  text-decoration: underline !important;
+  text-decoration: underline;
   text-underline-offset: 3px;
   transform: translateX(2px);
 }
 
 .faq-action-link:focus-visible {
-  outline: 2px solid var(--color-brand-primary);
+  outline: 2px solid var(--color-focus-ring);
   outline-offset: 2px;
+}
+
+/* Promo Cards Inside FAQ Archive */
+.faq-archive-panel .sidebar-callout-card {
+  margin-top: var(--s-8);
+}
+
+.faq-promo-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-5);
+  max-width: var(--container-width-narrow);
+  margin: var(--s-8) auto 0;
+  align-items: stretch;
+}
+
+.faq-promo-pair .sidebar-callout-card {
+  max-width: none;
+  height: 100%;
+  margin: 0;
 }
 
 @media (max-width: 768px) {
@@ -211,5 +206,12 @@
   .faq-answer {
     font-size: 0.9rem;
     line-height: 1.6;
+  }
+}
+
+@media (max-width: 640px) {
+  .faq-promo-pair {
+    grid-template-columns: 1fr;
+    max-width: var(--w-sidebar);
   }
 }

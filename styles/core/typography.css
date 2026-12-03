@@ -1,3 +1,4 @@
+/* Headings & Display Titles */
 h1,
 h2,
 h3,
@@ -40,11 +41,36 @@ h6 {
   font-style: italic;
   letter-spacing: -0.01em;
   line-height: 1.15;
+  color: var(--color-text-primary);
   display: inline-block;
   margin: 0 auto;
   width: 100%;
   text-wrap: balance;
   overflow-wrap: break-word;
+}
+
+/* Guarantee single solid color across all heading descendants */
+:is(h1, h2, h3, h4, h5, h6, .display-title, .display-title-md, .detail-title-text) span {
+  color: inherit;
+  background: none;
+  -webkit-text-fill-color: initial;
+}
+
+/* Supporting Editorial & Meta Text */
+.sub-header {
+  font-family: var(--f-main);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.35em;
+  color: var(--color-brand-primary);
+  margin-bottom: var(--s-3);
+  display: block;
+}
+
+.serif-italic {
+  font-family: var(--f-serif);
+  font-style: italic;
 }
 
 blockquote,
@@ -55,51 +81,6 @@ blockquote,
   font-size: 1.45rem;
   line-height: 1.5;
   color: var(--color-text-secondary);
-}
-
-.serif-italic {
-  font-family: var(--f-serif);
-  font-style: italic;
-}
-
-h1,
-h2,
-h3,
-h4,
-h5,
-h6,
-.display-title,
-.display-title-md,
-.detail-title-text {
-  color: var(--color-text-primary);
-}
-
-/* Guarantee single solid color across all heading descendants */
-h1 span,
-h2 span,
-h3 span,
-h4 span,
-h5 span,
-h6 span,
-.display-title span,
-.display-title-md span,
-.detail-title-text span {
-  color: inherit;
-  background: none;
-  -webkit-text-fill-color: initial;
-}
-
-/* Single solid color across heading descendants */
-
-.sub-header {
-  font-family: var(--f-main);
-  font-size: 11px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.35em;
-  color: var(--color-brand-primary);
-  margin-bottom: var(--s-3);
-  display: block;
 }
 
 .metadata-item {

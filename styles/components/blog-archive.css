@@ -1,3 +1,4 @@
+/* Shared Archive Header & Audience Filter Chips (Blog, FAQ, Resources) */
 .blog-archive-header {
   max-width: 100%;
   margin: 0 auto var(--s-7);
@@ -9,8 +10,7 @@
 
 .blog-archive-subtitle {
   max-width: 44rem;
-  margin-left: auto;
-  margin-right: auto;
+  margin-inline: auto;
 }
 
 .blog-filter-bar {
@@ -66,7 +66,7 @@
 }
 
 .blog-filter-chip:focus-visible {
-  outline: 2px solid var(--color-brand-primary);
+  outline: 2px solid var(--color-focus-ring);
   outline-offset: 2px;
 }
 
