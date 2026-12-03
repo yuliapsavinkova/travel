@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { isValidElement } from 'react';
 import {
   AUDIENCE_LABELS,
@@ -134,6 +135,12 @@ export const toAbsoluteUrl = (url?: string): string => {
   return `${SITE_URL}${url.startsWith('/') ? url : `/${url}`}`;
 };
 
+export const toMetadataTitle = (title: string): NonNullable<Metadata['title']> => {
+  return /(?:^Sitter Journey\s*\||\|\s*Sitter Journey$)/i.test(title.trim())
+    ? { absolute: title }
+    : title;
+};
+
 const isHomeownerPost = (post: Pick<BlogPost, 'track' | 'audience'>): boolean => {
   if (post.track === 'homeowners') return true;
   if (post.track === 'sitters') return false;
@@ -145,7 +152,7 @@ export const getPostTrack = (post: Pick<BlogPost, 'track' | 'audience'>): BlogTr
 };
 
 export const getTrackPath = (track: BlogTrack): string => {
-  return track === 'homeowners' ? '/homeowners-guides' : '/sitters-guides';
+  return `/blog?track=${track}`;
 };
 
 export const getTrackLabel = (track: BlogTrack): string => {

@@ -4,7 +4,7 @@ import ContentRenderer from '../../components/ContentRenderer';
 import { disclosureContent, disclosureMeta } from '../../data/disclosure';
 
 export const metadata: Metadata = {
-  title: 'Invite & Link Disclosure | Sitter Journey',
+  title: 'Invite & Link Disclosure',
   description: 'How member invite links and discounts work on Sitter Journey.',
   alternates: {
     canonical: 'https://sitterjourney.com/disclosure',

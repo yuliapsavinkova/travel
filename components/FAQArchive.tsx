@@ -1,7 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
+import { Suspense, useEffect, useState } from 'react';
 import { SITE_COPY } from '../site-config';
 import { AUDIENCE_LABELS, type BlogTrack, type FAQItem, TRACK_PROMOS } from '../types';
 import { trackGuideTrackSwitch } from '../utils/analytics';
@@ -14,6 +15,19 @@ interface FAQArchiveProps {
   sitterFaqs: FAQItem[];
   homeownerFaqs: FAQItem[];
   initialFilter?: FAQArchiveFilter;
+}
+
+function FaqTabSync({ onSync }: { onSync: (nextFilter: FAQArchiveFilter) => void }) {
+  const searchParams = useSearchParams();
+  const tab = searchParams.get('tab');
+
+  useEffect(() => {
+    const nextFilter: FAQArchiveFilter =
+      tab === 'homeowners' || tab === 'sitters' ? tab : 'all';
+    onSync(nextFilter);
+  }, [tab, onSync]);
+
+  return null;
 }
 
 function FAQList({ items }: { items: FAQItem[] }) {
@@ -51,14 +65,6 @@ export default function FAQArchive({
 }: FAQArchiveProps) {
   const [activeFilter, setActiveFilter] = useState<FAQArchiveFilter>(initialFilter);
 
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const tab = params.get('tab');
-    if (tab === 'homeowners' || tab === 'sitters') {
-      setActiveFilter(tab);
-    }
-  }, []);
-
   const totalCount = sitterFaqs.length + homeownerFaqs.length;
 
   const filterOptions: Array<{ id: FAQArchiveFilter; label: string; count: number }> = [
@@ -86,6 +92,9 @@ export default function FAQArchive({
 
   return (
     <>
+      <Suspense fallback={null}>
+        <FaqTabSync onSync={setActiveFilter} />
+      </Suspense>
       <header className="text-center blog-archive-header">
         <span className="sub-header">{SITE_COPY.faq.eyebrow}</span>
         <h1 className="display-title display-title-md">{SITE_COPY.faq.heading}</h1>

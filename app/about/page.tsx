@@ -5,10 +5,10 @@ import ContentRenderer from '../../components/ContentRenderer';
 import { MailIcon, MessageSquareIcon } from '../../components/Icons';
 import { aboutMeta, body as aboutBody } from '../../data/about';
 import { SITE_CONFIG, SITE_COPY } from '../../site-config';
-import { DEFAULT_OG_IMAGE } from '../../utils/content';
+import { DEFAULT_OG_IMAGE, toMetadataTitle } from '../../utils/content';
 
 export const metadata: Metadata = {
-  title: SITE_COPY.about.title,
+  title: toMetadataTitle(SITE_COPY.about.title),
   description: SITE_COPY.about.description,
   alternates: {
     canonical: 'https://sitterjourney.com/about',

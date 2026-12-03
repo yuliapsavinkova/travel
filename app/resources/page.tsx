@@ -3,10 +3,10 @@ import CommonCard from '../../components/CommonCard';
 import { ALL_RESOURCES } from '../../data/resources/resources';
 import { SITE_COPY } from '../../site-config';
 import { INVITE_BADGE } from '../../types';
-import { DEFAULT_OG_IMAGE } from '../../utils/content';
+import { DEFAULT_OG_IMAGE, toMetadataTitle } from '../../utils/content';
 
 export const metadata: Metadata = {
-  title: SITE_COPY.resources.seoTitle,
+  title: toMetadataTitle(SITE_COPY.resources.seoTitle),
   description: SITE_COPY.resources.description,
   alternates: {
     canonical: 'https://sitterjourney.com/resources',
@@ -94,6 +94,7 @@ export default function ResourcesPage() {
             <CommonCard
               key={item.id}
               title={item.name}
+              headingLevel="h2"
               image={item.imageUrl}
               description={item.description}
               badge={item.discountText ? INVITE_BADGE : 'Tool'}

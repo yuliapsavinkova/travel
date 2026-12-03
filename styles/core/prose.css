@@ -43,10 +43,6 @@
 /* Explicitly reset non-editorial action links inside prose */
 .prose-content a[class*="btn"],
 .prose-content .btn,
-.prose-content .btn-fill,
-.prose-content .btn-outline,
-.prose-content .btn-outline-dark,
-.prose-content .btn-light,
 .prose-content .btn-gold,
 .prose-content .secondary-btn,
 .prose-content .nav-link-item,

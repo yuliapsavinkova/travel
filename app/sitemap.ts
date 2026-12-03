@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next';
 import { aboutMeta } from '../data/about';
 import { disclosureMeta } from '../data/disclosure';
 import { faqMeta } from '../data/faqs';
-import { BLOG_POSTS, HOMEOWNER_POSTS, SITTER_POSTS } from '../data/house-sitting/house-sitting';
+import { BLOG_POSTS } from '../data/house-sitting/house-sitting';
 import { privacyMeta } from '../data/privacy-policy';
 import { ALL_RESOURCES } from '../data/resources/resources';
 import { toAbsoluteUrl, toIsoDate } from '../utils/content';
@@ -32,20 +32,16 @@ function escapeXmlUrl(url: string): string {
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const latestSitterDate = getLatestDate(SITTER_POSTS);
-  const latestHomeownerDate = getLatestDate(HOMEOWNER_POSTS);
+  const latestBlogDate = getLatestDate(BLOG_POSTS);
   const latestResourceDate = getLatestDate(ALL_RESOURCES);
   const faqDate = resolveLastModified(faqMeta.updatedDate || faqMeta.date);
   const aboutDate = resolveLastModified(aboutMeta.updatedDate || aboutMeta.date);
   const disclosureDate = resolveLastModified(disclosureMeta.updatedDate || disclosureMeta.date);
   const privacyDate = resolveLastModified(privacyMeta.updatedDate || privacyMeta.date);
 
-  const siteDates = [
-    latestSitterDate,
-    latestHomeownerDate,
-    latestResourceDate,
-    faqDate,
-  ].filter((d): d is Date => Boolean(d));
+  const siteDates = [latestBlogDate, latestResourceDate, faqDate].filter((d): d is Date =>
+    Boolean(d)
+  );
 
   const latestSiteDate =
     siteDates.length > 0
@@ -65,18 +61,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: latestSiteDate,
       changeFrequency: 'weekly',
       priority: 0.95,
-    },
-    {
-      url: `${SITE_URL}/sitters-guides`,
-      lastModified: latestSitterDate,
-      changeFrequency: 'weekly',
-      priority: 0.9,
-    },
-    {
-      url: `${SITE_URL}/homeowners-guides`,
-      lastModified: latestHomeownerDate,
-      changeFrequency: 'weekly',
-      priority: 0.9,
     },
     {
       url: `${SITE_URL}/resources`,

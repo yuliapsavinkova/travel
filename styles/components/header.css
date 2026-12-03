@@ -36,6 +36,16 @@
   opacity: 0;
 }
 
+.nav-scroll-sentinel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 24px;
+  pointer-events: none;
+  visibility: hidden;
+}
+
 .nav-wrapper {
   max-width: var(--container-width-standard);
   margin: 0 auto;

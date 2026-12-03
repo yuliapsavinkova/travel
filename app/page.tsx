@@ -8,10 +8,15 @@ import { SITTER_POSTS } from '../data/house-sitting/house-sitting';
 import { ALL_RESOURCES } from '../data/resources/resources';
 import { SITE_COPY } from '../site-config';
 import { INVITE_BADGE } from '../types';
-import { DEFAULT_OG_IMAGE, formatCardDate, toPostSummaries } from '../utils/content';
+import {
+  DEFAULT_OG_IMAGE,
+  formatCardDate,
+  toMetadataTitle,
+  toPostSummaries,
+} from '../utils/content';
 
 export const metadata: Metadata = {
-  title: SITE_COPY.home.title,
+  title: toMetadataTitle(SITE_COPY.home.title),
   description: SITE_COPY.home.description,
   alternates: {
     canonical: 'https://sitterjourney.com',

@@ -152,17 +152,6 @@ export interface FAQItem {
   };
 }
 
-export interface Review {
-  id: string;
-  ownerName: string;
-  location: string;
-  petNames: string;
-  date: string;
-  rating: number;
-  content: string;
-  imageUrl?: string;
-}
-
 type BlogAudience = 'Sitters' | 'Pet Parents' | 'Homeowners';
 
 type BlogPillar = 'House Sitting' | 'Minimalism' | 'Destinations' | 'Freedom' | (string & {});
@@ -188,7 +177,6 @@ export interface BlogPost {
   ctaLabel?: string;
   isAffiliate?: boolean;
   showStickyCta?: boolean;
-  stickyCtaText?: string;
   prevLink?: NavLink;
   nextLink?: NavLink;
   faqIds?: string[];

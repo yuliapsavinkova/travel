@@ -12,39 +12,78 @@ interface NavigationProps {
   resourcePaths?: string[];
 }
 
-const STATIC_BLOG_ROUTES = new Set(['/blog', '/sitters-guides', '/homeowners-guides']);
-
 const Navigation = ({ blogPaths = [], resourcePaths = [] }: NavigationProps) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isHidden, setIsHidden] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const lastScrollY = useRef(0);
+  const sentinelRef = useRef<HTMLDivElement | null>(null);
+  const isMobileMenuOpenRef = useRef(isMobileMenuOpen);
+  isMobileMenuOpenRef.current = isMobileMenuOpen;
   const pathname = usePathname();
   const isHome = pathname === '/';
 
   useEffect(() => {
+    if (isMobileMenuOpen) {
+      setIsHidden(false);
+    }
+  }, [isMobileMenuOpen]);
+
+  useEffect(() => {
+    const sentinel = sentinelRef.current;
+    let observer: IntersectionObserver | null = null;
+
+    if (sentinel && 'IntersectionObserver' in window) {
+      observer = new IntersectionObserver(
+        (entries) => {
+          const entry = entries[0];
+          if (entry) {
+            setIsScrolled(!entry.isIntersecting);
+          }
+        },
+        { threshold: 0 }
+      );
+      observer.observe(sentinel);
+    }
+
+    let frameId = 0;
+
     const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-      setIsScrolled(currentScrollY > 24);
+      if (frameId) return;
+      frameId = window.requestAnimationFrame(() => {
+        frameId = 0;
+        const currentScrollY = window.scrollY;
 
-      if (isMobileMenuOpen) {
-        setIsHidden(false);
-        return;
-      }
+        if (!observer) {
+          setIsScrolled(currentScrollY > 24);
+        }
 
-      if (currentScrollY <= 60 || currentScrollY < lastScrollY.current) {
-        setIsHidden(false);
-      } else if (currentScrollY > lastScrollY.current && currentScrollY > 150) {
-        setIsHidden(true);
-      }
+        if (isMobileMenuOpenRef.current) {
+          setIsHidden(false);
+          return;
+        }
 
-      lastScrollY.current = Math.max(0, currentScrollY);
+        if (currentScrollY <= 60 || currentScrollY < lastScrollY.current) {
+          setIsHidden(false);
+        } else if (currentScrollY > lastScrollY.current && currentScrollY > 150) {
+          setIsHidden(true);
+        }
+
+        lastScrollY.current = Math.max(0, currentScrollY);
+      });
     };
 
-    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, [isMobileMenuOpen]);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      if (frameId) {
+        window.cancelAnimationFrame(frameId);
+      }
+      if (observer) {
+        observer.disconnect();
+      }
+    };
+  }, []);
 
   useEffect(() => {
     if (!isMobileMenuOpen) return;
@@ -69,12 +108,12 @@ const Navigation = ({ blogPaths = [], resourcePaths = [] }: NavigationProps) => 
     if (pathname) {
       setIsMobileMenuOpen(false);
       setIsHidden(false);
-      setIsScrolled(window.scrollY > 24);
+      lastScrollY.current = 0;
     }
   }, [pathname]);
 
   const blogRouteSet = useMemo(() => {
-    return new Set([...STATIC_BLOG_ROUTES, ...blogPaths]);
+    return new Set(['/blog', ...blogPaths]);
   }, [blogPaths]);
 
   const resourceRouteSet = useMemo(() => {
@@ -90,6 +129,7 @@ const Navigation = ({ blogPaths = [], resourcePaths = [] }: NavigationProps) => 
 
   return (
     <>
+      <div ref={sentinelRef} className="nav-scroll-sentinel" aria-hidden="true" />
       <header
         className={`app-header ${isHome ? 'is-home' : ''} ${isScrolled ? 'is-scrolled' : ''} ${isHidden ? 'hidden' : ''}`}
       >

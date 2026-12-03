@@ -1,5 +1,3 @@
-import { sits_completed } from './types';
-
 export const CURRENT_YEAR = new Date().getFullYear();
 
 export const NAV_ITEMS = [
@@ -9,14 +7,6 @@ export const NAV_ITEMS = [
   { label: 'Resources', href: '/resources' },
   { label: 'About', href: '/about' },
 ];
-
-export const SITE_STATS = {
-  statesCount: '28',
-  countriesCount: '42',
-  sitsCompleted: String(sits_completed),
-  clientRating: '5.0',
-  satisfactionRate: '100%',
-};
 
 export const SITE_CONFIG = {
   name: 'Sitter Journey',
@@ -54,18 +44,6 @@ export const SITE_COPY = {
     subtitle: 'House sitting tips, checklists, stories, and lessons from my own experience.',
     seoTitle: 'Blog: House Sitting Tips & Stories | Sitter Journey',
     schemaName: 'Blog: House Sitting Tips & Stories',
-  },
-  sittersGuides: {
-    title: 'House Sitting Guides for Sitters | Sitter Journey',
-    description:
-      'House sitting tips, real numbers, and honest lessons from my own experience: getting your first sit without reviews, winning competitive sits, and budget math.',
-    schemaDescription:
-      'House sitting tips, real numbers, and honest lessons from my own experience.',
-  },
-  homeownersGuides: {
-    title: 'Guides for Homeowners & Pet Parents | Sitter Journey',
-    description:
-      'Checklists, questions to ask, and advice for homeowners welcoming a house sitter, shared from my perspective as a sitter.',
   },
   faq: {
     eyebrow: 'FAQ',

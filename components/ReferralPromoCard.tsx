@@ -12,7 +12,7 @@ export default function ReferralPromoCard({
   return (
     <section className="sidebar-card sidebar-callout-card" aria-label={ariaLabel}>
       <span className="sidebar-callout-badge">{badge}</span>
-      <h3 className="sidebar-callout-title">{title}</h3>
+      <h2 className="sidebar-callout-title">{title}</h2>
       <p className="sidebar-callout-desc">{description}</p>
       <a
         href={link}

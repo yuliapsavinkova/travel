@@ -40,7 +40,7 @@ export default function DevArticleStylesPage() {
 
       <p>
         Standard body paragraphs use 18px DM Sans with comfortable 1.8 line-height and{' '}
-        <Link href="/sitters-guides">inline editorial links</Link> underlined in the brand ocean
+        <Link href="/blog?track=sitters">inline editorial links</Link> underlined in the brand ocean
         accent. Use this page as a visual check whenever creating or updating articles.
       </p>
 
@@ -379,7 +379,7 @@ export default function DevArticleStylesPage() {
     <CommonDetail
       image="/yulia-with-dog.jpg"
       topic="Dev Styleguide"
-      topicHref="/sitters-guides"
+      topicHref="/blog?track=sitters"
       title="Article Layout & CSS Master"
       subtitle="Development-only showcase of all standardized article blocks, tables, and callout variants."
       date="December 1, 2026"

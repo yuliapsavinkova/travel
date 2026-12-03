@@ -6,6 +6,7 @@ import {
   estimateReadingTime,
   toAbsoluteUrl,
   toIsoDate,
+  toMetadataTitle,
 } from '../utils/content';
 import { getRelatedArticlesFor } from '../utils/related';
 import ArticleSidebar from './ArticleSidebar';
@@ -20,7 +21,7 @@ export function getResourceMetadata(item: ResourceItem): Metadata {
   const absoluteImageUrl = item.imageUrl ? toAbsoluteUrl(item.imageUrl) : undefined;
 
   return {
-    title: item.seoTitle || `${item.name} | Sitter Journey Resources`,
+    title: toMetadataTitle(item.seoTitle || `${item.name} | Sitter Journey Resources`),
     description: item.seoDescription || item.description,
     keywords: item.seoKeywords || [],
     alternates: {
@@ -34,7 +35,7 @@ export function getResourceMetadata(item: ResourceItem): Metadata {
       publishedTime,
       modifiedTime,
       authors: ['Yulia'],
-      images: absoluteImageUrl ? [{ url: absoluteImageUrl }] : [],
+      images: absoluteImageUrl ? [{ url: absoluteImageUrl, alt: item.name }] : [],
     },
     twitter: {
       card: 'summary_large_image',

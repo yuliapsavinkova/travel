@@ -1,6 +1,7 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
+import { Suspense, useEffect, useMemo, useState } from 'react';
 import { SITE_COPY } from '../site-config';
 import { AUDIENCE_LABELS, type BlogPostSummary, type BlogTrack } from '../types';
 import { trackGuideTrackSwitch } from '../utils/analytics';
@@ -14,6 +15,19 @@ interface BlogArchiveProps {
   sitterPosts: BlogPostSummary[];
   homeownerPosts: BlogPostSummary[];
   initialFilter?: BlogArchiveFilter;
+}
+
+function BlogTrackSync({ onSync }: { onSync: (nextFilter: BlogArchiveFilter) => void }) {
+  const searchParams = useSearchParams();
+  const track = searchParams.get('track');
+
+  useEffect(() => {
+    const nextFilter: BlogArchiveFilter =
+      track === 'sitters' || track === 'homeowners' ? track : 'all';
+    onSync(nextFilter);
+  }, [track, onSync]);
+
+  return null;
 }
 
 function interleavePosts(
@@ -69,10 +83,18 @@ export default function BlogArchive({
       trackGuideTrackSwitch({ section: 'guides', track: nextFilter });
     }
     setActiveFilter(nextFilter);
+    if (window.location.pathname === '/blog') {
+      const nextUrl =
+        nextFilter === 'all' ? '/blog' : `/blog?track=${encodeURIComponent(nextFilter)}`;
+      window.history.replaceState(null, '', nextUrl);
+    }
   };
 
   return (
     <>
+      <Suspense fallback={null}>
+        <BlogTrackSync onSync={setActiveFilter} />
+      </Suspense>
       <header className="text-center blog-archive-header">
         <span className="sub-header">{SITE_COPY.blog.eyebrow}</span>
         <h1 className="display-title display-title-md">{SITE_COPY.blog.heading}</h1>
@@ -106,6 +128,7 @@ export default function BlogArchive({
                 key={post.id}
                 image={post.imageUrl}
                 badge={AUDIENCE_LABELS[track]}
+                headingLevel="h2"
                 metadata={[
                   {
                     icon: <CalendarIcon size={12} />,

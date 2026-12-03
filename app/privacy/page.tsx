@@ -4,7 +4,7 @@ import ContentRenderer from '../../components/ContentRenderer';
 import { privacyMeta, privacyPolicyContent } from '../../data/privacy-policy';
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy | Sitter Journey',
+  title: 'Privacy Policy',
   description: 'Learn how Sitter Journey protects your personal information.',
   alternates: {
     canonical: 'https://sitterjourney.com/privacy',

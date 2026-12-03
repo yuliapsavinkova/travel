@@ -30,20 +30,31 @@ export default function MobileReferralBar({
 
   useEffect(() => {
     const mediaQuery = window.matchMedia('(max-width: 1024px)');
-    const checkVisibility = () => {
+    let frameId = 0;
+
+    const scheduleVisibilityCheck = () => {
       if (!mediaQuery.matches) {
         setIsVisible(false);
         return;
       }
 
-      const scrollY = window.scrollY || document.documentElement.scrollTop;
-      const windowHeight = window.innerHeight;
-      const documentHeight = document.documentElement.scrollHeight;
+      if (frameId) return;
+      frameId = window.requestAnimationFrame(() => {
+        frameId = 0;
+        if (!mediaQuery.matches) {
+          setIsVisible(false);
+          return;
+        }
+        setIsVisible(window.scrollY > showAfterScroll);
+      });
+    };
 
-      setIsVisible(scrollY > showAfterScroll);
-
-      const distanceFromBottom = documentHeight - (scrollY + windowHeight);
-      setIsNearFooter(distanceFromBottom < 140);
+    const handleMediaChange = () => {
+      if (!mediaQuery.matches) {
+        setIsVisible(false);
+      } else {
+        scheduleVisibilityCheck();
+      }
     };
 
     const footerEl = document.getElementById('site-footer');
@@ -57,22 +68,22 @@ export default function MobileReferralBar({
             setIsNearFooter(entry.isIntersecting);
           }
         },
-        { rootMargin: '40px 0px 0px 0px', threshold: 0 }
+        { rootMargin: '140px 0px 0px 0px', threshold: 0 }
       );
       observer.observe(footerEl);
     }
 
-    window.addEventListener('scroll', checkVisibility, { passive: true });
-    window.addEventListener('resize', checkVisibility, { passive: true });
-    mediaQuery.addEventListener('change', checkVisibility);
-    checkVisibility();
+    window.addEventListener('scroll', scheduleVisibilityCheck, { passive: true });
+    mediaQuery.addEventListener('change', handleMediaChange);
 
     return () => {
-      window.removeEventListener('scroll', checkVisibility);
-      window.removeEventListener('resize', checkVisibility);
-      mediaQuery.removeEventListener('change', checkVisibility);
-      if (observer && footerEl) {
-        observer.unobserve(footerEl);
+      window.removeEventListener('scroll', scheduleVisibilityCheck);
+      mediaQuery.removeEventListener('change', handleMediaChange);
+      if (frameId) {
+        window.cancelAnimationFrame(frameId);
+      }
+      if (observer) {
+        observer.disconnect();
       }
     };
   }, [showAfterScroll]);

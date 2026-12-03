@@ -14,6 +14,7 @@ interface CommonCardProps {
   slug?: string;
   ctaLink?: string;
   ctaLabel?: string;
+  headingLevel?: 'h2' | 'h3';
 }
 
 const CommonCard: React.FC<CommonCardProps> = ({
@@ -27,7 +28,9 @@ const CommonCard: React.FC<CommonCardProps> = ({
   slug,
   ctaLink,
   ctaLabel,
+  headingLevel = 'h3',
 }) => {
+  const HeadingTag = headingLevel;
   const internalPath = slug ? (slug.startsWith('/') ? slug : `/${slug}`) : '';
   const label = actionLabel || 'Explore';
 
@@ -62,7 +65,7 @@ const CommonCard: React.FC<CommonCardProps> = ({
             </div>
           )}
 
-          <h3 className="serif-italic card-title">{title}</h3>
+          <HeadingTag className="serif-italic card-title">{title}</HeadingTag>
           <p className="card-description">{description}</p>
 
           {ctaLink && (

@@ -9,6 +9,7 @@ import {
   getTrackPath,
   toAbsoluteUrl,
   toIsoDate,
+  toMetadataTitle,
 } from '../utils/content';
 import { getRelatedArticlesFor } from '../utils/related';
 import ArticleSidebar from './ArticleSidebar';
@@ -23,7 +24,7 @@ export function getBlogPostMetadata(post: BlogPost): Metadata {
   const absoluteImageUrl = toAbsoluteUrl(post.imageUrl);
 
   return {
-    title: post.seoTitle || `${post.title} | Sitter Journey`,
+    title: toMetadataTitle(post.seoTitle || post.title),
     description: post.seoDescription || post.excerpt,
     keywords: post.seoKeywords || [],
     alternates: {
@@ -40,8 +41,6 @@ export function getBlogPostMetadata(post: BlogPost): Metadata {
       images: [
         {
           url: absoluteImageUrl,
-          width: 1200,
-          height: 630,
           alt: post.title,
         },
       ],
@@ -73,7 +72,8 @@ export default function BlogPostDetail({ post }: { post: BlogPost }) {
       '@id': `${postUrl}#article`,
       isPartOf: {
         '@type': 'CollectionPage',
-        '@id': trackUrl,
+        '@id': 'https://sitterjourney.com/blog#collection',
+        url: trackUrl,
         name: `${trackLabel} | Sitter Journey`,
       },
       headline: post.title,

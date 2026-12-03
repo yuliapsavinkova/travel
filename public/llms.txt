@@ -13,8 +13,9 @@ Sitter Journey shares real-world guides, financial breakdowns, strategy blueprin
 
 ## Core Pages
 - [Home](https://sitterjourney.com/): Introduction to full-time house sitting, travel philosophy, stats, and verified discounts.
-- [Guides for Sitters](https://sitterjourney.com/sitters-guides): Dedicated reading track for aspiring and full-time house sitters.
-- [Guides for Homeowners](https://sitterjourney.com/homeowners-guides): Dedicated reading track for homeowners and pet parents hiring or hosting sitters.
+- [Blog (All Guides)](https://sitterjourney.com/blog): Complete archive of house sitting guides for sitters and homeowners.
+- [Blog — For Sitters](https://sitterjourney.com/blog?track=sitters): Filtered reading track for aspiring and full-time house sitters.
+- [Blog — For Homeowners](https://sitterjourney.com/blog?track=homeowners): Filtered reading track for homeowners and pet parents hosting sitters.
 - [Resources](https://sitterjourney.com/resources): Essential tools, nomad phone plans, and pet care platforms.
 - [FAQ](https://sitterjourney.com/faq): Comprehensive answers to common questions about house sitting logistics, trust, safety, and budgeting.
 - [About](https://sitterjourney.com/about): Yulia's story, background, housesitting philosophy, and service links.

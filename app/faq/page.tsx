@@ -2,10 +2,10 @@ import type { Metadata } from 'next';
 import FAQArchive from '../../components/FAQArchive';
 import { HOMEOWNER_FAQS, MASTER_FAQS, SITTER_FAQS } from '../../data/faqs';
 import { SITE_COPY } from '../../site-config';
-import { DEFAULT_OG_IMAGE } from '../../utils/content';
+import { DEFAULT_OG_IMAGE, toMetadataTitle } from '../../utils/content';
 
 export const metadata: Metadata = {
-  title: SITE_COPY.faq.seoTitle,
+  title: toMetadataTitle(SITE_COPY.faq.seoTitle),
   description: SITE_COPY.faq.description,
   alternates: {
     canonical: 'https://sitterjourney.com/faq',
