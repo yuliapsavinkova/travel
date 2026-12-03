@@ -11,16 +11,16 @@ import { INVITE_BADGE } from '../types';
 import { DEFAULT_OG_IMAGE, formatCardDate, toPostSummaries } from '../utils/content';
 
 export const metadata: Metadata = {
-  title: 'Sitter Journey | House Sitting & Slow Travel Across America',
+  title: 'Sitter Journey | House Sitting & Slow Travel Across the Globe',
   description:
-    'Follow my journey as a solo female traveler and house sitter. I share my insights from experience on traveling the USA, saving on accommodation, and caring for pets.',
+    'Follow my journey as a solo female traveler and house sitter. I share my insights from experience on traveling across the globe, saving on accommodation, and caring for pets.',
   alternates: {
     canonical: 'https://sitterjourney.com',
   },
   openGraph: {
-    title: 'Sitter Journey | House Sitting & Slow Travel Across America',
+    title: 'Sitter Journey | House Sitting & Slow Travel Across the Globe',
     description:
-      'Follow my journey as a solo female traveler and house sitter. I share my insights from experience on traveling the USA, saving on accommodation, and caring for pets.',
+      'Follow my journey as a solo female traveler and house sitter. I share my insights from experience on traveling across the globe, saving on accommodation, and caring for pets.',
     url: 'https://sitterjourney.com',
     type: 'website',
     images: [
@@ -34,9 +34,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Sitter Journey | House Sitting & Slow Travel Across America',
+    title: 'Sitter Journey | House Sitting & Slow Travel Across the Globe',
     description:
-      'Follow my journey as a solo female traveler and house sitter. I share my insights from experience on traveling the USA, saving on accommodation, and caring for pets.',
+      'Follow my journey as a solo female traveler and house sitter. I share my insights from experience on traveling across the globe, saving on accommodation, and caring for pets.',
     images: [DEFAULT_OG_IMAGE],
   },
 };
@@ -45,10 +45,10 @@ export default function HomePage() {
   const homeJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
-    name: 'Sitter Journey | Slow Travel & House Sitting Across The World',
+    name: 'Sitter Journey | House Sitting & Slow Travel Across the Globe',
     url: 'https://sitterjourney.com',
     description:
-      'Follow my journey as a solo female traveler and house sitter across America.',
+      'Follow my journey as a solo female traveler and house sitter across the globe.',
     breadcrumb: {
       '@type': 'BreadcrumbList',
       itemListElement: [

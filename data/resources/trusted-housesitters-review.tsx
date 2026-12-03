@@ -24,7 +24,7 @@ export const resource: ResourceItem = {
     'how-much-does-house-sitting-save',
   ],
   seoTitle: `TrustedHousesitters Review & ${REFERRALS.THS.ratePercent} Invite Discount | Sitter Journey`,
-  seoDescription: `How I use TrustedHousesitters to travel full-time across the US, what makes the review system work, real savings, and a verified ${REFERRALS.THS.ratePercent} first-year invite discount.`,
+  seoDescription: `How I use TrustedHousesitters to travel full-time across the globe, what makes the review system work, real savings, and a verified ${REFERRALS.THS.ratePercent} first-year invite discount.`,
   seoKeywords: [
     'trustedhousesitters review',
     'trustedhousesitters discount code',

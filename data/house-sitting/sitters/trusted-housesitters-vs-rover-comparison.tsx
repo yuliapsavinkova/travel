@@ -98,8 +98,8 @@ export const post: BlogPost = {
       <p>Rover is work. Sometimes good work, sometimes not.</p>
 
       <ArticleImage
-        src="https://images.unsplash.com/photo-1544568100-847a948585b9?auto=format&fit=crop&q=80&w=1200"
-        alt="Solo female sitting with a dog in a home setting"
+        src="https://images.unsplash.com/photo-1720749407529-d812eb277413?auto=format&fit=crop&q=80&w=1200"
+        alt="Dog relaxing comfortably on a living room sofa in a home setting"
         caption="Rover is a professional pet care gig; TrustedHousesitters is a lifestyle choice based on mutual exchange."
         aspectRatio="3/2"
       />

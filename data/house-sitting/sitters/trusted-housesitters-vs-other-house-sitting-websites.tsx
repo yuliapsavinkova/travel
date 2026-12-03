@@ -110,8 +110,8 @@ export const post: BlogPost = {
       </p>
 
       <ArticleImage
-        src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&q=80&w=1200"
-        alt="Solo female traveler planning a trip"
+        src="https://images.unsplash.com/photo-1488628278511-2177a435414d?auto=format&fit=crop&q=80&w=1200"
+        alt="Open travel atlas, brass compass, and camera on a wooden table for trip planning"
         caption="Choosing the right platform depends on where you want to travel and how often."
         aspectRatio="3/2"
       />

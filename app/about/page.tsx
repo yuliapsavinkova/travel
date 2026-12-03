@@ -10,14 +10,14 @@ import { DEFAULT_OG_IMAGE } from '../../utils/content';
 export const metadata: Metadata = {
   title: 'About Yulia: Full-Time Housesitter & Traveler | Sitter Journey',
   description:
-    'Learn more about my journey as a solo female housesitter and how I travel intentionally and across the United States.',
+    'Learn more about my journey as a solo female housesitter and how I travel intentionally across the globe.',
   alternates: {
     canonical: 'https://sitterjourney.com/about',
   },
   openGraph: {
     title: 'About Yulia: Full-Time Housesitter & Traveler',
     description:
-      'Learn more about my journey as a solo female housesitter and how I travel intentionally and across the United States.',
+      'Learn more about my journey as a solo female housesitter and how I travel intentionally across the globe.',
     url: 'https://sitterjourney.com/about',
     type: 'profile',
     images: [
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'About Yulia: Full-Time Housesitter & Traveler',
     description:
-      'Learn more about my journey as a solo female housesitter and how I travel intentionally and across the United States.',
+      'Learn more about my journey as a solo female housesitter and how I travel intentionally across the globe.',
     images: [DEFAULT_OG_IMAGE],
   },
 };
@@ -48,7 +48,7 @@ export default function AboutPage() {
         url: 'https://sitterjourney.com/about',
         name: 'About Yulia | Sitter Journey',
         description:
-          'Learn more about my journey as a solo female housesitter and how I travel intentionally across the United States.',
+          'Learn more about my journey as a solo female housesitter and how I travel intentionally across the globe.',
         mainEntity: {
           '@type': 'Person',
           '@id': 'https://sitterjourney.com/#author',
