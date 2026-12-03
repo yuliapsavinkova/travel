@@ -27,7 +27,7 @@ export const post: BlogPost = {
     'how-much-does-house-sitting-save',
     'trusted-housesitters-vs-other-house-sitting-websites',
   ],
-  seoTitle: 'Which TrustedHousesitters Sitter Membership Should You Choose? | My Insights',
+  seoTitle: 'Which TrustedHousesitters Sitter Membership to Choose?',
   seoDescription:
     'Compare Basic, Standard, and Premium sitter tiers. Understand what each level offers and which one fits your travel frequency and risk tolerance.',
   seoKeywords: [

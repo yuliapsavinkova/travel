@@ -102,7 +102,7 @@ export default function ArticleSidebar({
                 <div className="sidebar-related-thumb-wrap">
                   <Image
                     src={article.imageUrl}
-                    alt={article.title}
+                    alt=""
                     fill
                     sizes="72px"
                     className="sidebar-related-thumb"

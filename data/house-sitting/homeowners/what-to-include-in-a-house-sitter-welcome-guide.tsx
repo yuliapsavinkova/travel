@@ -31,9 +31,9 @@ export const post: BlogPost = {
     'questions-to-ask-before-hiring-a-house-sitter',
     'how-to-update-homeowners-while-house-sitting',
   ],
-  seoTitle: 'What to Include in a House Sitter Welcome Guide | Homeowner Checklist',
+  seoTitle: 'What to Include in a House Sitter Welcome Guide',
   seoDescription:
-    'A welcome guide checklist from a house sitter perspective: emergency vet details, pet routines, Wi-Fi and lock instructions, trash days, plant care, mail and your return details.',
+    'Welcome guide checklist for house sitters: emergency vet info, pet routines, Wi-Fi and locks, trash days, plant care, mail, and return details.',
   seoKeywords: [
     'house sitter welcome guide',
     'what to include in a house sitter welcome guide',

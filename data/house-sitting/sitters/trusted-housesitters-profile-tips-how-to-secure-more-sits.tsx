@@ -27,7 +27,7 @@ export const post: BlogPost = {
     'why-trusted-housesitters-applications-get-rejected',
     'how-to-update-homeowners-while-house-sitting',
   ],
-  seoTitle: 'TrustedHousesitters Profile Tips | How to Build a 5-Star Profile',
+  seoTitle: 'How to Build a 5-Star TrustedHousesitters Profile',
   seoDescription:
     'My insights on building a TrustedHousesitters profile that earns trust, including the 3:2 photo aspect ratio and practical bio examples.',
   seoKeywords: [

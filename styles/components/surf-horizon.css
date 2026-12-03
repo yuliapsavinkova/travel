@@ -62,13 +62,38 @@
   z-index: 0;
 }
 
-@media (min-width: 960px) {
+@media (min-width: 961px) {
+  .surf-horizon {
+    --surf-fade-outer: max(0px, calc(50% - 760px));
+    --surf-fade-inner: calc(50% - 400px);
+    --surf-horizon-mask: linear-gradient(
+      to right,
+      transparent 0%,
+      transparent var(--surf-fade-outer),
+      rgb(0 0 0 / 0.25) calc(var(--surf-fade-outer) * 0.65 + var(--surf-fade-inner) * 0.35),
+      rgb(0 0 0 / 0.68) calc(var(--surf-fade-outer) * 0.3 + var(--surf-fade-inner) * 0.7),
+      #000 var(--surf-fade-inner),
+      #000 calc(100% - var(--surf-fade-inner)),
+      rgb(0 0 0 / 0.68) calc(100% - var(--surf-fade-outer) * 0.3 - var(--surf-fade-inner) * 0.7),
+      rgb(0 0 0 / 0.25) calc(100% - var(--surf-fade-outer) * 0.65 - var(--surf-fade-inner) * 0.35),
+      transparent calc(100% - var(--surf-fade-outer)),
+      transparent 100%
+    );
+
+    -webkit-mask-image: var(--surf-horizon-mask);
+    mask-image: var(--surf-horizon-mask);
+  }
+
   .surf-stage-bounds {
     --surf-edge-mask: linear-gradient(
       to right,
       transparent 0%,
-      #000 18%,
-      #000 82%,
+      rgb(0 0 0 / 0.18) 6%,
+      rgb(0 0 0 / 0.58) 13%,
+      #000 22%,
+      #000 78%,
+      rgb(0 0 0 / 0.58) 87%,
+      rgb(0 0 0 / 0.18) 94%,
       transparent 100%
     );
 

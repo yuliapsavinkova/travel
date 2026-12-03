@@ -108,6 +108,7 @@ export default function FAQArchive({
                 key={option.id}
                 type="button"
                 aria-pressed={isActive}
+                aria-controls="faq-archive"
                 className={`blog-filter-chip ${isActive ? 'active' : ''}`}
                 onClick={() => handleSelectFilter(option.id)}
               >
@@ -120,6 +121,15 @@ export default function FAQArchive({
       </header>
 
       <div className="blog-archive-section" id="faq-archive">
+        <p className="sr-only" aria-live="polite">
+          Showing{' '}
+          {activeFilter === 'sitters'
+            ? sitterFaqs.length
+            : activeFilter === 'homeowners'
+              ? homeownerFaqs.length
+              : totalCount}{' '}
+          questions
+        </p>
         <div className="faq-archive-panel">
           {activeFilter === 'all' ? (
             <div className="faq-grouped-sections">

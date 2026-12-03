@@ -2,7 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import React, { type ReactNode } from 'react';
 import type { FAQItem, NavLink } from '../types';
-import { formatArticleDate } from '../utils/content';
+import { formatArticleDate, toIsoDate } from '../utils/content';
 import FAQSection from './FAQSection';
 import { CalendarIcon, ClockIcon } from './Icons';
 
@@ -16,6 +16,7 @@ interface CommonDetailProps {
   updatedDate?: string;
   readingTime?: string;
   isAffiliate?: boolean;
+  asArticle?: boolean;
   children?: ReactNode;
   sidebar?: ReactNode;
   prevLink?: NavLink;
@@ -33,6 +34,7 @@ const CommonDetail = ({
   updatedDate,
   readingTime,
   isAffiliate = false,
+  asArticle = false,
   children,
   sidebar,
   prevLink,
@@ -40,6 +42,9 @@ const CommonDetail = ({
   faqs,
 }: CommonDetailProps) => {
   const hasDate = Boolean(date || updatedDate);
+  const isoDate = toIsoDate(updatedDate || date);
+  const formattedDate = formatArticleDate(date, updatedDate);
+  const ContentWrapper = asArticle ? 'article' : 'div';
   const articleHeaderContent = (
     <>
       {topic &&
@@ -56,7 +61,8 @@ const CommonDetail = ({
         <div className="detail-date-wrapper">
           {hasDate && (
             <span className="detail-date-label">
-              <CalendarIcon size={12} /> {formatArticleDate(date, updatedDate)}
+              <CalendarIcon size={12} />{' '}
+              {isoDate ? <time dateTime={isoDate}>{formattedDate}</time> : formattedDate}
             </span>
           )}
           {hasDate && readingTime && (
@@ -112,7 +118,7 @@ const CommonDetail = ({
 
       <div className="detail-layout-container">
         <div className={`detail-layout ${sidebar ? 'with-sidebar' : ''}`}>
-          <div className="prose-content">
+          <ContentWrapper className="prose-content">
             {sidebar && <header className="detail-article-header">{articleHeaderContent}</header>}
 
             {image && (
@@ -170,7 +176,7 @@ const CommonDetail = ({
                 )}
               </nav>
             )}
-          </div>
+          </ContentWrapper>
 
           {sidebar && (
             <aside className="detail-sidebar" aria-label="Author and related guides sidebar">

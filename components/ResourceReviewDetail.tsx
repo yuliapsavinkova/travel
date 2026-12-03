@@ -3,6 +3,7 @@ import { getFaqsByIds } from '../data/faqs';
 import { INVITE_BADGE, type ResourceItem } from '../types';
 import {
   PUBLISHER_LOGO_URL,
+  countWords,
   estimateReadingTime,
   toAbsoluteUrl,
   toIsoDate,
@@ -55,16 +56,20 @@ export default function ResourceReviewDetail({ item }: { item: ResourceItem }) {
   const imageFormatted = toAbsoluteUrl(item.imageUrl);
   const publishedIso = toIsoDate(item.date) || item.date;
   const modifiedIso = toIsoDate(item.updatedDate) || item.updatedDate || publishedIso;
+  const wordCount = countWords(item.body);
 
   const graphEntities: Record<string, unknown>[] = [
     {
       '@type': 'Article',
       '@id': `${resourceUrl}#article`,
+      url: resourceUrl,
+      inLanguage: 'en-US',
       headline: item.seoTitle || item.name,
       description: item.seoDescription || item.description,
       image: imageFormatted,
       datePublished: publishedIso,
       dateModified: modifiedIso,
+      ...(wordCount > 0 ? { wordCount } : {}),
       mainEntityOfPage: resourceUrl,
       articleSection: 'Resources',
       keywords: item.seoKeywords?.join(', '),
@@ -83,6 +88,7 @@ export default function ResourceReviewDetail({ item }: { item: ResourceItem }) {
         '@type': 'Organization',
         '@id': 'https://sitterjourney.com/#organization',
         name: 'Sitter Journey',
+        url: 'https://sitterjourney.com',
         logo: PUBLISHER_LOGO_URL,
       },
     },
@@ -150,6 +156,7 @@ export default function ResourceReviewDetail({ item }: { item: ResourceItem }) {
         updatedDate={item.updatedDate}
         readingTime={estimateReadingTime(item.body)}
         isAffiliate={true}
+        asArticle
         faqs={faqs}
         sidebar={
           <ArticleSidebar

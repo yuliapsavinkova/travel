@@ -30,7 +30,7 @@ export const post: BlogPost = {
     'how-to-handle-issues-or-quiet-days',
   ],
 
-  seoTitle: 'How to Update Homeowners While House Sitting | Sitter Communication Strategy',
+  seoTitle: 'How to Update Homeowners While House Sitting',
   seoDescription:
     'My insights on updating homeowners during a house sit, including how often I message, what photos I send, and how I handle unexpected issues.',
   seoKeywords: [

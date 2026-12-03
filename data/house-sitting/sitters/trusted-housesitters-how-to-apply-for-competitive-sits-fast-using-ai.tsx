@@ -23,12 +23,8 @@ export const post: BlogPost = {
     'why-trusted-housesitters-applications-get-rejected',
     'trusted-housesitters-profile-tips-how-to-secure-more-sits',
   ],
-  faqIds: [
-    'ths-worth-competition',
-    'ai-application-not-generic',
-    'when-not-to-use-speed-mode',
-  ],
-  seoTitle: 'How to Apply for Competitive TrustedHousesitters Sits Fast: AI Strategy & Templates',
+  faqIds: ['ths-worth-competition', 'ai-application-not-generic', 'when-not-to-use-speed-mode'],
+  seoTitle: 'How to Apply for TrustedHousesitters Sits Fast Using AI',
   seoDescription:
     'How I use a reusable template and AI to apply quickly on TrustedHousesitters without sounding generic.',
   seoKeywords: [

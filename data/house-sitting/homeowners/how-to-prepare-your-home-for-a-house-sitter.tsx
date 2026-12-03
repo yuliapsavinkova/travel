@@ -33,9 +33,9 @@ export const post: BlogPost = {
     'questions-to-ask-before-hiring-a-house-sitter',
     'trusted-housesitters-exchange-vs-professional-house-sitting',
   ],
-  seoTitle: 'How to Prepare Your Home for a House Sitter | Insights from a Sitter',
+  seoTitle: 'How to Prepare Your Home for a House Sitter',
   seoDescription:
-    'A prioritized checklist for homeowners preparing for a house sitter: camera disclosure, keys and access, sitter spaces, repairs, clean rooms, pet supplies and house quirks.',
+    'A home prep checklist for house sitters: camera disclosure, keys and access, sitter space, quick repairs, clean rooms, pet supplies, and house quirks.',
   seoKeywords: [
     'how to prepare your home for a house sitter',
     'house sitter preparation checklist',

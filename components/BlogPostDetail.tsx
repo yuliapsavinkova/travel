@@ -3,6 +3,7 @@ import { getFaqsByIds } from '../data/faqs';
 import { type BlogPost, INVITE_BADGE, REFERRALS, TRACK_PROMOS } from '../types';
 import {
   PUBLISHER_LOGO_URL,
+  countWords,
   estimateReadingTime,
   getPostTrack,
   getTrackLabel,
@@ -65,22 +66,26 @@ export default function BlogPostDetail({ post }: { post: BlogPost }) {
   const trackUrl = `https://sitterjourney.com${trackPath}`;
   const publishedIso = toIsoDate(post.date) || post.date;
   const modifiedIso = toIsoDate(post.updatedDate) || post.updatedDate || publishedIso;
+  const wordCount = countWords(post.body);
 
   const graphEntities: Record<string, unknown>[] = [
     {
       '@type': 'BlogPosting',
       '@id': `${postUrl}#article`,
+      url: postUrl,
+      inLanguage: 'en-US',
       isPartOf: {
         '@type': 'CollectionPage',
         '@id': 'https://sitterjourney.com/blog#collection',
-        url: trackUrl,
-        name: `${trackLabel} | Sitter Journey`,
+        url: 'https://sitterjourney.com/blog',
+        name: 'Blog: House Sitting Tips & Stories',
       },
       headline: post.title,
       description: post.seoDescription || post.excerpt,
       image: toAbsoluteUrl(post.imageUrl),
       datePublished: publishedIso,
       dateModified: modifiedIso,
+      ...(wordCount > 0 ? { wordCount } : {}),
       mainEntityOfPage: postUrl,
       articleSection: trackLabel,
       keywords: post.seoKeywords?.join(', '),
@@ -94,6 +99,7 @@ export default function BlogPostDetail({ post }: { post: BlogPost }) {
         '@type': 'Organization',
         '@id': 'https://sitterjourney.com/#organization',
         name: 'Sitter Journey',
+        url: 'https://sitterjourney.com',
         logo: PUBLISHER_LOGO_URL,
       },
     },
@@ -158,6 +164,7 @@ export default function BlogPostDetail({ post }: { post: BlogPost }) {
         updatedDate={post.updatedDate}
         readingTime={estimateReadingTime(post.body)}
         isAffiliate={post.isAffiliate ?? true}
+        asArticle
         faqs={faqs}
         sidebar={
           <ArticleSidebar promos={TRACK_PROMOS[track]} relatedArticles={relatedArticles} />

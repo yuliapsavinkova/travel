@@ -26,7 +26,7 @@ export const post: BlogPost = {
     'how-to-get-your-first-house-sit-no-reviews',
   ],
   faqIds: ['ths-heart-favorite-listings', 'ths-how-many-alerts', 'ths-filter-criteria'],
-  seoTitle: 'TrustedHousesitters Alert Strategy | Real Sitter Examples',
+  seoTitle: 'TrustedHousesitters Alert & Filter Strategy Examples',
   seoDescription:
     'Real examples of how I set up my TrustedHousesitters alerts and filters to catch the sits that fit my schedule.',
   seoKeywords: [

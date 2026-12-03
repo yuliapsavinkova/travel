@@ -5,6 +5,8 @@ import ResourceReviewDetail, { getResourceMetadata } from '../../components/Reso
 import { BLOG_POSTS } from '../../data/house-sitting/house-sitting';
 import { ALL_RESOURCES } from '../../data/resources/resources';
 
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   return [...BLOG_POSTS, ...ALL_RESOURCES].map((entry) => ({
     slug: entry.slug,

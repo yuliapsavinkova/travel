@@ -183,10 +183,15 @@ function extractTextFromNode(node: unknown): string {
   return '';
 }
 
-export const estimateReadingTime = (body: unknown, wordsPerMinute = 210): string => {
+export const countWords = (body: unknown): number => {
   const text = extractTextFromNode(body).trim();
-  if (!text) return '1 min read';
-  const wordCount = text.split(/\s+/).filter(Boolean).length;
+  if (!text) return 0;
+  return text.split(/\s+/).filter(Boolean).length;
+};
+
+export const estimateReadingTime = (body: unknown, wordsPerMinute = 210): string => {
+  const wordCount = countWords(body);
+  if (!wordCount) return '1 min read';
   const minutes = Math.max(1, Math.ceil(wordCount / wordsPerMinute));
   return `${minutes} min read`;
 };

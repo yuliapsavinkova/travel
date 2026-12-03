@@ -73,6 +73,8 @@ export default function MobileReferralBar({
       observer.observe(footerEl);
     }
 
+    scheduleVisibilityCheck();
+
     window.addEventListener('scroll', scheduleVisibilityCheck, { passive: true });
     mediaQuery.addEventListener('change', handleMediaChange);
 

@@ -108,6 +108,7 @@ export default function BlogArchive({
                 key={option.id}
                 type="button"
                 aria-pressed={isActive}
+                aria-controls="archive"
                 className={`blog-filter-chip ${isActive ? 'active' : ''}`}
                 onClick={() => handleSelectFilter(option.id)}
               >
@@ -120,6 +121,9 @@ export default function BlogArchive({
       </header>
 
       <div className="blog-archive-section" id="archive">
+        <p className="sr-only" aria-live="polite">
+          Showing {visiblePosts.length} {visiblePosts.length === 1 ? 'guide' : 'guides'}
+        </p>
         <div className="grid-standard">
           {visiblePosts.map((post) => {
             const track = getPostTrack(post);

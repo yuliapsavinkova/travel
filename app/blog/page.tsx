@@ -46,10 +46,12 @@ export default function BlogPage() {
         '@type': 'CollectionPage',
         '@id': 'https://sitterjourney.com/blog#collection',
         url: 'https://sitterjourney.com/blog',
+        inLanguage: 'en-US',
         name: SITE_COPY.blog.schemaName,
         description: SITE_COPY.blog.subtitle,
         mainEntity: {
           '@type': 'ItemList',
+          numberOfItems: BLOG_POSTS.length,
           itemListElement: BLOG_POSTS.map((post, idx) => ({
             '@type': 'ListItem',
             position: idx + 1,
