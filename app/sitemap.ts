@@ -61,6 +61,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       images: [escapeXmlUrl(`${SITE_URL}/yulia-miami-beach.jpg`)],
     },
     {
+      url: `${SITE_URL}/blog`,
+      lastModified: latestSiteDate,
+      changeFrequency: 'weekly',
+      priority: 0.95,
+    },
+    {
       url: `${SITE_URL}/sitters-guides`,
       lastModified: latestSitterDate,
       changeFrequency: 'weekly',

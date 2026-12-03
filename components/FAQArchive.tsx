@@ -2,145 +2,135 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { type BlogTrack, type FAQItem, TRACK_PROMOS } from '../types';
+import { SITE_COPY } from '../site-config';
+import { AUDIENCE_LABELS, type BlogTrack, type FAQItem, TRACK_PROMOS } from '../types';
 import { trackGuideTrackSwitch } from '../utils/analytics';
 import { ChevronDownIcon } from './Icons';
 import ReferralPromoCard from './ReferralPromoCard';
 
+export type FAQArchiveFilter = 'all' | BlogTrack;
+
 interface FAQArchiveProps {
   sitterFaqs: FAQItem[];
   homeownerFaqs: FAQItem[];
-  initialTrack?: BlogTrack;
+  initialFilter?: FAQArchiveFilter;
 }
 
-const TRACK_COPY: Record<
-  BlogTrack,
-  {
-    srHeading: string;
-    subtitle: string;
-  }
-> = {
-  sitters: {
-    srHeading: 'Common Questions for House Sitters',
-    subtitle: 'My insights on getting started, profile tips, memberships, and more.',
-  },
-  homeowners: {
-    srHeading: 'Common Questions for Homeowners',
-    subtitle:
-      'My insights on preparing your home, writing a welcome guide, vetting sitters, and comparing options.',
-  },
-};
+function FAQList({ items }: { items: FAQItem[] }) {
+  return (
+    <div className="faq-list">
+      {items.map((item) => (
+        <details key={item.id} className="faq-row">
+          <summary className="faq-question">
+            <span>{item.question}</span>
+            <ChevronDownIcon size={16} className="faq-chevron" aria-hidden="true" />
+          </summary>
+          <div className="faq-answer-wrap">
+            <p className="faq-answer">{item.answer}</p>
+            {item.link && (
+              <Link
+                href={item.link.href}
+                className="faq-action-link"
+                aria-label={`Read guide: ${item.link.label}`}
+              >
+                <span>{item.link.label}</span>
+                <span aria-hidden="true">&rarr;</span>
+              </Link>
+            )}
+          </div>
+        </details>
+      ))}
+    </div>
+  );
+}
 
 export default function FAQArchive({
   sitterFaqs,
   homeownerFaqs,
-  initialTrack = 'sitters',
+  initialFilter = 'all',
 }: FAQArchiveProps) {
-  const [activeTrack, setActiveTrack] = useState<BlogTrack>(initialTrack);
+  const [activeFilter, setActiveFilter] = useState<FAQArchiveFilter>(initialFilter);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const tab = params.get('tab');
     if (tab === 'homeowners' || tab === 'sitters') {
-      setActiveTrack(tab);
+      setActiveFilter(tab);
     }
   }, []);
 
-  const activeFaqs = activeTrack === 'sitters' ? sitterFaqs : homeownerFaqs;
+  const totalCount = sitterFaqs.length + homeownerFaqs.length;
 
-  const handleSelectTrack = (track: BlogTrack) => {
-    if (track === activeTrack) return;
-    trackGuideTrackSwitch({ section: 'faq', track });
-    setActiveTrack(track);
-    const nextUrl = track === 'homeowners' ? '/faq?tab=homeowners' : '/faq';
+  const filterOptions: Array<{ id: FAQArchiveFilter; label: string; count: number }> = [
+    { id: 'all', label: AUDIENCE_LABELS.all, count: totalCount },
+    { id: 'sitters', label: AUDIENCE_LABELS.sitters, count: sitterFaqs.length },
+    { id: 'homeowners', label: AUDIENCE_LABELS.homeowners, count: homeownerFaqs.length },
+  ];
+
+  const handleSelectFilter = (nextFilter: FAQArchiveFilter) => {
+    if (nextFilter === activeFilter) return;
+    if (nextFilter === 'sitters' || nextFilter === 'homeowners') {
+      trackGuideTrackSwitch({ section: 'faq', track: nextFilter });
+    }
+    setActiveFilter(nextFilter);
+    const nextUrl =
+      nextFilter === 'homeowners'
+        ? '/faq?tab=homeowners'
+        : nextFilter === 'sitters'
+          ? '/faq?tab=sitters'
+          : '/faq';
     window.history.replaceState(null, '', nextUrl);
   };
 
-  const activeCopy = TRACK_COPY[activeTrack];
-  const promos = TRACK_PROMOS[activeTrack];
+  const promos = activeFilter === 'sitters' ? TRACK_PROMOS.sitters : TRACK_PROMOS.homeowners;
 
   return (
     <>
       <header className="text-center blog-archive-header">
-        <span className="sub-header">Common Questions for</span>
-        <h1 className="sr-only">{activeCopy.srHeading}</h1>
+        <span className="sub-header">{SITE_COPY.faq.eyebrow}</span>
+        <h1 className="display-title display-title-md">{SITE_COPY.faq.heading}</h1>
+        <p className="hero-paragraph blog-archive-subtitle">{SITE_COPY.faq.subtitle}</p>
 
-        <div
-          className="blog-header-switcher"
-          role="tablist"
-          aria-label="Switch between House Sitters and Homeowners questions"
-        >
-          <button
-            type="button"
-            role="tab"
-            id="tab-faq-sitters"
-            aria-selected={activeTrack === 'sitters'}
-            aria-controls="faq-track-panel"
-            className={`blog-header-tab blog-header-tab-left ${activeTrack === 'sitters' ? 'active' : ''}`}
-            onClick={() => handleSelectTrack('sitters')}
-          >
-            <span className="blog-header-tab-text">House Sitters</span>
-            <span className="blog-header-tab-count">
-              {sitterFaqs.length} {sitterFaqs.length === 1 ? 'question' : 'questions'}
-            </span>
-          </button>
-
-          <span className="blog-header-divider" aria-hidden="true" />
-
-          <button
-            type="button"
-            role="tab"
-            id="tab-faq-homeowners"
-            aria-selected={activeTrack === 'homeowners'}
-            aria-controls="faq-track-panel"
-            className={`blog-header-tab blog-header-tab-right ${activeTrack === 'homeowners' ? 'active' : ''}`}
-            onClick={() => handleSelectTrack('homeowners')}
-          >
-            <span className="blog-header-tab-text">Homeowners</span>
-            <span className="blog-header-tab-count">
-              {homeownerFaqs.length} {homeownerFaqs.length === 1 ? 'question' : 'questions'}
-            </span>
-          </button>
+        <div className="blog-filter-bar" role="group" aria-label="Filter questions by audience">
+          {filterOptions.map((option) => {
+            const isActive = activeFilter === option.id;
+            return (
+              <button
+                key={option.id}
+                type="button"
+                aria-pressed={isActive}
+                className={`blog-filter-chip ${isActive ? 'active' : ''}`}
+                onClick={() => handleSelectFilter(option.id)}
+              >
+                <span>{option.label}</span>
+                <span className="blog-filter-count">{option.count}</span>
+              </button>
+            );
+          })}
         </div>
-
-        <p className="hero-paragraph home-section-intro blog-archive-subtitle">
-          {activeCopy.subtitle}
-        </p>
       </header>
 
       <div className="blog-archive-section" id="faq-archive">
         <div className="faq-archive-panel">
-          <div
-            id="faq-track-panel"
-            role="tabpanel"
-            aria-labelledby={activeTrack === 'sitters' ? 'tab-faq-sitters' : 'tab-faq-homeowners'}
-          >
-            <section className="prose-faq" aria-label={activeCopy.srHeading}>
-              <div className="faq-list">
-                {activeFaqs.map((item) => (
-                  <details key={item.id} className="faq-row">
-                    <summary className="faq-question">
-                      <span>{item.question}</span>
-                      <ChevronDownIcon size={16} className="faq-chevron" aria-hidden="true" />
-                    </summary>
-                    <div className="faq-answer-wrap">
-                      <p className="faq-answer">{item.answer}</p>
-                      {item.link && (
-                        <Link
-                          href={item.link.href}
-                          className="faq-action-link"
-                          aria-label={`Read guide: ${item.link.label}`}
-                        >
-                          <span>{item.link.label}</span>
-                          <span aria-hidden="true">&rarr;</span>
-                        </Link>
-                      )}
-                    </div>
-                  </details>
-                ))}
-              </div>
+          {activeFilter === 'all' ? (
+            <div className="faq-grouped-sections">
+              <section className="prose-faq" aria-label={`Common Questions ${AUDIENCE_LABELS.sitters}`}>
+                <h2 className="faq-group-title">{AUDIENCE_LABELS.sitters}</h2>
+                <FAQList items={sitterFaqs} />
+              </section>
+              <section className="prose-faq" aria-label={`Common Questions ${AUDIENCE_LABELS.homeowners}`}>
+                <h2 className="faq-group-title">{AUDIENCE_LABELS.homeowners}</h2>
+                <FAQList items={homeownerFaqs} />
+              </section>
+            </div>
+          ) : (
+            <section
+              className="prose-faq"
+              aria-label={`Common Questions ${AUDIENCE_LABELS[activeFilter]}`}
+            >
+              <FAQList items={activeFilter === 'homeowners' ? homeownerFaqs : sitterFaqs} />
             </section>
-          </div>
+          )}
 
           {promos.length > 1 ? (
             <div className="faq-promo-pair">

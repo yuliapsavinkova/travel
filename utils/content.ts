@@ -1,5 +1,11 @@
 import { isValidElement } from 'react';
-import type { BlogPost, BlogPostSummary, BlogTrack, RelatedArticleItem } from '../types';
+import {
+  AUDIENCE_LABELS,
+  type BlogPost,
+  type BlogPostSummary,
+  type BlogTrack,
+  type RelatedArticleItem,
+} from '../types';
 
 const SITE_URL = 'https://sitterjourney.com';
 
@@ -143,7 +149,7 @@ export const getTrackPath = (track: BlogTrack): string => {
 };
 
 export const getTrackLabel = (track: BlogTrack): string => {
-  return track === 'homeowners' ? 'Guide for Homeowners' : 'Guide for Sitters';
+  return AUDIENCE_LABELS[track];
 };
 
 export const sortPostsByOrder = <T extends Pick<BlogPost, 'sortOrder'>>(posts: T[]): T[] => {

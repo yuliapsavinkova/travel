@@ -1,19 +1,18 @@
 import type { Metadata } from 'next';
 import FAQArchive from '../../components/FAQArchive';
 import { HOMEOWNER_FAQS, MASTER_FAQS, SITTER_FAQS } from '../../data/faqs';
+import { SITE_COPY } from '../../site-config';
 import { DEFAULT_OG_IMAGE } from '../../utils/content';
 
 export const metadata: Metadata = {
-  title: 'Common Questions: House Sitting for Sitters & Homeowners | Sitter Journey',
-  description:
-    'Answers to common questions about house sitting for sitters and homeowners: landing your first stay, memberships, prepping your home, and vetting sitters.',
+  title: SITE_COPY.faq.seoTitle,
+  description: SITE_COPY.faq.description,
   alternates: {
     canonical: 'https://sitterjourney.com/faq',
   },
   openGraph: {
-    title: 'Common Questions: House Sitting for Sitters & Homeowners',
-    description:
-      'Answers to common questions about house sitting for sitters and homeowners: landing your first stay, memberships, prepping your home, and vetting sitters.',
+    title: SITE_COPY.faq.ogTitle,
+    description: SITE_COPY.faq.description,
     url: 'https://sitterjourney.com/faq',
     type: 'website',
     images: [
@@ -27,9 +26,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Common Questions: House Sitting for Sitters & Homeowners',
-    description:
-      'Answers to common questions about house sitting for sitters and homeowners: landing your first stay, memberships, prepping your home, and vetting sitters.',
+    title: SITE_COPY.faq.ogTitle,
+    description: SITE_COPY.faq.description,
     images: [DEFAULT_OG_IMAGE],
   },
 };
@@ -82,7 +80,7 @@ export default function FAQPage() {
         <FAQArchive
           sitterFaqs={SITTER_FAQS}
           homeownerFaqs={HOMEOWNER_FAQS}
-          initialTrack="sitters"
+          initialFilter="all"
         />
       </div>
     </>

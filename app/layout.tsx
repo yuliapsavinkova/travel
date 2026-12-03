@@ -7,7 +7,7 @@ import Footer from '../components/Footer';
 import Navigation from '../components/Navigation';
 import { BLOG_POSTS } from '../data/house-sitting/house-sitting';
 import { ALL_RESOURCES } from '../data/resources/resources';
-import { SITE_CONFIG } from '../site-config';
+import { SITE_CONFIG, SITE_COPY } from '../site-config';
 import { DEFAULT_OG_IMAGE, PUBLISHER_LOGO_URL } from '../utils/content';
 import '../styles.css';
 
@@ -58,11 +58,10 @@ const OG_IMAGE_URL = DEFAULT_OG_IMAGE;
 export const metadata: Metadata = {
   metadataBase: new URL('https://sitterjourney.com'),
   title: {
-    default: 'Sitter Journey | House Sitting & Full-Time Travel',
+    default: SITE_COPY.siteTitle,
     template: '%s | Sitter Journey',
   },
-  description:
-    'Real stories, budget math, and my insights from experience with house sitting, slow travel, and pet care by Yulia.',
+  description: SITE_COPY.siteDescription,
   manifest: '/site.webmanifest',
   icons: {
     icon: [
@@ -101,9 +100,8 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: 'Sitter Journey | House Sitting & Full-Time Travel',
-    description:
-      'Real stories, budget math, and my insights from experience with house sitting, slow travel, and pet care by Yulia.',
+    title: SITE_COPY.siteTitle,
+    description: SITE_COPY.siteDescription,
     url: 'https://sitterjourney.com',
     siteName: 'Sitter Journey',
     images: [
@@ -119,9 +117,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Sitter Journey | House Sitting & Full-Time Travel',
-    description:
-      'Real stories, budget math, and my insights from experience with house sitting, slow travel, and pet care by Yulia.',
+    title: SITE_COPY.siteTitle,
+    description: SITE_COPY.siteDescription,
     images: [OG_IMAGE_URL],
   },
 };

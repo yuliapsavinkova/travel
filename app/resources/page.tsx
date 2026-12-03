@@ -1,20 +1,19 @@
 import type { Metadata } from 'next';
 import CommonCard from '../../components/CommonCard';
 import { ALL_RESOURCES } from '../../data/resources/resources';
+import { SITE_COPY } from '../../site-config';
 import { INVITE_BADGE } from '../../types';
 import { DEFAULT_OG_IMAGE } from '../../utils/content';
 
 export const metadata: Metadata = {
-  title: 'Resources: Apps & Services I Use | Sitter Journey',
-  description:
-    'A curated list of the apps, memberships, and services I use for house sitting and travel. Includes verified discounts.',
+  title: SITE_COPY.resources.seoTitle,
+  description: SITE_COPY.resources.description,
   alternates: {
     canonical: 'https://sitterjourney.com/resources',
   },
   openGraph: {
-    title: 'Resources: Apps & Services I Use',
-    description:
-      'A curated list of the apps, memberships, and services I use for house sitting and travel. Includes verified discounts.',
+    title: SITE_COPY.resources.ogTitle,
+    description: SITE_COPY.resources.description,
     url: 'https://sitterjourney.com/resources',
     type: 'website',
     images: [
@@ -28,9 +27,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Resources: Apps & Services I Use',
-    description:
-      'A curated list of the apps, memberships, and services I use for house sitting and travel. Includes verified discounts.',
+    title: SITE_COPY.resources.ogTitle,
+    description: SITE_COPY.resources.description,
     images: [DEFAULT_OG_IMAGE],
   },
 };
@@ -43,7 +41,7 @@ export default function ResourcesPage() {
         '@type': 'CollectionPage',
         '@id': 'https://sitterjourney.com/resources#collection',
         url: 'https://sitterjourney.com/resources',
-        name: 'Resources: Apps and Services I Use | Sitter Journey',
+        name: SITE_COPY.resources.schemaName,
         description:
           'A curated list of apps, memberships, and services I use for house sitting and travel.',
         mainEntity: {
@@ -86,11 +84,9 @@ export default function ResourcesPage() {
       />
       <div className="container section-margin archive-page-container" id="archive">
         <header className="text-center blog-archive-header">
-          <span className="sub-header">Resources</span>
-          <h1 className="display-title display-title-md">Apps and Services I Use.</h1>
-          <p className="hero-paragraph blog-archive-subtitle">
-            I only recommend what I actually use myself on my travels and adventures.
-          </p>
+          <span className="sub-header">{SITE_COPY.resources.eyebrow}</span>
+          <h1 className="display-title display-title-md">{SITE_COPY.resources.heading}</h1>
+          <p className="hero-paragraph blog-archive-subtitle">{SITE_COPY.resources.subtitle}</p>
         </header>
 
         <div className="grid-standard">

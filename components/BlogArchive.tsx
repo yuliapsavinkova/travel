@@ -1,134 +1,111 @@
 'use client';
 
-import { usePathname, useRouter } from 'next/navigation';
-import { useEffect, useState } from 'react';
-import type { BlogPostSummary, BlogTrack } from '../types';
+import { useMemo, useState } from 'react';
+import { SITE_COPY } from '../site-config';
+import { AUDIENCE_LABELS, type BlogPostSummary, type BlogTrack } from '../types';
 import { trackGuideTrackSwitch } from '../utils/analytics';
-import { formatCardDate } from '../utils/content';
+import { formatCardDate, getPostTrack } from '../utils/content';
 import CommonCard from './CommonCard';
 import { CalendarIcon } from './Icons';
+
+export type BlogArchiveFilter = 'all' | BlogTrack;
 
 interface BlogArchiveProps {
   sitterPosts: BlogPostSummary[];
   homeownerPosts: BlogPostSummary[];
-  initialTrack?: BlogTrack;
+  initialFilter?: BlogArchiveFilter;
 }
 
-const TRACK_COPY: Record<
-  BlogTrack,
-  {
-    srHeading: string;
-    subtitle: string;
+function interleavePosts(
+  sitterPosts: BlogPostSummary[],
+  homeownerPosts: BlogPostSummary[]
+): BlogPostSummary[] {
+  const combined: BlogPostSummary[] = [];
+  let sIdx = 0;
+  let hIdx = 0;
+
+  while (sIdx < sitterPosts.length || hIdx < homeownerPosts.length) {
+    for (let i = 0; i < 3 && sIdx < sitterPosts.length; i += 1) {
+      combined.push(sitterPosts[sIdx]);
+      sIdx += 1;
+    }
+    if (hIdx < homeownerPosts.length) {
+      combined.push(homeownerPosts[hIdx]);
+      hIdx += 1;
+    }
   }
-> = {
-  sitters: {
-    srHeading: 'Guides for House Sitters',
-    subtitle: 'House sitting tips, stories, and lessons from my own experience.',
-  },
-  homeowners: {
-    srHeading: 'Guides for Homeowners',
-    subtitle: 'Tips, checklists, and advice for finding and hosting a house sitter.',
-  },
-};
+
+  return combined;
+}
 
 export default function BlogArchive({
   sitterPosts,
   homeownerPosts,
-  initialTrack = 'sitters',
+  initialFilter = 'all',
 }: BlogArchiveProps) {
-  const router = useRouter();
-  const pathname = usePathname();
-  const resolvedTrack: BlogTrack =
-    pathname === '/homeowners-guides'
-      ? 'homeowners'
-      : pathname === '/sitters-guides'
-        ? 'sitters'
-        : initialTrack;
+  const [activeFilter, setActiveFilter] = useState<BlogArchiveFilter>(initialFilter);
 
-  const [activeTrack, setActiveTrack] = useState<BlogTrack>(resolvedTrack);
+  const allPosts = useMemo(
+    () => interleavePosts(sitterPosts, homeownerPosts),
+    [sitterPosts, homeownerPosts]
+  );
 
-  useEffect(() => {
-    setActiveTrack(resolvedTrack);
-  }, [resolvedTrack]);
+  const visiblePosts =
+    activeFilter === 'sitters'
+      ? sitterPosts
+      : activeFilter === 'homeowners'
+        ? homeownerPosts
+        : allPosts;
 
-  useEffect(() => {
-    router.prefetch('/sitters-guides');
-    router.prefetch('/homeowners-guides');
-  }, [router]);
+  const filterOptions: Array<{ id: BlogArchiveFilter; label: string; count: number }> = [
+    { id: 'all', label: AUDIENCE_LABELS.all, count: allPosts.length },
+    { id: 'sitters', label: AUDIENCE_LABELS.sitters, count: sitterPosts.length },
+    { id: 'homeowners', label: AUDIENCE_LABELS.homeowners, count: homeownerPosts.length },
+  ];
 
-  const activePosts = activeTrack === 'sitters' ? sitterPosts : homeownerPosts;
-
-  const handleSelectTrack = (track: BlogTrack) => {
-    if (track === activeTrack) return;
-    trackGuideTrackSwitch({ section: 'guides', track });
-    setActiveTrack(track);
-    router.replace(track === 'sitters' ? '/sitters-guides' : '/homeowners-guides', {
-      scroll: false,
-    });
+  const handleSelectFilter = (nextFilter: BlogArchiveFilter) => {
+    if (nextFilter === activeFilter) return;
+    if (nextFilter === 'sitters' || nextFilter === 'homeowners') {
+      trackGuideTrackSwitch({ section: 'guides', track: nextFilter });
+    }
+    setActiveFilter(nextFilter);
   };
-
-  const activeCopy = TRACK_COPY[activeTrack];
 
   return (
     <>
       <header className="text-center blog-archive-header">
-        <span className="sub-header">Guides for</span>
-        <h1 className="sr-only">{activeCopy.srHeading}</h1>
+        <span className="sub-header">{SITE_COPY.blog.eyebrow}</span>
+        <h1 className="display-title display-title-md">{SITE_COPY.blog.heading}</h1>
+        <p className="hero-paragraph blog-archive-subtitle">{SITE_COPY.blog.subtitle}</p>
 
-        <div
-          className="blog-header-switcher"
-          role="tablist"
-          aria-label="Switch between House Sitters and Homeowners guides"
-        >
-          <button
-            type="button"
-            role="tab"
-            id="tab-sitters"
-            aria-selected={activeTrack === 'sitters'}
-            aria-controls="blog-track-panel"
-            className={`blog-header-tab blog-header-tab-left ${activeTrack === 'sitters' ? 'active' : ''}`}
-            onClick={() => handleSelectTrack('sitters')}
-          >
-            <span className="blog-header-tab-text">House Sitters</span>
-            <span className="blog-header-tab-count">
-              {sitterPosts.length} {sitterPosts.length === 1 ? 'guide' : 'guides'}
-            </span>
-          </button>
-
-          <span className="blog-header-divider" aria-hidden="true" />
-
-          <button
-            type="button"
-            role="tab"
-            id="tab-homeowners"
-            aria-selected={activeTrack === 'homeowners'}
-            aria-controls="blog-track-panel"
-            className={`blog-header-tab blog-header-tab-right ${activeTrack === 'homeowners' ? 'active' : ''}`}
-            onClick={() => handleSelectTrack('homeowners')}
-          >
-            <span className="blog-header-tab-text">Homeowners</span>
-            <span className="blog-header-tab-count">
-              {homeownerPosts.length} {homeownerPosts.length === 1 ? 'guide' : 'guides'}
-            </span>
-          </button>
+        <div className="blog-filter-bar" role="group" aria-label="Filter posts by audience">
+          {filterOptions.map((option) => {
+            const isActive = activeFilter === option.id;
+            return (
+              <button
+                key={option.id}
+                type="button"
+                aria-pressed={isActive}
+                className={`blog-filter-chip ${isActive ? 'active' : ''}`}
+                onClick={() => handleSelectFilter(option.id)}
+              >
+                <span>{option.label}</span>
+                <span className="blog-filter-count">{option.count}</span>
+              </button>
+            );
+          })}
         </div>
-
-        <p className="hero-paragraph home-section-intro blog-archive-subtitle">
-          {activeCopy.subtitle}
-        </p>
       </header>
 
       <div className="blog-archive-section" id="archive">
-        <div
-          id="blog-track-panel"
-          role="tabpanel"
-          aria-labelledby={activeTrack === 'sitters' ? 'tab-sitters' : 'tab-homeowners'}
-        >
-          <div className="grid-standard">
-            {activePosts.map((post) => (
+        <div className="grid-standard">
+          {visiblePosts.map((post) => {
+            const track = getPostTrack(post);
+            return (
               <CommonCard
                 key={post.id}
                 image={post.imageUrl}
+                badge={AUDIENCE_LABELS[track]}
                 metadata={[
                   {
                     icon: <CalendarIcon size={12} />,
@@ -138,10 +115,10 @@ export default function BlogArchive({
                 title={post.title}
                 description={post.excerpt}
                 slug={`/${post.slug}`}
-                actionLabel="Read Guide"
+                actionLabel={track === 'homeowners' ? 'Read Article' : 'Read Guide'}
               />
-            ))}
-          </div>
+            );
+          })}
         </div>
       </div>
     </>

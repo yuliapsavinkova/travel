@@ -1,19 +1,18 @@
 import type { Metadata } from 'next';
 import BlogArchive from '../../components/BlogArchive';
 import { HOMEOWNER_POSTS, SITTER_POSTS } from '../../data/house-sitting/house-sitting';
+import { SITE_COPY } from '../../site-config';
 import { DEFAULT_OG_IMAGE, toAbsoluteUrl, toIsoDate, toPostSummaries } from '../../utils/content';
 
 export const metadata: Metadata = {
-  title: 'House Sitting Guides for Sitters | Sitter Journey',
-  description:
-    'House sitting tips, real numbers, and honest lessons from my own experience: getting your first sit without reviews, winning competitive sits, and budget math.',
+  title: SITE_COPY.sittersGuides.title,
+  description: SITE_COPY.sittersGuides.description,
   alternates: {
     canonical: 'https://sitterjourney.com/sitters-guides',
   },
   openGraph: {
-    title: 'House Sitting Guides for Sitters | Sitter Journey',
-    description:
-      'House sitting tips, real numbers, and honest lessons from my own experience: getting your first sit without reviews, winning competitive sits, and budget math.',
+    title: SITE_COPY.sittersGuides.title,
+    description: SITE_COPY.sittersGuides.description,
     url: 'https://sitterjourney.com/sitters-guides',
     type: 'website',
     images: [
@@ -27,9 +26,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'House Sitting Guides for Sitters | Sitter Journey',
-    description:
-      'House sitting tips, real numbers, and honest lessons from my own experience: getting your first sit without reviews, winning competitive sits, and budget math.',
+    title: SITE_COPY.sittersGuides.title,
+    description: SITE_COPY.sittersGuides.description,
     images: [DEFAULT_OG_IMAGE],
   },
 };
@@ -43,7 +41,7 @@ export default function SittersGuidesPage() {
         '@id': 'https://sitterjourney.com/sitters-guides#collection',
         url: 'https://sitterjourney.com/sitters-guides',
         name: 'Guides for House Sitters',
-        description: 'House sitting tips, real numbers, and honest lessons from my own experience.',
+        description: SITE_COPY.sittersGuides.schemaDescription,
         mainEntity: {
           '@type': 'ItemList',
           itemListElement: SITTER_POSTS.map((post, idx) => ({
@@ -88,7 +86,7 @@ export default function SittersGuidesPage() {
         <BlogArchive
           sitterPosts={toPostSummaries(SITTER_POSTS)}
           homeownerPosts={toPostSummaries(HOMEOWNER_POSTS)}
-          initialTrack="sitters"
+          initialFilter="sitters"
         />
       </div>
     </>

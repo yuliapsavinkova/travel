@@ -2,6 +2,12 @@ import type { ReactNode } from 'react';
 
 export type BlogTrack = 'sitters' | 'homeowners';
 
+export const AUDIENCE_LABELS: Record<'all' | BlogTrack, string> = {
+  all: 'All',
+  sitters: 'For Sitters',
+  homeowners: 'For Homeowners',
+};
+
 type MonthName =
   | 'January'
   | 'February'

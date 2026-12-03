@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import React from 'react';
+import { SITE_COPY } from '../../site-config';
 import { REFERRALS, ResourceItem, sits_completed } from '../../types';
 
 export const resource: ResourceItem = {
@@ -24,7 +25,7 @@ export const resource: ResourceItem = {
     'how-much-does-house-sitting-save',
   ],
   seoTitle: `TrustedHousesitters Review & ${REFERRALS.THS.ratePercent} Invite Discount | Sitter Journey`,
-  seoDescription: `How I use TrustedHousesitters to travel full-time across the globe, what makes the review system work, real savings, and a verified ${REFERRALS.THS.ratePercent} first-year invite discount.`,
+  seoDescription: `How I use TrustedHousesitters to travel full-time ${SITE_COPY.travelScope}, what makes the review system work, real savings, and a verified ${REFERRALS.THS.ratePercent} first-year invite discount.`,
   seoKeywords: [
     'trustedhousesitters review',
     'trustedhousesitters discount code',

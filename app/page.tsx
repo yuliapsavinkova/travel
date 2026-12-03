@@ -6,21 +6,19 @@ import { CalendarIcon, StarIcon } from '../components/Icons';
 import SectionDivider from '../components/SectionDivider';
 import { SITTER_POSTS } from '../data/house-sitting/house-sitting';
 import { ALL_RESOURCES } from '../data/resources/resources';
-// import { SITE_STATS } from '../site-config';
+import { SITE_COPY } from '../site-config';
 import { INVITE_BADGE } from '../types';
 import { DEFAULT_OG_IMAGE, formatCardDate, toPostSummaries } from '../utils/content';
 
 export const metadata: Metadata = {
-  title: 'Sitter Journey | House Sitting & Slow Travel Across the Globe',
-  description:
-    'Follow my journey as a solo female traveler and house sitter. I share my insights from experience on traveling across the globe, saving on accommodation, and caring for pets.',
+  title: SITE_COPY.home.title,
+  description: SITE_COPY.home.description,
   alternates: {
     canonical: 'https://sitterjourney.com',
   },
   openGraph: {
-    title: 'Sitter Journey | House Sitting & Slow Travel Across the Globe',
-    description:
-      'Follow my journey as a solo female traveler and house sitter. I share my insights from experience on traveling across the globe, saving on accommodation, and caring for pets.',
+    title: SITE_COPY.home.title,
+    description: SITE_COPY.home.description,
     url: 'https://sitterjourney.com',
     type: 'website',
     images: [
@@ -34,9 +32,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Sitter Journey | House Sitting & Slow Travel Across the Globe',
-    description:
-      'Follow my journey as a solo female traveler and house sitter. I share my insights from experience on traveling across the globe, saving on accommodation, and caring for pets.',
+    title: SITE_COPY.home.title,
+    description: SITE_COPY.home.description,
     images: [DEFAULT_OG_IMAGE],
   },
 };
@@ -45,10 +42,9 @@ export default function HomePage() {
   const homeJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
-    name: 'Sitter Journey | House Sitting & Slow Travel Across the Globe',
+    name: SITE_COPY.home.title,
     url: 'https://sitterjourney.com',
-    description:
-      'Follow my journey as a solo female traveler and house sitter across the globe.',
+    description: SITE_COPY.home.schemaDescription,
     breadcrumb: {
       '@type': 'BreadcrumbList',
       itemListElement: [
@@ -103,7 +99,7 @@ export default function HomePage() {
           </div>
 
           <div className="home-section-footer text-center">
-            <Link href="/sitters-guides" className="home-footer-link">
+            <Link href="/blog" className="home-footer-link">
               <span>or explore all </span>
               <span className="serif-italic">guides &rarr;</span>
             </Link>
@@ -146,11 +142,9 @@ export default function HomePage() {
       <div className="container">
         <section className="home-section-wrap" id="tools">
           <div className="text-center">
-            <span className="sub-header">Resources</span>
-            <h2 className="display-title display-title-md">Apps and Services I Use.</h2>
-            <p className="hero-paragraph home-section-intro">
-              I only recommend what I actually use myself on my travels and adventures.
-            </p>
+            <span className="sub-header">{SITE_COPY.resources.eyebrow}</span>
+            <h2 className="display-title display-title-md">{SITE_COPY.resources.heading}</h2>
+            <p className="hero-paragraph home-section-intro">{SITE_COPY.resources.subtitle}</p>
           </div>
 
           <div className="grid-standard">

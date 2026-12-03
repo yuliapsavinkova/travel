@@ -1,19 +1,18 @@
 import type { Metadata } from 'next';
 import BlogArchive from '../../components/BlogArchive';
 import { HOMEOWNER_POSTS, SITTER_POSTS } from '../../data/house-sitting/house-sitting';
+import { SITE_COPY } from '../../site-config';
 import { DEFAULT_OG_IMAGE, toAbsoluteUrl, toIsoDate, toPostSummaries } from '../../utils/content';
 
 export const metadata: Metadata = {
-  title: 'Guides for Homeowners & Pet Parents | Sitter Journey',
-  description:
-    'Checklists, questions to ask, and advice for homeowners welcoming a house sitter, shared from my perspective as a sitter.',
+  title: SITE_COPY.homeownersGuides.title,
+  description: SITE_COPY.homeownersGuides.description,
   alternates: {
     canonical: 'https://sitterjourney.com/homeowners-guides',
   },
   openGraph: {
-    title: 'Guides for Homeowners & Pet Parents | Sitter Journey',
-    description:
-      'Checklists, questions to ask, and advice for homeowners welcoming a house sitter, shared from my perspective as a sitter.',
+    title: SITE_COPY.homeownersGuides.title,
+    description: SITE_COPY.homeownersGuides.description,
     url: 'https://sitterjourney.com/homeowners-guides',
     type: 'website',
     images: [
@@ -27,9 +26,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Guides for Homeowners & Pet Parents | Sitter Journey',
-    description:
-      'Checklists, questions to ask, and advice for homeowners welcoming a house sitter, shared from my perspective as a sitter.',
+    title: SITE_COPY.homeownersGuides.title,
+    description: SITE_COPY.homeownersGuides.description,
     images: [DEFAULT_OG_IMAGE],
   },
 };
@@ -43,8 +41,7 @@ export default function HomeownersGuidesPage() {
         '@id': 'https://sitterjourney.com/homeowners-guides#collection',
         url: 'https://sitterjourney.com/homeowners-guides',
         name: 'Guides for Homeowners & Pet Parents',
-        description:
-          'Checklists, questions to ask, and insights for homeowners welcoming a house sitter, shared from my perspective as a sitter.',
+        description: SITE_COPY.homeownersGuides.description,
         mainEntity: {
           '@type': 'ItemList',
           itemListElement: HOMEOWNER_POSTS.map((post, idx) => ({
@@ -89,7 +86,7 @@ export default function HomeownersGuidesPage() {
         <BlogArchive
           sitterPosts={toPostSummaries(SITTER_POSTS)}
           homeownerPosts={toPostSummaries(HOMEOWNER_POSTS)}
-          initialTrack="homeowners"
+          initialFilter="homeowners"
         />
       </div>
     </>

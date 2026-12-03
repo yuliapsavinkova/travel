@@ -12,7 +12,7 @@ interface NavigationProps {
   resourcePaths?: string[];
 }
 
-const STATIC_BLOG_ROUTES = new Set(['/sitters-guides', '/homeowners-guides']);
+const STATIC_BLOG_ROUTES = new Set(['/blog', '/sitters-guides', '/homeowners-guides']);
 
 const Navigation = ({ blogPaths = [], resourcePaths = [] }: NavigationProps) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -83,7 +83,7 @@ const Navigation = ({ blogPaths = [], resourcePaths = [] }: NavigationProps) => 
 
   const checkActive = (href: string) => {
     if (href === '/') return pathname === '/';
-    if (href === '/sitters-guides' && pathname && blogRouteSet.has(pathname)) return true;
+    if (href === '/blog' && pathname && blogRouteSet.has(pathname)) return true;
     if (href === '/resources' && pathname && resourceRouteSet.has(pathname)) return true;
     return pathname === href || pathname?.startsWith(`${href}/`);
   };
@@ -109,7 +109,7 @@ const Navigation = ({ blogPaths = [], resourcePaths = [] }: NavigationProps) => 
             </div>
 
             <div className="nav-action-group">
-              <Link href="/sitters-guides" className="btn-gold desktop-only">
+              <Link href="/blog" className="btn-gold desktop-only">
                 Guides
               </Link>
               <button

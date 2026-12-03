@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
+import { SITE_COPY } from '../site-config';
 import SocialMediaIcons from './SocialMediaIcons';
 
 interface HomeHeroProps {
@@ -30,12 +31,13 @@ export default function HomeHero({ children }: HomeHeroProps) {
             <span className="hero-title-nowrap">Hi, I&rsquo;m Yulia</span>
           </h1>
           <p className="hero-paragraph">
-            I travel across the globe, blending house sitting, minimalism, and intentional living
-            to explore more places and live with more freedom and happiness. Everything I share
-            comes from personal experience, and I&rsquo;m here to show you how you can do it too.
+            I travel {SITE_COPY.travelScope}, blending house sitting, minimalism, and intentional
+            living to explore more places and live with more freedom and happiness. Everything I
+            share comes from personal experience, and I&rsquo;m here to show you how you can do it
+            too.
           </p>
           <div className="hero-button-group">
-            <Link href="/sitters-guides" className="btn-gold">
+            <Link href="/blog" className="btn-gold">
               Read Blog
             </Link>
             <Link href="/resources" className="secondary-btn">

@@ -27,5 +27,5 @@ export default async function LegacyBlogPostRedirectPage({
     permanentRedirect(`/${matchingPost.slug}`);
   }
 
-  permanentRedirect('/sitters-guides');
+  permanentRedirect('/blog');
 }

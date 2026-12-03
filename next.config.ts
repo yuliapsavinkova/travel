@@ -19,11 +19,6 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
-        source: '/blog',
-        destination: '/sitters-guides',
-        permanent: true,
-      },
-      {
         source: '/sitter-guides',
         destination: '/sitters-guides',
         permanent: true,

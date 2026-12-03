@@ -1,4 +1,5 @@
 import React from 'react';
+import { SITE_COPY } from '../site-config';
 import { type ContentDate, REFERRALS, YULIA_SITTER_JOURNEY } from '../types';
 
 export const aboutMeta: { date: ContentDate; updatedDate?: ContentDate } = {
@@ -8,7 +9,7 @@ export const aboutMeta: { date: ContentDate; updatedDate?: ContentDate } = {
 export const body = (
   <>
     <p className="prose-lead">
-      Hi, I’m Yulia. I travel across the globe, living a lifestyle that blends house sitting,
+      Hi, I’m Yulia. I travel {SITE_COPY.travelScope}, living a lifestyle that blends house sitting,
       minimalism, and intentional travel.
     </p>
 

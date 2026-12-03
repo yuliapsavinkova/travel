@@ -4,20 +4,18 @@ import CommonDetail from '../../components/CommonDetail';
 import ContentRenderer from '../../components/ContentRenderer';
 import { MailIcon, MessageSquareIcon } from '../../components/Icons';
 import { aboutMeta, body as aboutBody } from '../../data/about';
-import { SITE_CONFIG } from '../../site-config';
+import { SITE_CONFIG, SITE_COPY } from '../../site-config';
 import { DEFAULT_OG_IMAGE } from '../../utils/content';
 
 export const metadata: Metadata = {
-  title: 'About Yulia: Full-Time Housesitter & Traveler | Sitter Journey',
-  description:
-    'Learn more about my journey as a solo house sitter, how I travel full-time, and what living this way actually looks like.',
+  title: SITE_COPY.about.title,
+  description: SITE_COPY.about.description,
   alternates: {
     canonical: 'https://sitterjourney.com/about',
   },
   openGraph: {
-    title: 'About Yulia: Full-Time Housesitter & Traveler',
-    description:
-      'Learn more about my journey as a solo house sitter, how I travel full-time, and what living this way actually looks like.',
+    title: SITE_COPY.about.ogTitle,
+    description: SITE_COPY.about.description,
     url: 'https://sitterjourney.com/about',
     type: 'profile',
     images: [
@@ -31,9 +29,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'About Yulia: Full-Time Housesitter & Traveler',
-    description:
-      'Learn more about my journey as a solo house sitter, how I travel full-time, and what living this way actually looks like.',
+    title: SITE_COPY.about.ogTitle,
+    description: SITE_COPY.about.description,
     images: [DEFAULT_OG_IMAGE],
   },
 };
@@ -47,8 +44,7 @@ export default function AboutPage() {
         '@id': 'https://sitterjourney.com/about#webpage',
         url: 'https://sitterjourney.com/about',
         name: 'About Yulia | Sitter Journey',
-        description:
-          'Learn more about my journey as a solo house sitter, how I travel full-time, and what living this way actually looks like.',
+        description: SITE_COPY.about.description,
         mainEntity: {
           '@type': 'Person',
           '@id': 'https://sitterjourney.com/#author',
@@ -96,7 +92,7 @@ export default function AboutPage() {
         title="About Yulia"
         date={aboutMeta.date}
         updatedDate={aboutMeta.updatedDate}
-        prevLink={{ label: 'Go to', title: 'Blog', href: '/sitters-guides' }}
+        prevLink={{ label: 'Go to', title: 'Blog', href: '/blog' }}
         nextLink={{ label: 'Go to', title: 'Resources', href: '/resources' }}
       >
         <div className="flex-col">

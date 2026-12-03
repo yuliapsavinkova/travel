@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { SITE_COPY } from '../site-config';
 import {
   type PromoCardConfig,
   type RelatedArticleItem,
@@ -74,8 +75,8 @@ export default function ArticleSidebar({
           </Link>
         </h2>
         <p className="sidebar-author-bio">
-          I travel across the globe, living a lifestyle that blends house sitting, minimalism, and
-          intentional travel.
+          I travel {SITE_COPY.travelScope}, living a lifestyle that blends house sitting,
+          minimalism, and intentional travel.
         </p>
         <Link
           href="/about"
