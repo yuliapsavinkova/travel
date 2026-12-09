@@ -36,6 +36,8 @@ const CommonCard: React.FC<CommonCardProps> = ({
 
   const formattedCtaLabel = ctaLabel || 'Discount';
 
+  const imageBadge = badge || (ctaLink ? formattedCtaLabel : undefined);
+
   return (
     <div className="card-wrapper">
       <div className="glass-card">
@@ -49,7 +51,21 @@ const CommonCard: React.FC<CommonCardProps> = ({
               className="card-main-image"
               style={{ objectFit: 'cover' }}
             />
-            {badge && <div className="card-badge glass-pill">{badge}</div>}
+            {imageBadge &&
+              (ctaLink ? (
+                <a
+                  href={ctaLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="card-badge glass-pill card-badge-link"
+                  aria-label={`${title} — ${formattedCtaLabel}`}
+                >
+                  <span>{imageBadge}</span>
+                  <ExternalLinkIcon size={11} aria-hidden="true" />
+                </a>
+              ) : (
+                <div className="card-badge glass-pill">{imageBadge}</div>
+              ))}
             <div className="card-image-overlay" />
           </div>
         )}
@@ -67,21 +83,6 @@ const CommonCard: React.FC<CommonCardProps> = ({
 
           <HeadingTag className="serif-italic card-title">{title}</HeadingTag>
           <p className="card-description">{description}</p>
-
-          {ctaLink && (
-            <div className="card-internal-cta">
-              <a
-                href={ctaLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="subtle-referral-link"
-                aria-label={formattedCtaLabel}
-              >
-                <span className="serif-italic">{formattedCtaLabel}</span>
-                <ExternalLinkIcon size={14} className="cta-icon" />
-              </a>
-            </div>
-          )}
 
           <div className="card-footer">
             {internalPath ? (

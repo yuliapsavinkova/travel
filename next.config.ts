@@ -7,6 +7,7 @@ const nextConfig: NextConfig = {
   trailingSlash: false,
   experimental: {
     inlineCss: true,
+    devtoolSegmentExplorer: false,
   },
   images: {
     unoptimized: process.env.NODE_ENV !== 'production', // Keep unoptimized in dev/preview to prevent hangs; optimize in production

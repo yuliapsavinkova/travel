@@ -7,10 +7,20 @@
 }
 
 .grid-standard {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: var(--gap-grid);
   width: 100%;
+}
+
+.grid-standard > * {
+  flex: 0 0 calc((100% - 2 * var(--gap-grid) - 1px) / 3);
+  min-width: 0;
+}
+
+.grid-standard > .card-wrapper {
+  max-width: calc((100% - 2 * var(--gap-grid) - 1px) / 3);
 }
 
 /* Section Spacing & Archive Shells */
@@ -71,8 +81,15 @@
   }
 
   .grid-standard {
-    grid-template-columns: 1fr;
     gap: var(--s-4);
+  }
+
+  .grid-standard > * {
+    flex: 0 0 100%;
+  }
+
+  .grid-standard > .card-wrapper {
+    max-width: 100%;
   }
 
   .section-margin {

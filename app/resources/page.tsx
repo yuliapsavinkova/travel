@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import CommonCard from '../../components/CommonCard';
 import { ALL_RESOURCES } from '../../data/resources/resources';
 import { SITE_COPY } from '../../site-config';
-import { INVITE_BADGE } from '../../types';
 import { DEFAULT_OG_IMAGE, toMetadataTitle } from '../../utils/content';
 
 export const metadata: Metadata = {
@@ -93,13 +92,13 @@ export default function ResourcesPage() {
           {ALL_RESOURCES.map((item) => (
             <CommonCard
               key={item.id}
-              title={item.name}
+              title={item.name.replace(/\s+Review$/i, '')}
               headingLevel="h2"
               image={item.imageUrl}
               description={item.description}
-              badge={item.discountText ? INVITE_BADGE : 'Tool'}
+              badge={item.discountText || item.ctaLabel || 'Tool'}
               slug={`/${item.slug}`}
-              actionLabel="Details"
+              actionLabel="Read Review"
               ctaLink={item.link}
               ctaLabel={item.ctaLabel || item.discountText || 'Visit'}
             />

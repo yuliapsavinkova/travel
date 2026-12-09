@@ -7,7 +7,6 @@ import SectionDivider from '../components/SectionDivider';
 import { SITTER_POSTS } from '../data/house-sitting/house-sitting';
 import { ALL_RESOURCES } from '../data/resources/resources';
 import { SITE_COPY } from '../site-config';
-import { INVITE_BADGE } from '../types';
 import {
   DEFAULT_OG_IMAGE,
   formatCardDate,
@@ -156,12 +155,12 @@ export default function HomePage() {
             {ALL_RESOURCES.map((item) => (
               <CommonCard
                 key={item.id}
-                title={item.name}
+                title={item.name.replace(/\s+Review$/i, '')}
                 image={item.imageUrl}
                 description={item.description}
-                badge={item.discountText ? INVITE_BADGE : 'Tool'}
+                badge={item.discountText || item.ctaLabel || 'Tool'}
                 slug={`/${item.slug}`}
-                actionLabel="Details"
+                actionLabel="Read Review"
                 ctaLink={item.link}
                 ctaLabel={item.ctaLabel || item.discountText || 'Visit'}
               />
