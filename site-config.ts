@@ -49,8 +49,8 @@ export const SITE_COPY = {
     eyebrow: 'FAQ',
     heading: 'Common Questions.',
     subtitle: 'My insights on getting started, profile tips, prepping your home, and memberships.',
-    seoTitle: 'Common Questions: House Sitting for Sitters & Homeowners | Sitter Journey',
-    ogTitle: 'Common Questions: House Sitting for Sitters & Homeowners',
+    seoTitle: 'House Sitting FAQ for Sitters & Owners | Sitter Journey',
+    ogTitle: 'House Sitting FAQ for Sitters & Homeowners',
     description:
       'Answers to common questions about house sitting for sitters and homeowners: landing your first stay, memberships, prepping your home, and vetting sitters.',
   },
@@ -65,8 +65,8 @@ export const SITE_COPY = {
       'A curated list of the apps, memberships, and services I use for house sitting and travel. Includes verified discounts.',
   },
   about: {
-    title: 'About Yulia: Full-Time Housesitter & Traveler | Sitter Journey',
-    ogTitle: 'About Yulia: Full-Time Housesitter & Traveler',
+    title: 'About Yulia: Full-Time House Sitter | Sitter Journey',
+    ogTitle: 'About Yulia: Full-Time House Sitter & Traveler',
     description:
       'Learn more about my journey as a solo house sitter, how I travel full-time, and what living this way actually looks like.',
   },

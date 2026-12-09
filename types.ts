@@ -171,6 +171,7 @@ export interface BlogPost {
   updatedDate?: ContentDate;
   category: string;
   imageUrl: string;
+  imageAlt?: string;
   location: string;
   sortOrder?: number;
   ctaLink?: string;
@@ -212,6 +213,7 @@ export interface ResourceItem {
   link: string;
   icon: string;
   imageUrl?: string;
+  imageAlt?: string;
   promoNote?: string;
   sortOrder?: number;
   prevLink?: NavLink;

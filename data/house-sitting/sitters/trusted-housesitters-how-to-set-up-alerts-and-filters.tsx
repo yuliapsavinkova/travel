@@ -17,6 +17,7 @@ export const post: BlogPost = {
   sortOrder: 12,
   audience: ['Sitters'],
   imageUrl: '/calico-cat-sniffing-smartphone-screen.jpg',
+  imageAlt: 'Calico cat sniffing a smartphone screen showing its own photo',
   ctaLabel: REFERRALS.THS.label,
   ctaLink: REFERRALS.THS.link,
   relatedSlugs: [
@@ -25,9 +26,9 @@ export const post: BlogPost = {
     'how-to-get-your-first-house-sit-no-reviews',
   ],
   faqIds: ['ths-heart-favorite-listings', 'ths-how-many-alerts', 'ths-filter-criteria'],
-  seoTitle: 'TrustedHousesitters Alert & Filter Strategy Examples',
+  seoTitle: 'TrustedHousesitters Alerts & Filters Guide',
   seoDescription:
-    'Real examples of how I set up my TrustedHousesitters alerts and filters to catch the sits that fit my schedule.',
+    'Real examples of how I configure TrustedHousesitters alerts and search filters to catch ideal sits quickly before competitive listings fill up.',
   seoKeywords: [
     'trustedhousesitters alerts strategy',
     'TrustedHousesitters notification setup',

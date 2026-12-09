@@ -89,6 +89,7 @@ export default function AboutPage() {
       />
       <CommonDetail
         image="/yulia-with-dog.jpg"
+        imageAlt="Yulia smiling while hugging a fluffy brown goldendoodle on a sofa"
         title="About Yulia"
         date={aboutMeta.date}
         updatedDate={aboutMeta.updatedDate}

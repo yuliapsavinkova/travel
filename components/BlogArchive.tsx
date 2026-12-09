@@ -131,6 +131,7 @@ export default function BlogArchive({
               <CommonCard
                 key={post.id}
                 image={post.imageUrl}
+                imageAlt={post.imageAlt}
                 badge={AUDIENCE_LABELS[track]}
                 headingLevel="h2"
                 metadata={[

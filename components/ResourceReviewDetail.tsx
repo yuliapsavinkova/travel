@@ -36,7 +36,9 @@ export function getResourceMetadata(item: ResourceItem): Metadata {
       publishedTime,
       modifiedTime,
       authors: ['Yulia'],
-      images: absoluteImageUrl ? [{ url: absoluteImageUrl, alt: item.name }] : [],
+      images: absoluteImageUrl
+        ? [{ url: absoluteImageUrl, alt: item.imageAlt || item.name }]
+        : [],
     },
     twitter: {
       card: 'summary_large_image',
@@ -148,6 +150,7 @@ export default function ResourceReviewDetail({ item }: { item: ResourceItem }) {
       />
       <CommonDetail
         image={item.imageUrl || ''}
+        imageAlt={item.imageAlt}
         topic="Resources"
         topicHref="/resources"
         title={item.name}

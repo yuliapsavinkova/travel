@@ -18,6 +18,7 @@ export const post: BlogPost = {
   sortOrder: 11,
   audience: ['Sitters'],
   imageUrl: '/ripe-oranges-citrus-tree-blue-sky.jpg',
+  imageAlt: 'Ripe oranges growing on a leafy citrus tree under a clear blue sky',
   ctaLabel: REFERRALS.THS.label,
   ctaLink: REFERRALS.THS.link,
   relatedSlugs: [
@@ -30,7 +31,7 @@ export const post: BlogPost = {
     'house-sitting-utilities-savings',
     'house-sitting-perks-expectations',
   ],
-  seoTitle: 'Hidden Perks of House Sitting: Real Benefits Beyond Free Accommodation',
+  seoTitle: 'Hidden Perks of House Sitting & Extra Value',
   seoDescription:
     'Unexpected perks I have come across while house sitting, from stocked kitchens and streaming subscriptions to gardens and local tips.',
   seoKeywords: [

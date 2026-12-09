@@ -8,6 +8,7 @@ import { CalendarIcon, ClockIcon } from './Icons';
 
 interface CommonDetailProps {
   image: string;
+  imageAlt?: string;
   topic?: string;
   topicHref?: string;
   title: string;
@@ -26,6 +27,7 @@ interface CommonDetailProps {
 
 const CommonDetail = ({
   image,
+  imageAlt,
   topic,
   topicHref,
   title,
@@ -126,7 +128,7 @@ const CommonDetail = ({
                 <div className="media-viewport">
                   <Image
                     src={image}
-                    alt={title}
+                    alt={imageAlt || title}
                     fill
                     priority
                     fetchPriority="high"

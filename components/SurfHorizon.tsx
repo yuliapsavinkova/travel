@@ -7,7 +7,7 @@ interface SurfHorizonProps {
 }
 
 export default function SurfHorizon({
-  src = '/yulia_surfing_1920_1080.JPG',
+  src = '/yulia-surfing-ocean-wave.jpg',
   alt = 'Yulia surfing an ocean wave',
   className = '',
 }: SurfHorizonProps) {

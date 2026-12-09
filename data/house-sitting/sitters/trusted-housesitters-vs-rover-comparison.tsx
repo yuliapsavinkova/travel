@@ -17,6 +17,7 @@ export const post: BlogPost = {
   sortOrder: 7,
   audience: ['Sitters'],
   imageUrl: '/golden-dog-smiling-outdoors.jpg',
+  imageAlt: 'Happy reddish-brown retriever dog smiling in tall golden grass',
   ctaLabel: REFERRALS.THS.label,
   ctaLink: REFERRALS.THS.link,
   relatedSlugs: [
@@ -25,9 +26,9 @@ export const post: BlogPost = {
     'how-to-get-your-first-house-sit-no-reviews',
   ],
   faqIds: ['ths-vs-rover-difference', 'who-should-choose-rover-vs-ths', 'rover-between-sits'],
-  seoTitle: 'TrustedHousesitters vs Rover: Professional Pet Care Comparison',
+  seoTitle: 'TrustedHousesitters vs Rover: Which Fits?',
   seoDescription:
-    'My insights on why Rover and TrustedHousesitters serve very different purposes, and how I use both around my schedule.',
+    'Why TrustedHousesitters and Rover serve very different goals, comparing unpaid travel exchanges with paid pet sitting and how I use both.',
   seoKeywords: [
     'TrustedHousesitters vs rover',
     'pet sitting exchange vs paid',

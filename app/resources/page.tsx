@@ -95,6 +95,7 @@ export default function ResourcesPage() {
               title={item.name.replace(/\s+Review$/i, '')}
               headingLevel="h2"
               image={item.imageUrl}
+              imageAlt={item.imageAlt}
               description={item.description}
               badge={item.discountText || item.ctaLabel || 'Tool'}
               slug={`/${item.slug}`}

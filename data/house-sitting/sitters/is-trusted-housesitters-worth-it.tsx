@@ -7,7 +7,7 @@ export const post: BlogPost = {
   slug: 'is-trusted-housesitters-worth-it-for-sitters',
   track: 'sitters',
   topic: 'TrustedHousesitters',
-  title: 'Pros and Cons of Exchanging Pet Care for Accommodation',
+  title: 'Is TrustedHousesitters Worth It? Pros and Cons for Sitters',
   navTitle: 'Is It Worth It?',
   excerpt:
     'TrustedHousesitters removes the biggest cost of travel by exchanging pet care for real homes around the world.',
@@ -17,6 +17,7 @@ export const post: BlogPost = {
   sortOrder: 1,
   audience: ['Sitters'],
   imageUrl: '/sleeping-cat-under-white-blanket.jpg',
+  imageAlt: 'Calico cat sleeping cozily under crisp white duvet blankets',
   ctaLabel: REFERRALS.THS.label,
   ctaLink: REFERRALS.THS.link,
   faqIds: ['ths-worth-breakeven', 'ths-worth-competition', 'ths-worth-not-for'],
@@ -25,7 +26,7 @@ export const post: BlogPost = {
     'trusted-housesitters-membership-cost-levels',
     'how-to-get-your-first-house-sit-no-reviews',
   ],
-  seoTitle: 'Is TrustedHousesitters Worth It for Sitters?',
+  seoTitle: 'Is TrustedHousesitters Worth It? | Sitter Journey',
   seoDescription:
     'Is TrustedHousesitters worth the annual fee? See real breakeven math, pros and cons, hidden costs, and who benefits most from pet care travel exchanges.',
   seoKeywords: [

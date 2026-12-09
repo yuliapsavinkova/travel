@@ -18,6 +18,7 @@ export const post: BlogPost = {
   location: 'Global',
   sortOrder: 4,
   imageUrl: '/pet-sitter-hugging-dog-outdoors.jpg',
+  imageAlt: 'Smiling woman hugging a happy chocolate labrador dog outdoors',
 
   ctaLabel: REFERRALS.THS.label,
   ctaLink: REFERRALS.THS.link,
@@ -32,7 +33,7 @@ export const post: BlogPost = {
     'how-to-prepare-your-home-for-a-house-sitter',
     'what-to-include-in-a-house-sitter-welcome-guide',
   ],
-  seoTitle: 'Questions to Ask Before Hiring a House Sitter',
+  seoTitle: 'Questions Before Hiring a House Sitter',
   seoDescription:
     'Learn the best questions to ask when interviewing a house sitter or pet sitter, what thoughtful answers sound like, and common red flags to watch for.',
   seoKeywords: [

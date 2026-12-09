@@ -88,6 +88,7 @@ export default function HomePage() {
               <CommonCard
                 key={post.id}
                 image={post.imageUrl}
+                imageAlt={post.imageAlt}
                 metadata={[
                   {
                     icon: <CalendarIcon size={12} />,
@@ -157,6 +158,7 @@ export default function HomePage() {
                 key={item.id}
                 title={item.name.replace(/\s+Review$/i, '')}
                 image={item.imageUrl}
+                imageAlt={item.imageAlt}
                 description={item.description}
                 badge={item.discountText || item.ctaLabel || 'Tool'}
                 slug={`/${item.slug}`}

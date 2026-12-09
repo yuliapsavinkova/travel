@@ -16,6 +16,7 @@ export const post: BlogPost = {
   sortOrder: 8,
   audience: ['Sitters'],
   imageUrl: '/french-bulldog-in-yellow-hoodie.jpg',
+  imageAlt: 'French bulldog puppy wearing a yellow hoodie looking back against blue background',
   ctaLabel: REFERRALS.THS.label,
   ctaLink: REFERRALS.THS.link,
   faqIds: ['ths-rejection-common', 'ths-rejection-resemblance', 'ths-rejection-fix'],
@@ -24,9 +25,9 @@ export const post: BlogPost = {
     'trusted-housesitters-how-to-apply-for-competitive-sits-fast-using-ai',
     'trusted-housesitters-how-to-set-up-alerts-and-filters',
   ],
-  seoTitle: 'Why TrustedHousesitters Applications Get Rejected | Sitter Journey',
+  seoTitle: 'Why House Sit Applications Get Rejected | Sitter Journey',
   seoDescription:
-    'Discover why TrustedHousesitters applications get declined and how to beat the 5-app rule. Understand homeowner psychology.',
+    'Why TrustedHousesitters applications get declined, how the 5-application limit affects your odds, and practical ways to improve acceptance.',
   seoKeywords: [
     'trustedhousesitters rejection reasons',
     'why TrustedHousesitters applications get declined',

@@ -42,7 +42,7 @@ export function getBlogPostMetadata(post: BlogPost): Metadata {
       images: [
         {
           url: absoluteImageUrl,
-          alt: post.title,
+          alt: post.imageAlt || post.title,
         },
       ],
     },
@@ -157,6 +157,7 @@ export default function BlogPostDetail({ post }: { post: BlogPost }) {
       />
       <CommonDetail
         image={post.imageUrl}
+        imageAlt={post.imageAlt}
         title={post.title}
         topic={trackLabel}
         topicHref={trackPath}

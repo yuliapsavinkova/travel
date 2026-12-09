@@ -18,6 +18,7 @@ export const post: BlogPost = {
   sortOrder: 2,
   audience: ['Sitters'],
   imageUrl: '/remote-work-laptop-phone-cafe.jpg',
+  imageAlt: 'Remote worker using a laptop and smartphone at a bright cafe table',
   ctaLabel: REFERRALS.THS.label,
   ctaLink: REFERRALS.THS.link,
   faqIds: ['travel-savings', 'travel-math-hidden-costs', 'membership-which-tier'],
@@ -26,7 +27,7 @@ export const post: BlogPost = {
     'trusted-housesitters-membership-cost-levels',
     'hidden-perks-of-house-sitting',
   ],
-  seoTitle: 'House Sitting Savings: From Occasional Trips to Full-Time Living',
+  seoTitle: 'How Much Does House Sitting Save? | Sitter Journey',
   seoDescription:
     'Explore how house sitting can save money on occasional vacations, frequent travel, and full-time living, with three practical examples.',
   seoKeywords: [

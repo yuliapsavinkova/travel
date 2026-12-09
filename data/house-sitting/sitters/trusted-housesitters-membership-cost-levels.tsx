@@ -8,7 +8,7 @@ export const post: BlogPost = {
   slug: 'trusted-housesitters-membership-cost-levels',
   track: 'sitters',
   topic: 'TrustedHousesitters',
-  title: 'Which Membership Level Should You Choose?',
+  title: 'Which TrustedHousesitters Membership Level Should You Choose?',
   navTitle: 'Membership Guide',
   excerpt:
     'Breaking down Basic, Standard, and Premium sitter memberships to find the right fit for your travel style.',
@@ -18,6 +18,7 @@ export const post: BlogPost = {
   sortOrder: 3,
   audience: ['Sitters'],
   imageUrl: '/fluffy-white-dog-running-on-grass.jpg',
+  imageAlt: 'Happy fluffy white poodle-mix dog running across green grass',
   ctaLabel: REFERRALS.THS.label,
   ctaLink: REFERRALS.THS.link,
   faqIds: ['membership-which-tier', 'membership-basic-fees', 'ths-membership-discounts'],
@@ -26,7 +27,7 @@ export const post: BlogPost = {
     'how-much-does-house-sitting-save',
     'trusted-housesitters-vs-other-house-sitting-websites',
   ],
-  seoTitle: 'Which TrustedHousesitters Sitter Membership to Choose?',
+  seoTitle: 'TrustedHousesitters Membership Tiers Guide',
   seoDescription:
     'Compare Basic, Standard, and Premium sitter tiers. Understand what each level offers and which one fits your travel frequency and risk tolerance.',
   seoKeywords: [

@@ -18,6 +18,7 @@ export const post: BlogPost = {
   sortOrder: 6,
   audience: ['Sitters'],
   imageUrl: '/corgi-and-terrier-running-on-trail.jpg',
+  imageAlt: 'Corgi and scruffy terrier dog running together on a sunlit dirt trail',
   ctaLabel: REFERRALS.THS.label,
   ctaLink: REFERRALS.THS.link,
   relatedSlugs: [
@@ -26,9 +27,9 @@ export const post: BlogPost = {
     'trusted-housesitters-membership-cost-levels',
   ],
   faqIds: ['ths-vs-other-platforms', 'nomador-vs-mindmyhouse', 'multi-platform-sitting'],
-  seoTitle: 'TrustedHousesitters vs Other House Sitting Sites: 2026 Comparison',
+  seoTitle: 'TrustedHousesitters vs Other Sites (2026)',
   seoDescription:
-    'How TrustedHousesitters compares to Nomador, MindMyHouse, HouseSittersAmerica and more, shared from my own experience.',
+    'How TrustedHousesitters compares to Nomador, MindMyHouse, and HouseSittersAmerica on listing volume, fees, and coverage from a full-time sitter.',
   seoKeywords: [
     'TrustedHousesitters vs nomador',
     'trustedhousesitters alternatives',

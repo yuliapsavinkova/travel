@@ -16,6 +16,7 @@ export const post: BlogPost = {
   sortOrder: 13,
   audience: ['Sitters'],
   imageUrl: '/father-and-child-walking-beach-sunset.jpg',
+  imageAlt: 'Father walking barefoot with a toddler on a sandy beach at sunset',
   ctaLabel: REFERRALS.THS.label,
   ctaLink: REFERRALS.THS.link,
   relatedSlugs: [
@@ -29,7 +30,7 @@ export const post: BlogPost = {
     'how-to-handle-issues-or-quiet-days',
   ],
 
-  seoTitle: 'How to Update Homeowners While House Sitting',
+  seoTitle: 'How to Update Homeowners on a House Sit',
   seoDescription:
     'My insights on updating homeowners during a house sit, including how often I message, what photos I send, and how I handle unexpected issues.',
   seoKeywords: [

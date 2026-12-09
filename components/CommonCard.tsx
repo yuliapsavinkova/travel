@@ -5,6 +5,7 @@ import { ArrowUpRightIcon, ExternalLinkIcon } from './Icons';
 
 interface CommonCardProps {
   image?: string;
+  imageAlt?: string;
   badge?: string;
   metadata?: { icon: ReactNode; text: ReactNode }[];
   title: string;
@@ -19,6 +20,7 @@ interface CommonCardProps {
 
 const CommonCard: React.FC<CommonCardProps> = ({
   image,
+  imageAlt,
   badge,
   metadata,
   title,
@@ -45,7 +47,7 @@ const CommonCard: React.FC<CommonCardProps> = ({
           <div className="card-image-viewport media-viewport">
             <Image
               src={image}
-              alt={title}
+              alt={imageAlt || title}
               fill
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 400px"
               className="card-main-image"

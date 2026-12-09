@@ -14,15 +14,16 @@ export const resource: ResourceItem = {
   link: REFERRALS.ROVER.link,
   icon: 'heart',
   imageUrl: '/australian-shepherd-dog-on-beach.jpg',
+  imageAlt: 'Smiling Australian Shepherd dog standing on a sandy beach by the ocean',
   faqIds: ['rover-between-sits'],
   relatedSlugs: [
     'trusted-housesitters-vs-rover-comparison',
     'trusted-housesitters-vs-other-house-sitting-websites',
     'how-to-get-your-first-house-sit-no-reviews',
   ],
-  seoTitle: `Rover Review & ${REFERRALS.ROVER.discount}: Earning Between House Sits | Sitter Journey`,
+  seoTitle: `Rover Review & ${REFERRALS.ROVER.discount} for Pet Sitters | Sitter Journey`,
   seoDescription:
-    'How I use Rover for paid overnight house sitting and drop-in pet visits to fill calendar gaps between longer house sits, plus a $20 Rover credit for pet owners.',
+    'How I use Rover for paid overnight house sitting and drop-in visits between longer house sits, plus a $20 Rover credit for pet owners.',
   seoKeywords: [
     'rover review',
     'rover pet sitter review',

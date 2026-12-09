@@ -17,6 +17,7 @@ export const post: BlogPost = {
   location: 'Global',
   sortOrder: 3,
   imageUrl: '/writing-house-sitter-welcome-guide.jpg',
+  imageAlt: 'Person writing a house sitter welcome guide in a spiral planner beside coffee',
   ctaLabel: REFERRALS.THS.label,
   ctaLink: REFERRALS.THS.link,
   audience: ['Homeowners'],
@@ -30,7 +31,7 @@ export const post: BlogPost = {
     'questions-to-ask-before-hiring-a-house-sitter',
     'how-to-update-homeowners-while-house-sitting',
   ],
-  seoTitle: 'What to Include in a House Sitter Welcome Guide',
+  seoTitle: 'House Sitter Welcome Guide: What to Include',
   seoDescription:
     'Welcome guide checklist for house sitters: emergency vet info, pet routines, Wi-Fi and locks, trash days, plant care, mail, and return details.',
   seoKeywords: [

@@ -8,7 +8,7 @@ export const post: BlogPost = {
   slug: 'trusted-housesitters-profile-tips-how-to-secure-more-sits',
   track: 'sitters',
   topic: 'TrustedHousesitters',
-  title: 'Profile Tips: How to Secure More Sits',
+  title: 'TrustedHousesitters Profile Tips: How to Secure More Sits',
   navTitle: 'Profile Tips',
   excerpt:
     'What I have learned about building a sitter profile homeowners trust, including photo guidelines and real examples.',
@@ -18,6 +18,7 @@ export const post: BlogPost = {
   sortOrder: 5,
   audience: ['Sitters'],
   imageUrl: '/woman-holding-chihuahua-portrait.jpg',
+  imageAlt: 'Smiling woman in a black beret holding a small tan-and-white chihuahua',
   ctaLabel: REFERRALS.THS.label,
   ctaLink: REFERRALS.THS.link,
   faqIds: ['trusted-profile-tips', 'ths-photo-aspect', 'ths-cleanliness-mention'],
@@ -26,7 +27,7 @@ export const post: BlogPost = {
     'why-trusted-housesitters-applications-get-rejected',
     'how-to-update-homeowners-while-house-sitting',
   ],
-  seoTitle: 'How to Build a 5-Star TrustedHousesitters Profile',
+  seoTitle: '5-Star TrustedHousesitters Profile Tips',
   seoDescription:
     'My insights on building a TrustedHousesitters profile that earns trust, including the 3:2 photo aspect ratio and practical bio examples.',
   seoKeywords: [

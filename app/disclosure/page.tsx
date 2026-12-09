@@ -15,6 +15,7 @@ export default function DisclosurePage() {
   return (
     <CommonDetail
       image="/magnifying-glass-blue-background.jpg"
+      imageAlt="Magnifying glass on a light blue textured background"
       title="Link Disclosure."
       date={disclosureMeta.date}
       updatedDate={disclosureMeta.updatedDate}

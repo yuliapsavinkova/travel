@@ -7,7 +7,7 @@ export const post: BlogPost = {
   slug: 'trusted-housesitters-exchange-vs-professional-house-sitting',
   track: 'homeowners',
   topic: 'TrustedHousesitters',
-  title: 'Exchange vs. Professional House Sitting: Which Is Right for You?',
+  title: 'TrustedHousesitters vs. Professional House Sitting: How to Choose',
   navTitle: 'Exchange vs. Professional Sitting',
   subtitle:
     'A clear comparison of community exchange platforms and dedicated professional pet sitting for homeowners.',
@@ -19,6 +19,7 @@ export const post: BlogPost = {
   location: 'Global',
   sortOrder: 1,
   imageUrl: '/cat-relaxing-on-sofa-house-sit.jpg',
+  imageAlt: 'Calico tabby cat relaxing on a yellow sofa while being petted',
   ctaLabel: REFERRALS.THS.label,
   ctaLink: REFERRALS.THS.link,
   audience: ['Pet Parents'],
@@ -32,7 +33,7 @@ export const post: BlogPost = {
     'how-to-prepare-your-home-for-a-house-sitter',
     'what-to-include-in-a-house-sitter-welcome-guide',
   ],
-  seoTitle: 'TrustedHousesitters vs. Professional House Sitter: How to Choose',
+  seoTitle: 'TrustedHousesitters vs. Paid House Sitter | Sitter Journey',
   seoDescription:
     'Compare TrustedHousesitters exchange sitting with hiring a professional house sitter: fees, scheduling, privacy, and which fits your pets and trips best.',
   seoKeywords: [

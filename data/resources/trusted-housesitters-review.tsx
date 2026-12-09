@@ -18,14 +18,15 @@ export const resource: ResourceItem = {
   link: REFERRALS.THS.link,
   icon: 'home',
   imageUrl: '/modern-living-room-leather-sofa-plants.jpg',
+  imageAlt: 'Bright modern living room with tan leather sofa, houseplants, and open kitchen',
   faqIds: ['travel-savings', 'ths-worth-breakeven', 'ths-membership-discounts'],
   relatedSlugs: [
     'is-trusted-housesitters-worth-it-for-sitters',
     'trusted-housesitters-membership-cost-levels',
     'how-much-does-house-sitting-save',
   ],
-  seoTitle: `TrustedHousesitters Review & ${REFERRALS.THS.ratePercent} Invite Discount | Sitter Journey`,
-  seoDescription: `How I use TrustedHousesitters to travel full-time ${SITE_COPY.travelScope}, what makes the review system work, real savings, and a verified ${REFERRALS.THS.ratePercent} first-year invite discount.`,
+  seoTitle: `TrustedHousesitters Review & ${REFERRALS.THS.ratePercent} Off | Sitter Journey`,
+  seoDescription: `My honest TrustedHousesitters review after ${sits_completed} sits: how the exchange works, real travel savings, pros and cons, plus a ${REFERRALS.THS.ratePercent} invite discount.`,
   seoKeywords: [
     'trustedhousesitters review',
     'trustedhousesitters discount code',

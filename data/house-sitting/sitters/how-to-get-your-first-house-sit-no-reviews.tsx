@@ -17,6 +17,7 @@ export const post: BlogPost = {
   sortOrder: 4,
   audience: ['Sitters'],
   imageUrl: '/two-cats-on-living-room-sofa.jpg',
+  imageAlt: 'Ginger tabby cat and black-and-white cat relaxing on a mustard sofa',
   ctaLabel: REFERRALS.THS.label,
   ctaLink: REFERRALS.THS.link,
   faqIds: ['ths-beginner-difficulty', 'first-sit-easy', 'ths-reviews-starting'],
@@ -25,7 +26,7 @@ export const post: BlogPost = {
     'why-trusted-housesitters-applications-get-rejected',
     'trusted-housesitters-how-to-apply-for-competitive-sits-fast-using-ai',
   ],
-  seoTitle: 'How to Get Your First House Sit (Even With No Reviews)',
+  seoTitle: 'Get Your First House Sit With No Reviews | Sitter Journey',
   seoDescription:
     'My insights on getting your first house sit with no reviews, building trust early, and standing out to homeowners on TrustedHousesitters.',
   seoKeywords: [

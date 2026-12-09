@@ -17,6 +17,7 @@ export const post: BlogPost = {
   sortOrder: 9,
   audience: ['Sitters'],
   imageUrl: '/stressed-woman-working-on-laptop.jpg',
+  imageAlt: 'Stressed woman wearing glasses biting a yellow pencil in front of a laptop',
   ctaLabel: REFERRALS.THS.label,
   ctaLink: REFERRALS.THS.link,
   faqIds: ['ths-reporting-safety', 'ths-reporting-documentation', 'ths-reporting-resolution'],

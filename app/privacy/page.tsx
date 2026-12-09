@@ -15,6 +15,7 @@ export default function PrivacyPage() {
   return (
     <CommonDetail
       image="/signing-privacy-policy-document.jpg"
+      imageAlt="Hands holding a pen signing a printed policy document"
       title="Privacy & Legal Disclosure."
       date={privacyMeta.date}
       updatedDate={privacyMeta.updatedDate}

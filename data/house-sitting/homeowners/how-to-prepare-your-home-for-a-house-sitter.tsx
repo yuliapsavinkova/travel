@@ -18,6 +18,7 @@ export const post: BlogPost = {
   location: 'Global',
   sortOrder: 2,
   imageUrl: '/hand-holding-house-keys.jpg',
+  imageAlt: 'Hand holding brass house keys on a keyring',
 
   ctaLabel: REFERRALS.THS.label,
   ctaLink: REFERRALS.THS.link,

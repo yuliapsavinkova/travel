@@ -7,7 +7,7 @@ export const post: BlogPost = {
   slug: 'trusted-housesitters-how-to-apply-for-competitive-sits-fast-using-ai',
   track: 'sitters',
   topic: 'TrustedHousesitters',
-  title: 'How to Apply for Competitive Sits Fast (Using AI)',
+  title: 'How to Apply for TrustedHousesitters Sits Fast (Using AI)',
   navTitle: 'AI Strategy',
   excerpt: 'The best sits fill in minutes. Here is a strategy how to use AI to apply fast.',
   date: 'September 28, 2026',
@@ -16,6 +16,7 @@ export const post: BlogPost = {
   sortOrder: 10,
   audience: ['Sitters'],
   imageUrl: '/fast-running-dog.jpg',
+  imageAlt: 'Brown dog leaping mid-stride down a dirt trail beside green trees',
   ctaLabel: REFERRALS.THS.label,
   ctaLink: REFERRALS.THS.link,
   relatedSlugs: [
@@ -24,9 +25,9 @@ export const post: BlogPost = {
     'trusted-housesitters-profile-tips-how-to-secure-more-sits',
   ],
   faqIds: ['ths-worth-competition', 'ai-application-not-generic', 'when-not-to-use-speed-mode'],
-  seoTitle: 'How to Apply for TrustedHousesitters Sits Fast Using AI',
+  seoTitle: 'Apply Fast on TrustedHousesitters With AI',
   seoDescription:
-    'How I use a reusable template and AI to apply quickly on TrustedHousesitters without sounding generic.',
+    'Competitive sits fill in minutes. See how I use a reusable template and AI to write fast, personalized TrustedHousesitters applications that stand out.',
   seoKeywords: [
     'trustedhousesitters application speed',
     'TrustedHousesitters ai strategy',
