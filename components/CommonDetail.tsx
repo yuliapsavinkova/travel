@@ -20,8 +20,6 @@ interface CommonDetailProps {
   asArticle?: boolean;
   children?: ReactNode;
   sidebar?: ReactNode;
-  prevLink?: NavLink;
-  nextLink?: NavLink;
   faqs?: FAQItem[];
 }
 
@@ -39,8 +37,6 @@ const CommonDetail = ({
   asArticle = false,
   children,
   sidebar,
-  prevLink,
-  nextLink,
   faqs,
 }: CommonDetailProps) => {
   const hasDate = Boolean(date || updatedDate);
@@ -89,32 +85,6 @@ const CommonDetail = ({
           <header className="detail-header-area">
             <div className="container text-center">{articleHeaderContent}</div>
           </header>
-
-          {(prevLink || nextLink) && (
-            <div className="detail-hero-nav-wrapper">
-              <nav
-                className="article-navigation article-navigation-top"
-                aria-label="Previous and Next articles"
-              >
-                {prevLink ? (
-                  <Link href={prevLink.href} className="nav-link-item prev">
-                    <span className="nav-link-label">{prevLink.label}</span>
-                    <span className="nav-link-title">{prevLink.title}</span>
-                  </Link>
-                ) : (
-                  <div className="nav-link-item prev empty" />
-                )}
-                {nextLink ? (
-                  <Link href={nextLink.href} className="nav-link-item next">
-                    <span className="nav-link-label">{nextLink.label}</span>
-                    <span className="nav-link-title">{nextLink.title}</span>
-                  </Link>
-                ) : (
-                  <div className="nav-link-item next empty" />
-                )}
-              </nav>
-            </div>
-          )}
         </>
       )}
 
@@ -158,26 +128,6 @@ const CommonDetail = ({
             <div className="detail-article-body">{children}</div>
 
             {faqs && faqs.length > 0 && <FAQSection items={faqs} linkHeading={true} />}
-
-            {!sidebar && (prevLink || nextLink) && (
-              <nav
-                className="article-navigation article-navigation-bottom"
-                aria-label="Related articles"
-              >
-                {prevLink && (
-                  <Link href={prevLink.href} className="nav-link-item prev">
-                    <span className="nav-link-label">{prevLink.label}</span>
-                    <span className="nav-link-title">{prevLink.title}</span>
-                  </Link>
-                )}
-                {nextLink && (
-                  <Link href={nextLink.href} className="nav-link-item next">
-                    <span className="nav-link-label">{nextLink.label}</span>
-                    <span className="nav-link-title">{nextLink.title}</span>
-                  </Link>
-                )}
-              </nav>
-            )}
           </ContentWrapper>
 
           {sidebar && (

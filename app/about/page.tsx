@@ -93,8 +93,6 @@ export default function AboutPage() {
         title="About Yulia"
         date={aboutMeta.date}
         updatedDate={aboutMeta.updatedDate}
-        prevLink={{ label: 'Go to', title: 'Blog', href: '/blog' }}
-        nextLink={{ label: 'Go to', title: 'Resources', href: '/resources' }}
       >
         <div className="flex-col">
           <ContentRenderer content={aboutBody} />

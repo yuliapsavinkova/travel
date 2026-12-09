@@ -104,7 +104,8 @@ export interface PromoCardConfig {
 export const THS_SITTERS_PROMO: PromoCardConfig = {
   badge: INVITE_BADGE,
   title: 'TrustedHousesitters',
-  description: 'Join the TrustedHousesitters community to travel the world and enjoy free home stays in exchange for caring for pets.',
+  description:
+    'Join the TrustedHousesitters community to travel the world and enjoy free home stays in exchange for caring for pets.',
   link: REFERRALS.THS.link,
   ctaLabel: REFERRALS.THS.cta,
   ariaLabel: 'TrustedHousesitters invite for house sitters',
@@ -178,8 +179,6 @@ export interface BlogPost {
   ctaLabel?: string;
   isAffiliate?: boolean;
   showStickyCta?: boolean;
-  prevLink?: NavLink;
-  nextLink?: NavLink;
   faqIds?: string[];
   seoTitle?: string;
   seoDescription?: string;
@@ -216,8 +215,6 @@ export interface ResourceItem {
   imageAlt?: string;
   promoNote?: string;
   sortOrder?: number;
-  prevLink?: NavLink;
-  nextLink?: NavLink;
   faqIds?: string[];
   seoTitle?: string;
   seoDescription?: string;
