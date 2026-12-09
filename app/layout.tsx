@@ -74,8 +74,12 @@ export const metadata: Metadata = {
     apple: [{ url: '/apple-icon.png?v=2', sizes: '180x180', type: 'image/png' }],
   },
   keywords: [
+    'House Sitting Blog',
+    'House Sitting Blogs',
     'House Sitting',
     'House Sitter',
+    'Pet Sitting Blog',
+    'House Sitting Tips',
     'TrustedHousesitters',
     'TrustedHousesitters Review',
     'Solo Female Travel',
@@ -132,9 +136,27 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         '@id': 'https://sitterjourney.com/#website',
         url: 'https://sitterjourney.com',
         name: 'Sitter Journey',
-        description: 'House sitting, pet care, and full-time travel blog by Yulia.',
+        description:
+          'A house sitting blog featuring pet care guides, budget math, and full-time slow travel stories by Yulia.',
         publisher: {
           '@id': 'https://sitterjourney.com/#author',
+        },
+      },
+      {
+        '@type': 'Blog',
+        '@id': 'https://sitterjourney.com/blog#blog',
+        url: 'https://sitterjourney.com/blog',
+        name: SITE_COPY.blog.schemaName,
+        description: SITE_COPY.blog.description,
+        inLanguage: 'en-US',
+        isPartOf: {
+          '@id': 'https://sitterjourney.com/#website',
+        },
+        author: {
+          '@id': 'https://sitterjourney.com/#author',
+        },
+        publisher: {
+          '@id': 'https://sitterjourney.com/#organization',
         },
       },
       {

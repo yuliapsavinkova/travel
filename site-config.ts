@@ -30,20 +30,24 @@ const TRAVEL_SCOPE = 'across the globe';
 
 export const SITE_COPY = {
   travelScope: TRAVEL_SCOPE,
-  siteTitle: 'Sitter Journey | House Sitting & Full-Time Travel',
+  siteTitle: 'Sitter Journey | House Sitting Blog & Slow Travel',
   siteDescription:
-    'Real stories, budget math, and my insights from experience with house sitting, slow travel, and pet care by Yulia.',
+    'A house sitting blog sharing real stories, budget math, pet care guides, and TrustedHousesitters tips from full-time solo travel.',
   home: {
-    title: 'Sitter Journey | House Sitting & Slow Travel Across the Globe',
-    description: `Follow my journey as a solo female traveler and house sitter. I share my insights from experience on traveling ${TRAVEL_SCOPE}, saving on accommodation, and caring for pets.`,
-    schemaDescription: `Follow my journey as a solo female traveler and house sitter ${TRAVEL_SCOPE}.`,
+    title: 'Sitter Journey | House Sitting Blog & Slow Travel',
+    description:
+      'Explore a real house sitting blog with full-time travel stories, budget math, pet care guides, and practical tips for sitters and homeowners.',
+    schemaDescription: `A house sitting blog following Yulia ${TRAVEL_SCOPE} with real budget math, pet care guides, and slow travel tips.`,
   },
   blog: {
-    eyebrow: 'Blog',
-    heading: 'House Sitting Guides.',
+    eyebrow: 'House Sitting Blog',
+    heading: 'Guides & Stories.',
     subtitle: 'House sitting tips, checklists, stories, and lessons from my own experience.',
-    seoTitle: 'Blog: House Sitting Tips & Stories | Sitter Journey',
-    schemaName: 'Blog: House Sitting Tips & Stories',
+    seoTitle: 'House Sitting Blog: Guides & Tips | Sitter Journey',
+    ogTitle: 'House Sitting Blog: Guides, Checklists & Stories',
+    description:
+      'Read practical house sitting blog posts covering how to get your first sit, TrustedHousesitters tips, budget math, and homeowner checklists.',
+    schemaName: 'Sitter Journey House Sitting Blog',
   },
   faq: {
     eyebrow: 'FAQ',

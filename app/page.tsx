@@ -17,6 +17,15 @@ import {
 export const metadata: Metadata = {
   title: toMetadataTitle(SITE_COPY.home.title),
   description: SITE_COPY.home.description,
+  keywords: [
+    'house sitting blog',
+    'house sitting blogs',
+    'house sitting',
+    'pet sitting blog',
+    'TrustedHousesitters blog',
+    'full-time house sitting',
+    'slow travel blog',
+  ],
   alternates: {
     canonical: 'https://sitterjourney.com',
   },
@@ -30,7 +39,7 @@ export const metadata: Metadata = {
         url: DEFAULT_OG_IMAGE,
         width: 1600,
         height: 840,
-        alt: 'Sitter Journey - Full-Time Travel & House Sitting',
+        alt: 'Sitter Journey - House Sitting Blog & Full-Time Travel',
       },
     ],
   },
@@ -46,9 +55,17 @@ export default function HomePage() {
   const homeJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
+    '@id': 'https://sitterjourney.com/#webpage',
     name: SITE_COPY.home.title,
     url: 'https://sitterjourney.com',
+    inLanguage: 'en-US',
     description: SITE_COPY.home.schemaDescription,
+    isPartOf: {
+      '@id': 'https://sitterjourney.com/#website',
+    },
+    about: {
+      '@id': 'https://sitterjourney.com/blog#blog',
+    },
     breadcrumb: {
       '@type': 'BreadcrumbList',
       itemListElement: [
@@ -75,6 +92,7 @@ export default function HomePage() {
       <div className="container">
         <section className="home-section-wrap" id="mission">
           <div className="text-center">
+            <span className="sub-header">House Sitting Blog</span>
             <h2 className="display-title display-title-md">
               Where to start
             </h2>
@@ -105,8 +123,8 @@ export default function HomePage() {
 
           <div className="home-section-footer text-center">
             <Link href="/blog" className="home-footer-link">
-              <span>or explore all </span>
-              <span className="serif-italic">guides &rarr;</span>
+              <span>or explore the </span>
+              <span className="serif-italic">house sitting blog &rarr;</span>
             </Link>
           </div>
         </section>
@@ -187,9 +205,9 @@ export default function HomePage() {
               What Comes Next
             </h2>
             <p className="hero-paragraph home-feature-paragraph">
-              I&apos;m still building this out, so check back as the site grows. I&apos;ll keep
-              sharing house sitting stories, travel and packing tips, minimalist living, and the
-              lessons I&apos;m learning along the way.
+              I&apos;m still building this house sitting blog out, so check back as the site grows.
+              I&apos;ll keep sharing house sitting stories, travel and packing tips, minimalist
+              living, and the lessons I&apos;m learning along the way.
             </p>
             <p className="hero-paragraph home-feature-paragraph">
               My life is designed around intentional living and location independence. I&apos;m

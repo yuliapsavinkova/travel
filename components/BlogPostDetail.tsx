@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { getFaqsByIds } from '../data/faqs';
+import { SITE_COPY } from '../site-config';
 import { type BlogPost, INVITE_BADGE, REFERRALS, TRACK_PROMOS } from '../types';
 import {
   PUBLISHER_LOGO_URL,
@@ -75,10 +76,10 @@ export default function BlogPostDetail({ post }: { post: BlogPost }) {
       url: postUrl,
       inLanguage: 'en-US',
       isPartOf: {
-        '@type': 'CollectionPage',
-        '@id': 'https://sitterjourney.com/blog#collection',
+        '@type': ['CollectionPage', 'Blog'],
+        '@id': 'https://sitterjourney.com/blog#blog',
         url: 'https://sitterjourney.com/blog',
-        name: 'Blog: House Sitting Tips & Stories',
+        name: SITE_COPY.blog.schemaName,
       },
       headline: post.title,
       description: post.seoDescription || post.excerpt,

@@ -64,8 +64,8 @@ const Footer = () => (
         <div className="footer-col footer-col-brand">
           <BrandLogo />
           <p className="footer-brand-text">
-            Travel the world on your own terms, spend less, live more, and enjoy the journey. Real
-            stories, tips, and practical advice from my adventures.
+            A house sitting blog about traveling on your own terms, spending less, and living more.
+            Real stories, tips, and practical advice from my adventures.
           </p>
           <SocialMediaIcons className="footer-socials" />
         </div>

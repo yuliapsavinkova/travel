@@ -12,13 +12,21 @@ import {
 
 export const metadata: Metadata = {
   title: toMetadataTitle(SITE_COPY.blog.seoTitle),
-  description: SITE_COPY.blog.subtitle,
+  description: SITE_COPY.blog.description,
+  keywords: [
+    'house sitting blog',
+    'house sitting blogs',
+    'house sitting guides',
+    'pet sitting blog',
+    'TrustedHousesitters tips',
+    'house sitter checklist',
+  ],
   alternates: {
     canonical: 'https://sitterjourney.com/blog',
   },
   openGraph: {
-    title: SITE_COPY.blog.seoTitle,
-    description: SITE_COPY.blog.subtitle,
+    title: SITE_COPY.blog.ogTitle,
+    description: SITE_COPY.blog.description,
     url: 'https://sitterjourney.com/blog',
     type: 'website',
     images: [
@@ -32,8 +40,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: SITE_COPY.blog.seoTitle,
-    description: SITE_COPY.blog.subtitle,
+    title: SITE_COPY.blog.ogTitle,
+    description: SITE_COPY.blog.description,
     images: [DEFAULT_OG_IMAGE],
   },
 };
@@ -43,12 +51,27 @@ export default function BlogPage() {
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': 'CollectionPage',
-        '@id': 'https://sitterjourney.com/blog#collection',
+        '@type': ['CollectionPage', 'Blog'],
+        '@id': 'https://sitterjourney.com/blog#blog',
         url: 'https://sitterjourney.com/blog',
         inLanguage: 'en-US',
         name: SITE_COPY.blog.schemaName,
-        description: SITE_COPY.blog.subtitle,
+        description: SITE_COPY.blog.description,
+        author: {
+          '@id': 'https://sitterjourney.com/#author',
+        },
+        publisher: {
+          '@id': 'https://sitterjourney.com/#organization',
+        },
+        blogPost: BLOG_POSTS.map((post) => ({
+          '@type': 'BlogPosting',
+          '@id': `https://sitterjourney.com/${post.slug}#article`,
+          headline: post.title,
+          url: `https://sitterjourney.com/${post.slug}`,
+          image: toAbsoluteUrl(post.imageUrl),
+          datePublished: toIsoDate(post.date) || post.date,
+          dateModified: toIsoDate(post.updatedDate) || toIsoDate(post.date) || post.date,
+        })),
         mainEntity: {
           '@type': 'ItemList',
           numberOfItems: BLOG_POSTS.length,

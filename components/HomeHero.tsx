@@ -32,10 +32,10 @@ export default function HomeHero({ children }: HomeHeroProps) {
             <span className="hero-title-nowrap">Hi, I&rsquo;m Yulia</span>
           </h1>
           <p className="hero-paragraph">
-            I travel {SITE_COPY.travelScope}, blending house sitting, minimalism, and intentional
-            living to explore more places and live with more freedom and happiness. Everything I
-            share comes from personal experience, and I&rsquo;m here to show you how you can do it
-            too.
+            On this house sitting blog, I share how I travel {SITE_COPY.travelScope}&mdash;blending
+            house sitting, minimalism, and intentional living to live with more freedom. Everything
+            I share comes from personal experience, and I&rsquo;m here to show you how you can do
+            it too.
           </p>
           <div className="hero-button-group">
             <Link href="/blog" className="btn-gold">
