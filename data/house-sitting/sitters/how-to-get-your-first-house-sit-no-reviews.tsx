@@ -16,8 +16,7 @@ export const post: BlogPost = {
   location: 'Strategy',
   sortOrder: 4,
   audience: ['Sitters'],
-  imageUrl:
-    'https://images.unsplash.com/photo-1655992108235-b9bbf5bb18cc?auto=format&fit=crop&q=80&w=2400',
+  imageUrl: '/two-cats-on-living-room-sofa.jpg',
   ctaLabel: REFERRALS.THS.label,
   ctaLink: REFERRALS.THS.link,
   faqIds: ['ths-beginner-difficulty', 'first-sit-easy', 'ths-reviews-starting'],
@@ -113,7 +112,7 @@ export const post: BlogPost = {
         <li>Less competitive than long-term sits</li>
       </ul>
       <ArticleImage
-        src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&q=80&w=1200"
+        src="/black-and-white-cat-resting-indoors.jpg"
         alt="Cat in a sunlit home"
         caption="Short cat sits are the ideal entry point for building a trustworthy profile."
         aspectRatio="3/2"

@@ -18,8 +18,7 @@ export const post: BlogPost = {
   category: 'Guide',
   location: 'Global',
   sortOrder: 1,
-  imageUrl:
-    'https://images.unsplash.com/photo-1722058379396-f64d513ad892?auto=format&fit=crop&q=80&w=1200',
+  imageUrl: '/cat-relaxing-on-sofa-house-sit.jpg',
   ctaLabel: REFERRALS.THS.label,
   ctaLink: REFERRALS.THS.link,
   audience: ['Pet Parents'],

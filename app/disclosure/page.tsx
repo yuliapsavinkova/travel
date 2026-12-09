@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 export default function DisclosurePage() {
   return (
     <CommonDetail
-      image="https://images.unsplash.com/photo-1586769852836-bc069f19e1b6?auto=format&fit=crop&q=80&w=2400"
+      image="/magnifying-glass-blue-background.jpg"
       title="Link Disclosure."
       date={disclosureMeta.date}
       updatedDate={disclosureMeta.updatedDate}

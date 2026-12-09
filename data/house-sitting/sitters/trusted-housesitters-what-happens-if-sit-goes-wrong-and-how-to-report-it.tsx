@@ -16,8 +16,7 @@ export const post: BlogPost = {
   location: 'Lifestyle',
   sortOrder: 9,
   audience: ['Sitters'],
-  imageUrl:
-    'https://images.unsplash.com/photo-1516534775068-ba3e7458af70?auto=format&fit=crop&q=80&w=1200',
+  imageUrl: '/stressed-woman-working-on-laptop.jpg',
   ctaLabel: REFERRALS.THS.label,
   ctaLink: REFERRALS.THS.link,
   faqIds: ['ths-reporting-safety', 'ths-reporting-documentation', 'ths-reporting-resolution'],

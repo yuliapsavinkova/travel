@@ -13,8 +13,7 @@ export const resource: ResourceItem = {
   ctaLabel: REFERRALS.ROVER.discount,
   link: REFERRALS.ROVER.link,
   icon: 'heart',
-  imageUrl:
-    'https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&q=80&w=1200',
+  imageUrl: '/australian-shepherd-dog-on-beach.jpg',
   faqIds: ['rover-between-sits'],
   relatedSlugs: [
     'trusted-housesitters-vs-rover-comparison',

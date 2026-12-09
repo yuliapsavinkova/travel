@@ -17,8 +17,7 @@ export const post: BlogPost = {
   location: 'Travel & Finance',
   sortOrder: 2,
   audience: ['Sitters'],
-  imageUrl:
-    'https://images.unsplash.com/photo-1563986768609-322da13575f3?q=80&w=2070&auto=format&fit=crop',
+  imageUrl: '/remote-work-laptop-phone-cafe.jpg',
   ctaLabel: REFERRALS.THS.label,
   ctaLink: REFERRALS.THS.link,
   faqIds: ['travel-savings', 'travel-math-hidden-costs', 'membership-which-tier'],

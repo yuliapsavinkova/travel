@@ -16,8 +16,7 @@ export const post: BlogPost = {
   location: 'Comparison',
   sortOrder: 7,
   audience: ['Sitters'],
-  imageUrl:
-    'https://images.unsplash.com/photo-1544568100-847a948585b9?auto=format&fit=crop&q=80&w=1200',
+  imageUrl: '/golden-dog-smiling-outdoors.jpg',
   ctaLabel: REFERRALS.THS.label,
   ctaLink: REFERRALS.THS.link,
   relatedSlugs: [
@@ -98,7 +97,7 @@ export const post: BlogPost = {
       <p>Rover is work. Sometimes good work, sometimes not.</p>
 
       <ArticleImage
-        src="https://images.unsplash.com/photo-1720749407529-d812eb277413?auto=format&fit=crop&q=80&w=1200"
+        src="/doodle-dog-resting-on-sofa.jpg"
         alt="Dog relaxing comfortably on a living room sofa in a home setting"
         caption="Rover is a professional pet care gig; TrustedHousesitters is a lifestyle choice based on mutual exchange."
         aspectRatio="3/2"

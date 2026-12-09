@@ -16,8 +16,7 @@ export const post: BlogPost = {
   category: 'Guide',
   location: 'Global',
   sortOrder: 3,
-  imageUrl:
-    'https://images.unsplash.com/photo-1789724919850-20d7f3a30af0?auto=format&fit=crop&q=80&w=1200',
+  imageUrl: '/writing-house-sitter-welcome-guide.jpg',
   ctaLabel: REFERRALS.THS.label,
   ctaLink: REFERRALS.THS.link,
   audience: ['Homeowners'],

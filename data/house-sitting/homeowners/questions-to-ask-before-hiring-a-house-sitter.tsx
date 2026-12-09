@@ -17,8 +17,7 @@ export const post: BlogPost = {
   category: 'Guide',
   location: 'Global',
   sortOrder: 4,
-  imageUrl:
-    'https://images.unsplash.com/photo-1557495235-340eb888a9fb?auto=format&fit=crop&q=80&w=1200',
+  imageUrl: '/pet-sitter-hugging-dog-outdoors.jpg',
 
   ctaLabel: REFERRALS.THS.label,
   ctaLink: REFERRALS.THS.link,

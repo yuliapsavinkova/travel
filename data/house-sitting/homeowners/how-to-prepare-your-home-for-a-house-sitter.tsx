@@ -17,8 +17,7 @@ export const post: BlogPost = {
   category: 'Guide',
   location: 'Global',
   sortOrder: 2,
-  imageUrl:
-    'https://images.unsplash.com/photo-1722487631997-cf1e0f92c2c4?auto=format&fit=crop&q=80&w=1200',
+  imageUrl: '/hand-holding-house-keys.jpg',
 
   ctaLabel: REFERRALS.THS.label,
   ctaLink: REFERRALS.THS.link,

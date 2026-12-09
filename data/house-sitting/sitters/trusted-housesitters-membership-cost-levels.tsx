@@ -17,8 +17,7 @@ export const post: BlogPost = {
   location: 'Financial',
   sortOrder: 3,
   audience: ['Sitters'],
-  imageUrl:
-    'https://images.unsplash.com/photo-1534361960057-19889db9621e?auto=format&fit=crop&q=80&w=1200',
+  imageUrl: '/fluffy-white-dog-running-on-grass.jpg',
   ctaLabel: REFERRALS.THS.label,
   ctaLink: REFERRALS.THS.link,
   faqIds: ['membership-which-tier', 'membership-basic-fees', 'ths-membership-discounts'],

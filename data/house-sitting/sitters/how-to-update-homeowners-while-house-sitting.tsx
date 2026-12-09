@@ -15,8 +15,7 @@ export const post: BlogPost = {
   location: 'Strategy',
   sortOrder: 13,
   audience: ['Sitters'],
-  imageUrl:
-    'https://images.unsplash.com/photo-1516733725897-1aa73b87c8e8?q=80&w=2070&auto=format&fit=crop',
+  imageUrl: '/father-and-child-walking-beach-sunset.jpg',
   ctaLabel: REFERRALS.THS.label,
   ctaLink: REFERRALS.THS.link,
   relatedSlugs: [

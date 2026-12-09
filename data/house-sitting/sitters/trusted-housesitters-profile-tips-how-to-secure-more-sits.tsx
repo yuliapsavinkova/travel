@@ -17,8 +17,7 @@ export const post: BlogPost = {
   location: 'Strategy',
   sortOrder: 5,
   audience: ['Sitters'],
-  imageUrl:
-    'https://images.unsplash.com/photo-1517125591588-3a29b2182219?q=80&w=2073&auto=format&fit=crop',
+  imageUrl: '/woman-holding-chihuahua-portrait.jpg',
   ctaLabel: REFERRALS.THS.label,
   ctaLink: REFERRALS.THS.link,
   faqIds: ['trusted-profile-tips', 'ths-photo-aspect', 'ths-cleanliness-mention'],
@@ -85,7 +84,7 @@ export const post: BlogPost = {
       </p>
 
       <ArticleImage
-        src="https://images.unsplash.com/photo-1713764054306-7f2a3157fcd2?auto=format&fit=crop&q=80&w=1200"
+        src="/woman-holding-shiba-inu-park.jpg"
         alt="Smiling sitter holding a dog outdoors in clear natural light"
         caption="Clear, authentic photos with animals are your most powerful trust-building tool."
         aspectRatio="3/2"

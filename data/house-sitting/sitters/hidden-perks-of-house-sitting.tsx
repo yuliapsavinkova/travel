@@ -17,8 +17,7 @@ export const post: BlogPost = {
   location: 'Lifestyle',
   sortOrder: 11,
   audience: ['Sitters'],
-  imageUrl:
-    'https://images.unsplash.com/photo-1597714026720-8f74c62310ba?q=80&w=2070&auto=format&fit=crop',
+  imageUrl: '/ripe-oranges-citrus-tree-blue-sky.jpg',
   ctaLabel: REFERRALS.THS.label,
   ctaLink: REFERRALS.THS.link,
   relatedSlugs: [
@@ -140,8 +139,8 @@ export const post: BlogPost = {
       </ul>
 
       <ArticleImage
-        src="https://images.unsplash.com/photo-1512909006721-3d6018887383?q=80&w=1200&auto=format&fit=crop"
-        alt="A handwritten welcome home note left for a house sitter"
+        src="/wrapped-gift-box-red-twine.jpg"
+        alt="Person holding a wrapped gift box tied with red-and-white twine"
         caption="A little welcome-home surprise waiting on the counter."
         aspectRatio="3/2"
       />

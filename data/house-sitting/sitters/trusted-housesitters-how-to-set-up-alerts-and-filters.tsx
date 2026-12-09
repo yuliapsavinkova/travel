@@ -16,8 +16,7 @@ export const post: BlogPost = {
   location: 'Strategy',
   sortOrder: 12,
   audience: ['Sitters'],
-  imageUrl:
-    'https://images.unsplash.com/photo-1741061963486-a56144a73791?q=80&w=2070&auto=format&fit=crop',
+  imageUrl: '/calico-cat-sniffing-smartphone-screen.jpg',
   ctaLabel: REFERRALS.THS.label,
   ctaLink: REFERRALS.THS.link,
   relatedSlugs: [

@@ -17,8 +17,7 @@ export const resource: ResourceItem = {
   ctaLabel: REFERRALS.THS.discount,
   link: REFERRALS.THS.link,
   icon: 'home',
-  imageUrl:
-    'https://images.unsplash.com/photo-1554995207-c18c203602cb?auto=format&fit=crop&q=80&w=1200',
+  imageUrl: '/modern-living-room-leather-sofa-plants.jpg',
   faqIds: ['travel-savings', 'ths-worth-breakeven', 'ths-membership-discounts'],
   relatedSlugs: [
     'is-trusted-housesitters-worth-it-for-sitters',

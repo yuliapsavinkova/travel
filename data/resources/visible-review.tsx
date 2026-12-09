@@ -13,8 +13,7 @@ export const resource: ResourceItem = {
   ctaLabel: REFERRALS.VISIBLE.discount,
   link: REFERRALS.VISIBLE.link,
   icon: 'smartphone',
-  imageUrl:
-    'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&q=80&w=1200',
+  imageUrl: '/iphone-home-screen-apps-closeup.jpg',
   faqIds: ['ths-internet-remote', 'visible-hotspot-caps'],
   relatedSlugs: [
     'how-much-does-house-sitting-save',

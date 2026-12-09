@@ -16,8 +16,7 @@ export const post: BlogPost = {
   location: 'Financial',
   sortOrder: 1,
   audience: ['Sitters'],
-  imageUrl:
-    'https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?q=80&w=2060&auto=format&fit=crop',
+  imageUrl: '/sleeping-cat-under-white-blanket.jpg',
   ctaLabel: REFERRALS.THS.label,
   ctaLink: REFERRALS.THS.link,
   faqIds: ['ths-worth-breakeven', 'ths-worth-competition', 'ths-worth-not-for'],

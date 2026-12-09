@@ -15,7 +15,7 @@ export const post: BlogPost = {
   location: 'Strategy',
   sortOrder: 8,
   audience: ['Sitters'],
-  imageUrl: 'https://images.unsplash.com/photo-1583337130417-3346a1be7dee?q=80&w=2070&fit=crop',
+  imageUrl: '/french-bulldog-in-yellow-hoodie.jpg',
   ctaLabel: REFERRALS.THS.label,
   ctaLink: REFERRALS.THS.link,
   faqIds: ['ths-rejection-common', 'ths-rejection-resemblance', 'ths-rejection-fix'],
