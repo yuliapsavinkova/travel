@@ -1,37 +1,20 @@
 .surf-horizon {
   position: relative;
   width: 100%;
-  height: clamp(195px, 39.6vw, 380px);
+  height: clamp(230px, 31vw, 500px);
   overflow: hidden;
-  /* Matches the sky -> ocean horizon -> wave -> surf foam bands of the centered photo */
-  background-color: #3d6688;
-  background-image: linear-gradient(
-    to bottom,
-    #6687ae 0%,
-    #6185ae 12%,
-    #254b7f 19%,
-    #224c7e 23%,
-    #1d4a6e 30%,
-    #224853 40%,
-    #204554 50%,
-    #3f6382 60%,
-    #466b8c 72%,
-    #5e7b95 84%,
-    #7a96aa 92%,
-    #d7e6ea 96%,
-    #dfecee 100%
-  );
+  background-color: var(--color-bg-secondary);
 }
 
 .surf-horizon::before {
   content: "";
   position: absolute;
   inset: 0 0 auto 0;
-  height: 16%;
+  height: 12%;
   background: linear-gradient(
     to bottom,
-    var(--color-bg-secondary) 0%,
-    color-mix(in srgb, var(--color-bg-secondary) 45%, transparent) 40%,
+    color-mix(in srgb, var(--color-bg-secondary) 75%, transparent) 0%,
+    color-mix(in srgb, var(--color-bg-secondary) 25%, transparent) 55%,
     transparent 100%
   );
   pointer-events: none;
@@ -42,10 +25,10 @@
   content: "";
   position: absolute;
   inset: auto 0 0 0;
-  height: 14%;
+  height: 10%;
   background: linear-gradient(
     to top,
-    color-mix(in srgb, var(--pram-ocean-700) 16%, transparent) 0%,
+    color-mix(in srgb, var(--pram-ocean-700) 12%, transparent) 0%,
     transparent 100%
   );
   pointer-events: none;
@@ -55,61 +38,38 @@
 .surf-stage-bounds {
   position: relative;
   width: 100%;
-  max-width: 960px;
   height: 100%;
   margin-inline: auto;
   overflow: hidden;
   z-index: 0;
 }
 
-@media (min-width: 961px) {
-  .surf-horizon {
-    --surf-fade-outer: max(0px, calc(50% - 760px));
-    --surf-fade-inner: calc(50% - 400px);
-    --surf-horizon-mask: linear-gradient(
-      to right,
-      transparent 0%,
-      transparent var(--surf-fade-outer),
-      rgb(0 0 0 / 0.25) calc(var(--surf-fade-outer) * 0.65 + var(--surf-fade-inner) * 0.35),
-      rgb(0 0 0 / 0.68) calc(var(--surf-fade-outer) * 0.3 + var(--surf-fade-inner) * 0.7),
-      #000 var(--surf-fade-inner),
-      #000 calc(100% - var(--surf-fade-inner)),
-      rgb(0 0 0 / 0.68) calc(100% - var(--surf-fade-outer) * 0.3 - var(--surf-fade-inner) * 0.7),
-      rgb(0 0 0 / 0.25) calc(100% - var(--surf-fade-outer) * 0.65 - var(--surf-fade-inner) * 0.35),
-      transparent calc(100% - var(--surf-fade-outer)),
-      transparent 100%
-    );
-
-    -webkit-mask-image: var(--surf-horizon-mask);
-    mask-image: var(--surf-horizon-mask);
-  }
-
+/* Ultrawide monitors (>1920px): keep photo within sharp native scale and softly feather outer edges */
+@media (min-width: 1921px) {
   .surf-stage-bounds {
-    --surf-edge-mask: linear-gradient(
+    max-width: 1920px;
+    --surf-ultrawide-mask: linear-gradient(
       to right,
       transparent 0%,
-      rgb(0 0 0 / 0.18) 6%,
-      rgb(0 0 0 / 0.58) 13%,
-      #000 22%,
-      #000 78%,
-      rgb(0 0 0 / 0.58) 87%,
-      rgb(0 0 0 / 0.18) 94%,
+      rgb(0 0 0 / 0.45) 3%,
+      #000 7%,
+      #000 93%,
+      rgb(0 0 0 / 0.45) 97%,
       transparent 100%
     );
 
-    -webkit-mask-image: var(--surf-edge-mask);
-    mask-image: var(--surf-edge-mask);
+    -webkit-mask-image: var(--surf-ultrawide-mask);
+    mask-image: var(--surf-ultrawide-mask);
   }
 }
 
-/* Surfer sits at x = 44% in source photo; 113.64% width aligns 44% to exact 50% container center */
 .surf-media-frame {
   position: relative;
-  width: 113.64%;
+  width: 100%;
   height: 100%;
 }
 
 .surf-image {
   object-fit: cover;
-  object-position: center 42%;
+  object-position: center 46%;
 }

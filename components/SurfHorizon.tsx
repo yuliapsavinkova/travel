@@ -19,7 +19,7 @@ export default function SurfHorizon({
             src={src}
             alt={alt}
             fill
-            sizes="(max-width: 960px) 114vw, 1100px"
+            sizes="(min-width: 1921px) 1920px, 100vw"
             className="surf-image"
           />
         </div>
