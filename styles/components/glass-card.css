@@ -36,7 +36,8 @@
 .card-image-viewport,
 .glass-card .media-viewport {
   width: 100%;
-  height: 220px;
+  aspect-ratio: 3 / 2;
+  height: auto;
   border-radius: 0;
   margin-bottom: 0;
   overflow: hidden;
@@ -158,7 +159,7 @@
 
 .card-title {
   font-family: var(--f-serif);
-  font-size: 1.45rem;
+  font-size: 1.25rem;
   font-weight: 600;
   margin-bottom: var(--s-1);
   color: var(--color-text-primary);

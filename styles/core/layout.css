@@ -75,6 +75,19 @@
   cursor: pointer;
 }
 
+@media (max-width: 1024px) {
+  .grid-standard > * {
+    flex: 0 0 calc((100% - var(--gap-grid) - 1px) / 2);
+  }
+
+  .grid-standard > .card-wrapper {
+    max-width: min(
+      calc(var(--w-sidebar) + var(--s-8)),
+      calc((100% - var(--gap-grid) - 1px) / 2)
+    );
+  }
+}
+
 @media (max-width: 768px) {
   .container {
     padding-inline: var(--pad-page-mobile);
@@ -89,7 +102,7 @@
   }
 
   .grid-standard > .card-wrapper {
-    max-width: 100%;
+    max-width: min(calc(var(--w-sidebar) + var(--s-9)), 100%);
   }
 
   .section-margin {
