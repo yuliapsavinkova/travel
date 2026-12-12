@@ -6,7 +6,7 @@ export const post: BlogPost = {
   slug: 'how-to-update-homeowners-while-house-sitting',
   track: 'sitters',
   topic: 'TrustedHousesitters',
-  title: 'How to Update Homeowners While House Sitting: Frequency, Content, and Boundaries',
+  title: 'How to Update Homeowners While House Sitting',
   navTitle: 'Updating Owners',
   excerpt:
     'Good communication has made a huge difference on my sits. Here is the approach that has worked well for me.',

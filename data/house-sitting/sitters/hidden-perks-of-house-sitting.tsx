@@ -8,7 +8,7 @@ export const post: BlogPost = {
   slug: 'hidden-perks-of-house-sitting',
   track: 'sitters',
   topic: 'TrustedHousesitters',
-  title: 'Hidden Perks of House Sitting',
+  title: 'Hidden Perks of House Sitting You might Not Expect',
   navTitle: 'Hidden Perks',
   excerpt:
     'Beyond free accommodation, house sitting comes with dozens of unexpected benefits that compound the value.',

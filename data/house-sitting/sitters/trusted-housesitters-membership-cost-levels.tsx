@@ -8,7 +8,7 @@ export const post: BlogPost = {
   slug: 'trusted-housesitters-membership-cost-levels',
   track: 'sitters',
   topic: 'TrustedHousesitters',
-  title: 'Which TrustedHousesitters Membership Level Should You Choose?',
+  title: 'TrustedHousesitters: Which Membership Level Should You Choose?',
   navTitle: 'Membership Guide',
   excerpt:
     'Breaking down Basic, Standard, and Premium sitter memberships to find the right fit for your travel style.',
@@ -134,8 +134,8 @@ export const post: BlogPost = {
       </p>
       <ul>
         <li>
-          <strong>No booking fees:</strong> If you're doing {THS_PRICING.breakEvenRegular}+ sits per year at regular pricing (or{' '}
-          {THS_PRICING.breakEvenDiscounted}+ with a{' '}
+          <strong>No booking fees:</strong> If you're doing {THS_PRICING.breakEvenRegular}+ sits per
+          year at regular pricing (or {THS_PRICING.breakEvenDiscounted}+ with a{' '}
           <a href={REFERRALS.THS.link} target="_blank" rel="noopener noreferrer">
             {REFERRALS.THS.ratePercent} invite discount
           </a>
@@ -157,8 +157,8 @@ export const post: BlogPost = {
             </li>
             <li>3–{THS_PRICING.breakEvenRegular - 1} sits → Standard is usually the best value.</li>
             <li>
-              {THS_PRICING.breakEvenRegular}+ sits → Premium generally becomes the better financial choice because there are no
-              booking fees.
+              {THS_PRICING.breakEvenRegular}+ sits → Premium generally becomes the better financial
+              choice because there are no booking fees.
             </li>
           </ul>
         </li>
@@ -200,14 +200,14 @@ export const post: BlogPost = {
 
       <ul>
         <li>
-          Basic: ${THS_PRICING.basic.price} annual membership + ${THS_PRICING.basic.bookingFee} booking fee for each confirmed sit.
+          Basic: ${THS_PRICING.basic.price} annual membership + ${THS_PRICING.basic.bookingFee}{' '}
+          booking fee for each confirmed sit.
         </li>
         <li>
-          Standard: ${THS_PRICING.standard.price} annual membership + ${THS_PRICING.standard.bookingFee} booking fee for each confirmed sit.
+          Standard: ${THS_PRICING.standard.price} annual membership + $
+          {THS_PRICING.standard.bookingFee} booking fee for each confirmed sit.
         </li>
-        <li>
-          Premium: ${THS_PRICING.premium.price} annual membership only (no booking fees).
-        </li>
+        <li>Premium: ${THS_PRICING.premium.price} annual membership only (no booking fees).</li>
       </ul>
 
       <p>
@@ -241,10 +241,7 @@ export const post: BlogPost = {
 
       <p>
         For a deeper look at whether the membership investment makes sense at all, read my{' '}
-        <Link href="/how-much-does-house-sitting-save">
-          breakdown of the actual travel math
-        </Link>
-        .
+        <Link href="/how-much-does-house-sitting-save">breakdown of the actual travel math</Link>.
       </p>
       <div className="prose-end">
         <strong>My Takeaway</strong>

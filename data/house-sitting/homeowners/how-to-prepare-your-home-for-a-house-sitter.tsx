@@ -7,7 +7,7 @@ export const post: BlogPost = {
   slug: 'how-to-prepare-your-home-for-a-house-sitter',
   track: 'homeowners',
   topic: 'Homeowners',
-  title: 'How to Prepare Your Home for a House Sitter. From a Sitter’s Perspective.',
+  title: 'How to Prepare Your Home for a House Sitter (Sitter’s Perspective). ',
   navTitle: 'Preparing Your Home',
   subtitle:
     'Practical home-prep insights from my house sitting stays so your pets settle in easily and your trip starts calmly.',
