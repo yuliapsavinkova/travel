@@ -81,6 +81,9 @@ const Footer = () => (
               <Link href="/dev/article-styles">Article Styles (Dev)</Link>
             </li>
           )}
+          <li>
+            <Link href="/faq">FAQ</Link>
+          </li>
         </FooterNav>
 
         <div className="footer-col-stack">
