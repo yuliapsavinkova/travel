@@ -194,6 +194,19 @@ export const post: BlogPost = {
         </a>
         .
       </p>
+
+      <p>
+        Whichever option you choose, it helps to prepare clearly before leaving town. Start with{' '}
+        <Link href="/questions-to-ask-before-hiring-a-house-sitter">
+          questions to ask before hiring a house sitter
+        </Link>
+        , walk through{' '}
+        <Link href="/how-to-prepare-your-home-for-a-house-sitter">
+          how to prepare your home
+        </Link>
+        , and put the details into a simple{' '}
+        <Link href="/what-to-include-in-a-house-sitter-welcome-guide">welcome guide</Link>.
+      </p>
     </>
   ),
 };

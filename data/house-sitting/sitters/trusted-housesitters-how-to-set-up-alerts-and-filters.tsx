@@ -177,7 +177,9 @@ export const post: BlogPost = {
           <strong>If you don't have a car:</strong> Filter for cities with good public transit
         </li>
         <li>
-          <strong>If you work remotely:</strong> Make sure you can filter or check for wifi
+          <strong>If you work remotely:</strong> Make sure you can filter or check for wifi—and keep
+          a backup option like <Link href="/visible-review">Visible&apos;s unlimited hotspot</Link>{' '}
+          in case a home&apos;s connection drops.
         </li>
         <li>
           <strong>If you have pets of your own:</strong> Look for sits that allow guest pets

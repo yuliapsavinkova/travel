@@ -27,7 +27,7 @@ export type ContentDate = `${MonthName} ${number}, ${number}`;
 
 export const INVITE_BADGE = 'Friend Invite';
 export const THS_DISCOUNT_PERCENT = 25;
-export const sits_completed = 45;
+export const sits_completed = 50;
 
 const THS_PRICING_YEAR = 2026;
 const THS_BASIC_PRICE = 129;

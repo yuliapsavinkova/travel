@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import React from 'react';
 import { BlogPost, REFERRALS } from '../../../types';
 
@@ -104,7 +105,11 @@ export const post: BlogPost = {
           If everything is normal, keep updates positive. Owners are on vacation, so they don’t need
           unnecessary micro-issues unless they truly matter.{' '}
           <strong>Report real issues (broken items, malfunctions) early</strong>; problems found
-          after an owner gets home tend to go much worse.
+          after an owner gets home tend to go much worse. For bigger problems, see{' '}
+          <Link href="/trusted-housesitters-what-happens-if-sit-goes-wrong-and-how-to-report-it">
+            what to do if a sit goes wrong
+          </Link>
+          .
         </p>
       </div>
 
@@ -174,7 +179,9 @@ export const post: BlogPost = {
       <p>
         Before departure or shortly after, I like to send a final wrap-up message including a
         summary of pet behavior, house condition, small notes, and a clear thank-you. In my
-        experience, it leaves things on a warm note and helps future trust.
+        experience, it leaves things on a warm note and helps future trust—especially when you're
+        still building reviews after your{' '}
+        <Link href="/how-to-get-your-first-house-sit-no-reviews">first house sit</Link>.
       </p>
 
       <div className="prose-end">

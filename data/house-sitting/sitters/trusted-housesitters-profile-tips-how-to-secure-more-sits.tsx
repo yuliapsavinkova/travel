@@ -239,7 +239,9 @@ export const post: BlogPost = {
         <Link href="/trusted-housesitters-how-to-apply-for-competitive-sits-fast-using-ai">
           AI strategy for applying to high-demand sits
         </Link>{' '}
-        to scale your applications without sacrificing quality.
+        to scale your applications without sacrificing quality. Still evaluating the platform
+        itself? Check out my{' '}
+        <Link href="/trusted-housesitters-review">full TrustedHousesitters review</Link>.
       </p>
 
       <div className="prose-end">

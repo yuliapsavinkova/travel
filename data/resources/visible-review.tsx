@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import React from 'react';
 import { REFERRALS, ResourceItem } from '../../types';
 
@@ -45,9 +46,11 @@ export const resource: ResourceItem = {
 
       <h2 id="why-visible-pro">Why I Chose Visible+ Pro</h2>
       <p>
-        When you travel or house sit regularly, you can’t always rely on Wi-Fi. I wanted one
-        straightforward plan on Verizon’s network with a dependable laptop hotspot, no carrier
-        contracts, complicated bundles, or surprise fees.
+        When you travel or house sit regularly—whether finding stays through{' '}
+        <Link href="/trusted-housesitters-review">TrustedHousesitters</Link> or mapping out{' '}
+        <Link href="/how-much-does-house-sitting-save">full-time house sitting costs</Link>—you
+        can’t always rely on Wi-Fi. I wanted one straightforward plan on Verizon’s network with a
+        dependable laptop hotspot, no carrier contracts, complicated bundles, or surprise fees.
       </p>
 
       <div className="prose-accent-box">

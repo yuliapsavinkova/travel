@@ -5,6 +5,8 @@ import ArticleImage from '../../../components/ArticleImage';
 import ArticleSidebar from '../../../components/ArticleSidebar';
 import CommonDetail from '../../../components/CommonDetail';
 import ContentRenderer from '../../../components/ContentRenderer';
+import { CalendarIcon, ClockIcon } from '../../../components/Icons';
+import ReferralPromoCard from '../../../components/ReferralPromoCard';
 import { SITTER_FAQS } from '../../../data/faqs';
 import { SITTER_POSTS } from '../../../data/house-sitting/house-sitting';
 import { TRACK_PROMOS } from '../../../types';
@@ -290,6 +292,46 @@ export default function DevArticleStylesPage() {
         </table>
       </div>
 
+      <h3>C. Four-Column Overview Table</h3>
+      <div className="prose-table-wrap">
+        <table className="comparison-table">
+          <thead>
+            <tr>
+              <th>Platform</th>
+              <th>Best Region</th>
+              <th>Annual Fee</th>
+              <th>Volume</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <strong>Platform A</strong>
+              </td>
+              <td>Global</td>
+              <td>$129–$259</td>
+              <td>Highest</td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Platform B</strong>
+              </td>
+              <td>Europe</td>
+              <td>~$99</td>
+              <td>Moderate</td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Platform C</strong>
+              </td>
+              <td>Regional</td>
+              <td>~$49</td>
+              <td>Low</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
       <h2 id="quotes-and-media">5. Pull Quotes &amp; Article Images</h2>
 
       <blockquote className="prose-quote">
@@ -300,11 +342,83 @@ export default function DevArticleStylesPage() {
       <ArticleImage
         src="/fast-running-dog.jpg"
         alt="Sample article image showing 3:2 framing"
-        caption="ArticleImage component with 3:2 aspect ratio and centered editorial caption."
+        caption="ArticleImage with aspectRatio='3/2' (matches hero cards and 3:2 photos)."
         aspectRatio="3/2"
       />
 
-      <h2 id="quick-reference">6. Quick CSS Class Reference</h2>
+      <ArticleImage
+        src="/travel-atlas-compass-camera-table.jpg"
+        alt="Sample article image showing 16:9 widescreen framing"
+        caption="ArticleImage with aspectRatio='16/9' (widescreen scenic or horizontal shots)."
+        aspectRatio="16/9"
+      />
+
+      <ArticleImage
+        src="/two-cats-on-living-room-sofa.jpg"
+        alt="Sample article image showing 4:3 framing"
+        caption="ArticleImage with aspectRatio='4/3' (default ratio when omitted)."
+        aspectRatio="4/3"
+      />
+
+      <ArticleImage
+        src="/ripe-oranges-citrus-tree-blue-sky.jpg"
+        alt="Sample article image showing 1:1 square framing"
+        caption="ArticleImage with aspectRatio='1/1' (also supports 21/9 panoramic)."
+        aspectRatio="1/1"
+      />
+
+      <h2 id="buttons-and-helpers">6. Buttons, Eyebrows &amp; Promo Cards</h2>
+      <p>
+        Use <code>.btn-gold</code> for primary actions, <code>.secondary-btn</code> for outline
+        actions, and add <code>.btn-wide</code> for full-width centered buttons (max 17.5rem).
+      </p>
+
+      <div
+        style={{
+          display: 'flex',
+          flexWrap: 'wrap',
+          alignItems: 'center',
+          gap: 'var(--s-4)',
+          marginBottom: 'var(--s-6)',
+        }}
+      >
+        <Link href="/blog" className="btn-gold">
+          Primary (.btn-gold)
+        </Link>
+        <Link href="/resources" className="secondary-btn">
+          Secondary (.secondary-btn)
+        </Link>
+      </div>
+
+      <div className="prose-accent-box">
+        <span className="sub-header">Eyebrow Helper (.sub-header)</span>
+        <p>
+          Inline <span className="serif-italic">italic serif accent (.serif-italic)</span> and
+          uppercase metadata items:
+        </p>
+        <div
+          style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            gap: 'var(--s-4)',
+          }}
+        >
+          <span className="metadata-item">
+            <CalendarIcon size={12} /> December 20, 2026
+          </span>
+          <span className="metadata-item">
+            <ClockIcon size={12} /> 5 min read
+          </span>
+        </div>
+      </div>
+
+      <h3>Side-by-Side Promo Pair (.faq-promo-pair + ReferralPromoCard)</h3>
+      <div className="faq-promo-pair">
+        <ReferralPromoCard {...TRACK_PROMOS.homeowners[0]} />
+        <ReferralPromoCard {...TRACK_PROMOS.homeowners[1]} />
+      </div>
+
+      <h2 id="quick-reference">7. Quick CSS Class Reference</h2>
       <div className="prose-table-wrap">
         <table className="comparison-table">
           <thead>
@@ -335,7 +449,15 @@ export default function DevArticleStylesPage() {
             <tr>
               <td>Message / AI prompt template</td>
               <td>
-                <code>.prose-accent-box.variant-template</code> + <code>.prose-template-text</code>
+                <code>.prose-accent-box.variant-template</code> + <code>.prose-template-text</code>{' '}
+                + <code>.prose-template-key</code>
+              </td>
+            </tr>
+            <tr>
+              <td>Single Pros / Cons box</td>
+              <td>
+                <code>.prose-accent-box.variant-pros</code> / <code>.variant-cons</code> +{' '}
+                <code>.prose-example-note</code>
               </td>
             </tr>
             <tr>
@@ -348,13 +470,45 @@ export default function DevArticleStylesPage() {
             <tr>
               <td>Tagged 2-column decision cards</td>
               <td>
-                <code>.comparison-columns</code> + <code>.comparison-column</code>
+                <code>.comparison-columns</code> + <code>.comparison-column</code> +{' '}
+                <code>.comparison-tag</code> (<code>.tag-gold</code>)
               </td>
             </tr>
             <tr>
               <td>Two-side or multi-column table</td>
               <td>
-                <code>.prose-table-wrap</code> + <code>.comparison-table</code>
+                <code>.prose-table-wrap</code> + <code>.comparison-table</code> +{' '}
+                <code>.table-topic-row</code>
+              </td>
+            </tr>
+            <tr>
+              <td>Pull quote</td>
+              <td>
+                <code>&lt;blockquote className=&quot;prose-quote&quot;&gt;</code>
+              </td>
+            </tr>
+            <tr>
+              <td>Article image + caption</td>
+              <td>
+                <code>&lt;ArticleImage aspectRatio=&quot;3/2 | 4/3 | 16/9 | 21/9 | 1/1&quot; /&gt;</code>
+              </td>
+            </tr>
+            <tr>
+              <td>Primary / Secondary buttons</td>
+              <td>
+                <code>.btn-gold</code> / <code>.secondary-btn</code> (+ <code>.btn-wide</code>)
+              </td>
+            </tr>
+            <tr>
+              <td>Eyebrow / Serif italic / Meta</td>
+              <td>
+                <code>.sub-header</code>, <code>.serif-italic</code>, <code>.metadata-item</code>
+              </td>
+            </tr>
+            <tr>
+              <td>Two-up promo cards</td>
+              <td>
+                <code>.faq-promo-pair</code> + <code>&lt;ReferralPromoCard /&gt;</code>
               </td>
             </tr>
             <tr>

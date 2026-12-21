@@ -13,7 +13,7 @@ export const post: BlogPost = {
     'An honest look at whether a TrustedHousesitters membership is worth the cost, what it takes in time and money, and who may be better off skipping it.',
   date: 'July 21, 2026',
   updatedDate: 'December 19, 2026',
-  category: 'Review',
+  category: 'Sitter Guide',
   location: 'Financial',
   sortOrder: 1,
   audience: ['Sitters'],
@@ -23,19 +23,19 @@ export const post: BlogPost = {
   ctaLink: REFERRALS.THS.link,
   faqIds: ['ths-worth-breakeven', 'ths-worth-competition', 'ths-worth-not-for'],
   relatedSlugs: [
+    'trusted-housesitters-review',
     'how-much-does-house-sitting-save',
     'trusted-housesitters-membership-cost-levels',
-    'how-to-get-your-first-house-sit-no-reviews',
   ],
   seoTitle: 'Is TrustedHousesitters Worth It? | Sitter Journey',
   seoDescription:
     'Is TrustedHousesitters worth the annual fee? See 2026 breakeven math, pros and cons, uncovered travel costs, and who benefits most from pet care exchanges.',
   seoKeywords: [
     'is trustedhousesitters worth it',
-    'trustedhousesitters review for sitters',
     'trustedhousesitters pros and cons',
     'house sitting exchange breakeven math',
     'is trustedhousesitters legit',
+    'is trustedhousesitters worth the cost',
   ],
   body: (
     <>

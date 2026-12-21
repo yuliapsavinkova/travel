@@ -91,7 +91,7 @@ export const SITTER_FAQS: FAQItem[] = [
     id: 'ths-rejection-common',
     audience: 'sitters',
     question: 'Is it normal to get rejected on TrustedHousesitters?',
-    answer: `Yes—even experienced sitters with ${Math.floor(sits_completed / 10) * 10}+ completed five-star stays still get declined regularly. A "no" usually comes down to a returning past sitter applying, a local match who can visit beforehand, or timing around the five-application pause rather than anything wrong with your profile. Send strong applications and move straight to the next listing without overthinking declines.`,
+    answer: `Yes—even experienced sitters with ${Math.floor(sits_completed / 10) * 10}+ completed stays still get declined regularly. A "no" usually comes down to a returning past sitter applying, a local match who can visit beforehand, or timing around the five-application pause rather than anything wrong with your profile. Send strong applications and move straight to the next listing without overthinking declines.`,
     link: {
       label: 'Why Applications Get Rejected',
       href: '/why-trusted-housesitters-applications-get-rejected',
@@ -276,8 +276,8 @@ export const SITTER_FAQS: FAQItem[] = [
     answer:
       'TrustedHousesitters and Rover solve opposite needs: TrustedHousesitters is an unpaid lodging exchange for longer travel stays, while Rover is a paid local gig marketplace. I use Rover for paid overnight sits and daytime drop-in visits to generate income when I have multi-day schedule gaps between longer house sits.',
     link: {
-      label: 'Paid Sitting Between Stays',
-      href: '/rover-review#turning-animal-care-into-income',
+      label: 'TrustedHousesitters vs. Rover',
+      href: '/trusted-housesitters-vs-rover-comparison',
     },
   },
 

@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import React from 'react';
-import { SITE_COPY } from '../../site-config';
 import { REFERRALS, ResourceItem, THS_PRICING, sits_completed } from '../../types';
 
 export const resource: ResourceItem = {
@@ -26,9 +25,10 @@ export const resource: ResourceItem = {
     'how-much-does-house-sitting-save',
   ],
   seoTitle: `TrustedHousesitters Review & ${REFERRALS.THS.ratePercent} Off | Sitter Journey`,
-  seoDescription: `My honest TrustedHousesitters review after ${sits_completed} sits: how the exchange works, real travel savings, pros and cons, plus a ${REFERRALS.THS.ratePercent} invite discount.`,
+  seoDescription: `My hands-on TrustedHousesitters review after ${sits_completed} sits: how the platform works, reviews, tiers, who it fits, plus ${REFERRALS.THS.ratePercent} off.`,
   seoKeywords: [
     'trustedhousesitters review',
+    'trustedhousesitters review for sitters',
     'trustedhousesitters discount code',
     `trustedhousesitters referral link ${REFERRALS.THS.rate} off`,
     'house sitting travel platform',
@@ -92,7 +92,8 @@ export const resource: ResourceItem = {
         </a>
         , and it has been well worth it. Because an annual membership pays for itself after 2-5
         nights of accommodation, even one short trip covers the fee, and every stay afterward is
-        lodging you don&apos;t have to pay for. See the full math in my guide:{' '}
+        lodging you don&apos;t have to pay for. For the dedicated cost breakdown and breakeven math,
+        see my guide:{' '}
         <Link href="/is-trusted-housesitters-worth-it-for-sitters">
           Is TrustedHousesitters worth it for sitters?
         </Link>
@@ -117,8 +118,8 @@ export const resource: ResourceItem = {
               real context beyond listing photos.
             </li>
             <li>
-              <strong>Real-home comfort:</strong> Kitchens, reliable workspaces, and pet company make
-              longer trips feel grounded.
+              <strong>Real-home comfort:</strong> Kitchens, reliable workspaces, and pet company
+              make longer trips feel grounded.
             </li>
             <li>
               <strong>Fast payback:</strong> One 2-5 night stay typically offsets the entire annual
@@ -226,8 +227,8 @@ export const resource: ResourceItem = {
 
       <h2 id="who-it-fits">Who Gets the Most Out of It</h2>
       <p>
-        Because no money changes hands, the exchange works best when both sides feel valued. It helps
-        to be honest about your travel style upfront.
+        Because no money changes hands, the exchange works best when both sides feel valued. It
+        helps to be honest about your travel style upfront.
       </p>
 
       <div className="comparison-columns">
@@ -236,8 +237,8 @@ export const resource: ResourceItem = {
           <h3 className="comparison-column-header">You&apos;ll Love It If:</h3>
           <ul>
             <li>
-              <strong>You genuinely enjoy pets:</strong> Caring for animals adds warmth to your
-              stay rather than feeling like a chore.
+              <strong>You genuinely enjoy pets:</strong> Caring for animals adds warmth to your stay
+              rather than feeling like a chore.
             </li>
             <li>
               <strong>Your dates can flex:</strong> Shifting travel by a day or two unlocks far
@@ -289,8 +290,8 @@ export const resource: ResourceItem = {
 
       <p>
         Over time, I&apos;ve built lasting friendships with owners who invite me back whenever they
-        travel. Knowing someone can enjoy their trip without worrying about their pets is what
-        makes this arrangement work.
+        travel. Knowing someone can enjoy their trip without worrying about their pets is what makes
+        this arrangement work.
       </p>
 
       <h2 id="getting-started">Tips Before Your First Application</h2>

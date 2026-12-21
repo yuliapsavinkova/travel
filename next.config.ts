@@ -20,61 +20,6 @@ const nextConfig: NextConfig = {
       },
     ],
   },
-  // Temporary legacy redirects -> /:slug for Google re-indexing (safe to remove after ~1 month)
-  async redirects() {
-    return [
-      {
-        source: '/sitters-guides',
-        destination: '/blog?track=sitters',
-        permanent: true,
-      },
-      {
-        source: '/homeowners-guides',
-        destination: '/blog?track=homeowners',
-        permanent: true,
-      },
-      {
-        source: '/sitter-guides',
-        destination: '/blog?track=sitters',
-        permanent: true,
-      },
-      {
-        source: '/sitters',
-        destination: '/blog?track=sitters',
-        permanent: true,
-      },
-      {
-        source: '/homeowners',
-        destination: '/blog?track=homeowners',
-        permanent: true,
-      },
-      {
-        source: '/can-you-really-travel-for-free-house-sitting-math',
-        destination: '/how-much-does-house-sitting-save',
-        permanent: true,
-      },
-      {
-        source: '/blog/can-you-really-travel-for-free-house-sitting-math',
-        destination: '/how-much-does-house-sitting-save',
-        permanent: true,
-      },
-      {
-        source: '/blog/:slug',
-        destination: '/:slug',
-        permanent: true,
-      },
-      {
-        source: '/resources/planet-fitness-review',
-        destination: '/resources',
-        permanent: true,
-      },
-      {
-        source: '/resources/:slug',
-        destination: '/:slug',
-        permanent: true,
-      },
-    ];
-  },
   webpack(config, { isServer, webpack }) {
     if (!isServer) {
       config.plugins.push(

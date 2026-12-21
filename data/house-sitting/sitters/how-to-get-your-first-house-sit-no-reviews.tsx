@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import React from 'react';
 import ArticleImage from '../../../components/ArticleImage';
-import { BlogPost, REFERRALS } from '../../../types';
+import { BlogPost, REFERRALS, sits_completed } from '../../../types';
 
 export const post: BlogPost = {
   id: '1',
@@ -204,7 +204,9 @@ export const post: BlogPost = {
       <p>
         After a few sits, you'll notice the dynamics begin to shift. You're no longer competing as
         someone with no track record, and you'll be a much stronger candidate for longer stays and
-        more popular destinations.
+        more popular destinations. If you haven't joined yet, see my full{' '}
+        <Link href="/trusted-housesitters-review">TrustedHousesitters review</Link> for what the
+        platform looks like after {sits_completed} sits and how the invite discount works.
       </p>
       <div className="prose-end">
         <strong>My Takeaway</strong>

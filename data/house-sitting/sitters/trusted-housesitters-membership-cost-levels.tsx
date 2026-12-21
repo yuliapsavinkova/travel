@@ -23,9 +23,9 @@ export const post: BlogPost = {
   ctaLink: REFERRALS.THS.link,
   faqIds: ['membership-which-tier', 'membership-basic-fees', 'ths-membership-discounts'],
   relatedSlugs: [
+    'trusted-housesitters-review',
     'is-trusted-housesitters-worth-it-for-sitters',
     'how-much-does-house-sitting-save',
-    'trusted-housesitters-vs-other-house-sitting-websites',
   ],
   seoTitle: 'TrustedHousesitters Membership Tiers Guide',
   seoDescription:
@@ -241,7 +241,9 @@ export const post: BlogPost = {
 
       <p>
         For a deeper look at whether the membership investment makes sense at all, read my{' '}
-        <Link href="/how-much-does-house-sitting-save">breakdown of the actual travel math</Link>.
+        <Link href="/how-much-does-house-sitting-save">breakdown of the actual travel math</Link>,
+        or see my full <Link href="/trusted-housesitters-review">TrustedHousesitters review</Link>{' '}
+        for how the platform performs in practice.
       </p>
       <div className="prose-end">
         <strong>My Takeaway</strong>

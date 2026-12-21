@@ -223,8 +223,9 @@ export const post: BlogPost = {
 
       <p>
         Configure alerts for your preferred locations, pet types, and date ranges. Turn on push
-        notifications on your phone so you don't miss a high-demand sit. For a detailed breakdown of
-        how I configure my alerts, check out my{' '}
+        notifications on your phone—backed by a reliable unlimited data plan like{' '}
+        <Link href="/visible-review">Visible</Link> when you&apos;re traveling—so you don&apos;t
+        miss a high-demand sit. For a detailed breakdown of how I configure my alerts, check out my{' '}
         <Link href="/trusted-housesitters-how-to-set-up-alerts-and-filters">
           alert strategy guide
         </Link>

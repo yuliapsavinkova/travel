@@ -25,7 +25,7 @@ export const post: BlogPost = {
   relatedSlugs: [
     'is-trusted-housesitters-worth-it-for-sitters',
     'trusted-housesitters-membership-cost-levels',
-    'hidden-perks-of-house-sitting',
+    'visible-review',
   ],
   seoTitle: 'How Much Does House Sitting Save? | Sitter Journey',
   seoDescription:
@@ -43,8 +43,9 @@ export const post: BlogPost = {
     <>
       <p className="prose-lead">
         I started my travel journey without knowing about house sitting. My plan was a road trip
-        across the US, until I stumbled on TrustedHousesitters by accident and the trip turned into
-        a lifestyle.
+        across the US, until I stumbled on{' '}
+        <Link href="/trusted-housesitters-review">TrustedHousesitters</Link> by accident and the
+        trip turned into a lifestyle.
       </p>
 
       <p>
@@ -132,7 +133,8 @@ export const post: BlogPost = {
           </li>
           <li>
             <strong>Internet and cable:</strong> Usually already available in the home. Check each
-            listing for what is included.
+            listing for what is included, and if you work remotely, consider keeping a backup
+            hotspot plan like <Link href="/visible-review">Visible</Link>.
           </li>
           <li>
             <strong>Household items:</strong> Furniture, cookware, linens, and cleaning supplies are

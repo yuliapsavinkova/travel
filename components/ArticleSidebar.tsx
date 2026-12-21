@@ -1,11 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { SITE_COPY } from '../site-config';
-import {
-  type PromoCardConfig,
-  type RelatedArticleItem,
-  THS_SITTERS_PROMO,
-} from '../types';
+import { type PromoCardConfig, type RelatedArticleItem, THS_SITTERS_PROMO } from '../types';
 import ReferralPromoCard from './ReferralPromoCard';
 
 interface ArticleSidebarProps {
